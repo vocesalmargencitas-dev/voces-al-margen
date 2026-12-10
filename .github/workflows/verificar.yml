@@ -32,11 +32,13 @@ jobs:
         run: python scripts/validar.py || echo "::warning::Hay citas con errores de formato; se marcarán como rechazadas."
       - name: Verificar palabra por palabra contra la fuente
         run: python scripts/verificar.py ${{ github.event.inputs.todas == 'true' && '--todas' || '' }}
+      - name: Obtener retratos de Wikimedia Commons
+        run: python scripts/retratos.py
       - name: Guardar resultados
         run: |
           git config user.name "voces-al-margen-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/citas.json informes/verificacion.md retratos/FALTAN.md
+          git add data/citas.json informes/verificacion.md retratos/
           if ! git diff --cached --quiet; then
             git commit -q -m "Verificación automática de citas"
             git pull -q --rebase && git push -q
