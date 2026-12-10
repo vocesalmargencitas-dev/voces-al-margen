@@ -346,13 +346,13 @@ def es_pintura_o_grabado(texto):
 
 
 def comprobar_resolucion(cliente, retrato):
-    """Descarga la imagen y la acepta solo si ambos lados alcanzan 1000 px."""
+    """Descarga la imagen y la acepta solo si el lado menor alcanza 600 px."""
     respuesta = cliente.get(retrato["imagen_url"], headers={"Accept": "image/*,*/*;q=0.8"})
     contenido = respuesta.content
     with Image.open(io.BytesIO(contenido)) as imagen:
         ancho, alto = imagen.size
-        if min(ancho, alto) < 1000:
-            return False, f"resolución insuficiente ({ancho}×{alto}; mínimo 1000 px en el lado menor)"
+        if min(ancho, alto) < 600:
+            return False, f"resolución insuficiente ({ancho}×{alto}; mínimo 600 px en el lado menor)"
     retrato["_imagen_bytes"] = contenido
     retrato["_dimensiones"] = (ancho, alto)
     return True, None
