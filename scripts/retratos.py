@@ -311,6 +311,53 @@ def registrar_candidato(base, motivo=None):
     })
 
 
+def normalizar_autoria(valor):
+    """Unifica las variantes habituales de autoría desconocida."""
+    texto = limpiar_html(valor)
+    normalizado = normalizar(texto)
+    if (normalizado in {"unknown", "anonymous", "desconocido", "autor desconocido", "autoria desconocida"}
+            or re.fullmatch(r"(?:unknown author\s*)+", normalizado)
+            or re.fullmatch(r"(?:anonymous\s*)+", normalizado)):
+        return "autoría desconocida"
+    return texto or "autoría desconocida"
+
+
+def parece_pagina_impresa(texto):
+    """Detecta fichas que describen una página editorial, no un retrato aislado."""
+    t = normalizar(texto)
+    patrones = (
+        r"\b(page|pagina) (of|de) (a )?(book|magazine|journal|newspaper|periodical)\b",
+        r"\b(book|magazine|journal|newspaper|periodical) page\b",
+        r"\b(printed|scanned) page\b",
+        r"\b(page|pagina) (from|taken from|extraida de|procedente de)\b",
+        r"\b(illustrated book|illustrated magazine|revista ilustrada|libro ilustrado)\b",
+    )
+    return any(re.search(patron, t) for patron in patrones)
+
+
+def es_pintura_o_grabado(texto):
+    t = normalizar(texto)
+    terminos = (
+        "painting", "painted", "oil on", "watercolour", "watercolor", "engraving",
+        "etching", "lithograph", "woodcut", "intaglio", "pintura", "oleo", "grabado",
+        "aguafuerte", "litografia", "xilografia",
+    )
+    return any(termino in t for termino in terminos)
+
+
+def comprobar_resolucion(cliente, retrato):
+    """Descarga la imagen y la acepta solo si ambos lados alcanzan 1000 px."""
+    respuesta = cliente.get(retrato["imagen_url"], headers={"Accept": "image/*,*/*;q=0.8"})
+    contenido = respuesta.content
+    with Image.open(io.BytesIO(contenido)) as imagen:
+        ancho, alto = imagen.size
+        if min(ancho, alto) < 1000:
+            return False, f"resolución insuficiente ({ancho}×{alto}; mínimo 1000 px en el lado menor)"
+    retrato["_imagen_bytes"] = contenido
+    retrato["_dimensiones"] = (ancho, alto)
+    return True, None
+
+
 def candidato(base, autor, permitir_nc):
     """Normaliza y aplica filtros comunes; devuelve candidato o motivo de descarte."""
     fecha = fecha_anio(base.get("fecha"))
@@ -343,8 +390,12 @@ def candidato(base, autor, permitir_nc):
         if categoria == "nc":
             return descartar("licencia no comercial y config.json no permite permitir_retratos_nc")
         return descartar(f"licencia o declaración de derechos rechazada ({base.get('licencia') or 'vacía/desconocida'})")
+    if parece_pagina_impresa(base.get("tipo_texto", "") + " " + base.get("descripcion", "")):
+        return descartar("la ficha parece una página escaneada de libro, revista o publicación")
     if not base.get("imagen_url") or not base.get("origen"):
         return descartar("la ficha no proporciona imagen descargable o URL de origen")
+    base["autor"] = normalizar_autoria(base.get("autor"))
+    base["tipo_credito"] = "Retrato" if es_pintura_o_grabado(base.get("tipo_texto", "")) else "Foto"
     registrar_candidato(base)
     return base, None
 
@@ -427,11 +478,24 @@ def buscar_loc(cliente, cita, permitir_nc):
         images = ficha.get("image_url") or item.get("image_url") or []
         if isinstance(images, str):
             images = [images]
-        if not images:
-            resources = ficha.get("resources") or []
-            for resource in resources:
-                if resource.get("image"):
-                    images.extend(resource["image"] if isinstance(resource["image"], list) else [resource["image"]])
+        # La API de LoC puede incluir variantes en resources. Reunimos todas
+        # las URL y preferimos explícitamente las que indiquen mayor tamaño.
+        resources = ficha.get("resources") or []
+        for resource in resources:
+            if resource.get("image"):
+                images.extend(resource["image"] if isinstance(resource["image"], list) else [resource["image"]])
+        images = list(dict.fromkeys(str(url) for url in images if url))
+        def puntuacion_resolucion(url):
+            texto_url = url.casefold()
+            if any(x in texto_url for x in ("thumbnail", "thumb", "small", "preview")):
+                return -1
+            if any(x in texto_url for x in ("original", "master", "full", "large")):
+                return 3
+            # LoC suele identificar derivadas pequeñas con sufijos de tamaño.
+            if re.search(r"[-_](thumb|small|medium|preview)(\.|/|$)", texto_url):
+                return -1
+            return 1
+        images.sort(key=puntuacion_resolucion, reverse=True)
         origen = item_url or ficha.get("url")
         base = {
             "fuente": "Library of Congress", "asunto": subject, "tipo_texto": tipo,
@@ -527,11 +591,11 @@ def buscar_commons(cliente, cita, permitir_nc):
 
     licencia = campo("LicenseShortName")
     licencia_url = campo("LicenseUrl")
-    artista = campo("Artist") or campo("Credit") or "autoría desconocida"
-    if normalizar(artista) in {"unknown", "unknown author", "desconocido", "autor desconocido"}:
-        artista = "autoría desconocida"
+    artista = normalizar_autoria(campo("Artist") or campo("Credit"))
     descripcion = " ".join((nombre_archivo, campo("ObjectName"), campo("ImageDescription"), campo("Credit"), campo("Artist")))
     motivo_contenido_txt = motivo_contenido(descripcion)
+    if not motivo_contenido_txt and parece_pagina_impresa(descripcion):
+        motivo_contenido_txt = "la ficha parece una página escaneada de libro, revista o publicación"
     categoria = categoria_licencia(" ".join(x for x in (licencia, licencia_url) if x), None)
     diagnostico_base = {
         "fuente": "Wikimedia Commons", "autor": artista, "licencia": licencia,
@@ -545,9 +609,11 @@ def buscar_commons(cliente, cita, permitir_nc):
         registrar_candidato(diagnostico_base, motivo_licencia)
         return None, motivo_licencia
     origen = "https://commons.wikimedia.org/wiki/File:" + quote(nombre_archivo.replace(" ", "_"), safe="()!,;@:$&=+~*'-._")
-    url = info.get("thumburl")
+    # La URL original conserva la resolución completa; la miniatura se reserva
+    # como respaldo únicamente si la API no expone el original.
+    url = info.get("url") or info.get("thumburl")
     if not url:
-        motivo_url = "Commons no ofrece miniatura de 1600 px"
+        motivo_url = "Commons no ofrece una URL de imagen"
         registrar_candidato(diagnostico_base, motivo_url)
         return None, motivo_url
     resultado = {
@@ -555,19 +621,20 @@ def buscar_commons(cliente, cita, permitir_nc):
         "licencia_url": licencia_url, "categoria": categoria, "origen": origen,
         "imagen_url": url, "fecha_anio": None, "fallecimiento": cita["fallecimiento"],
         "descripcion": descripcion,
+        "tipo_credito": "Retrato" if es_pintura_o_grabado(descripcion) else "Foto",
     }
     registrar_candidato(resultado)
     return resultado, None
 
 
-def buscar_mejor_retrato(cliente, cita, permitir_nc):
-    """Orden de prioridad: Europeana, LoC, Wellcome y, como respaldo, Commons."""
+def buscar_mejor_retrato(cliente, cita, permitir_nc, prueba=False):
+    """Prioriza Commons; en ejecución real valida dimensiones antes de aceptar."""
     DIAGNOSTICOS.clear()
     fuentes = (
+        ("Wikimedia Commons", buscar_commons),
         ("Europeana", buscar_europeana),
         ("Library of Congress", buscar_loc),
         ("Wellcome Collection", buscar_wellcome),
-        ("Wikimedia Commons", buscar_commons),
     )
     errores = []
     for nombre, funcion in fuentes:
@@ -577,7 +644,16 @@ def buscar_mejor_retrato(cliente, cita, permitir_nc):
             errores.append(f"{nombre}: error de API ({type(exc).__name__}: {exc})")
             continue
         if resultado:
-            return resultado, None
+            if prueba:
+                return resultado, None
+            try:
+                valido, motivo_resolucion = comprobar_resolucion(cliente, resultado)
+            except Exception as exc:
+                valido, motivo_resolucion = False, f"no se pudo comprobar la imagen ({type(exc).__name__}: {exc})"
+            if valido:
+                return resultado, None
+            registrar_candidato(resultado, motivo_resolucion)
+            errores.append(f"{nombre}: {motivo_resolucion}")
         if motivo and not (nombre == "Europeana" and "no está definida" in motivo):
             errores.append(f"{nombre}: {motivo}")
     return None, "; ".join(errores) if errores else "ninguna fuente devolvió un retrato válido"
@@ -629,14 +705,17 @@ def guardar_retrato(cliente, slug, retrato):
     if tiene_archivo_retrato(slug) or destino_jpg.exists() or destino_txt.exists():
         raise FileExistsError("ya existe un archivo de retrato; no se sobrescribe")
 
-    respuesta = cliente.get(retrato["imagen_url"], headers={"Accept": "image/*,*/*;q=0.8"})
-    with Image.open(io.BytesIO(respuesta.content)) as original:
+    contenido = retrato.get("_imagen_bytes")
+    if contenido is None:
+        respuesta = cliente.get(retrato["imagen_url"], headers={"Accept": "image/*,*/*;q=0.8"})
+        contenido = respuesta.content
+    with Image.open(io.BytesIO(contenido)) as original:
         foto = ImageOps.exif_transpose(original).convert("RGB")
         buffer = io.BytesIO()
         foto.save(buffer, format="JPEG", quality=92, optimize=True)
 
     credito = (
-        f"Foto: {retrato.get('autor') or 'autoría desconocida'} · "
+        f"{retrato.get('tipo_credito') or 'Foto'}: {normalizar_autoria(retrato.get('autor'))} · "
         f"{retrato.get('licencia') or 'licencia desconocida'} · "
         f"{retrato['fuente']} · modificada"
     )
@@ -660,7 +739,7 @@ def guardar_retrato(cliente, slug, retrato):
 
 
 def procesar(cita, slug, cliente, permitir_nc, prueba=False):
-    retrato, motivo = buscar_mejor_retrato(cliente, cita, permitir_nc)
+    retrato, motivo = buscar_mejor_retrato(cliente, cita, permitir_nc, prueba=prueba)
     if prueba:
         mostrar_prueba(cita["autor"], retrato, motivo)
         return
