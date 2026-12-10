@@ -1,0 +1,41 @@
+name: Publicar en Instagram
+
+on:
+  schedule:
+    # Todos los días a las 17:23 UTC (18:23 en la España peninsular en invierno, 19:23 en verano)
+    - cron: "23 17 * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "prueba = genera la tarjeta sin publicar; publicar = publica ya"
+        type: choice
+        default: prueba
+        options: [prueba, publicar]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voces-al-margen
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Identidad de git
+        run: |
+          git config user.name "voces-al-margen-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Publicar la siguiente cita verificada
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          MODO: ${{ github.event.inputs.modo || 'publicar' }}
+        run: python scripts/publicar.py
