@@ -30,11 +30,12 @@
       "fecha": "2026-12-10T22:18:58+00:00",
       "url": "https://www.gutenberg.org/cache/epub/10202/pg10202.txt",
       "contexto": "man of to morrow but a middle man among these different selves [we especially need imagination in science it is not all mathematics nor all logic but it is somewhat beauty and poetry] there will come with the greater love of science greater love to"
-    }
+    },
+    "en_cola_desde": "2026-12-10T22:18:58+00:00"
   },
   {
     "id": "arenal-educacion-mujer-1892",
-    "estado": "verificada",
+    "estado": "publicada",
     "autor": "Concepción Arenal",
     "fechas": "1820–1893",
     "fallecimiento": 1893,
@@ -60,10 +61,16 @@
     ],
     "verificacion": {
       "ok": true,
-      "fecha": "2026-12-10T22:18:59+00:00",
+      "fecha": "2026-12-10T23:43:36+00:00",
       "url": "https://www.marxists.org/espanol/tematica/mujer/autores/arenal/1892/001.htm",
       "contexto": "y la buena persona es ilusoria si se prescinde de la personalidad [es un error grave y de los más perjudiciales inculcar a la mujer que su misión única es la de esposa y madre] equivale a decirle que por sí no puede ser nada y aniquilar"
-    }
+    },
+    "en_cola_desde": "2026-12-10T22:18:59+00:00",
+    "publicada_en": "2026-12-10T23:43:49+00:00",
+    "instagram_id": "18143552536651083",
+    "instagram": "https://www.instagram.com/p/DgyXKCRGsL2/",
+    "estilo": "noche",
+    "retrato": "Foto: autoría desconocida · Dominio público · Wikimedia Commons · modificada"
   },
   {
     "id": "cavendish-margarita-primera",
@@ -164,7 +171,8 @@
       "fecha": "2026-12-10T22:19:00+00:00",
       "url": "https://www.filosofia.org/bjf/bjft116.htm",
       "contexto": "es ya sólo un vulgo ignorante con quien entro en la contienda [defender a todas las mujeres viene a ser lo mismo que ofender a casi todos los hombres] pues raro hay que no se interese en la precedencia de su"
-    }
+    },
+    "en_cola_desde": "2026-12-10T22:19:00+00:00"
   },
   {
     "id": "chatelet-amour-etude",
@@ -197,7 +205,8 @@
       "fecha": "2026-12-10T22:19:01+00:00",
       "url": "https://fr.wikisource.org/wiki/R%C3%A9flexions_sur_le_Bonheur",
       "contexto": "l éducation en ôte les moyens et en rend le goût impossible [il est certain que l amour de l étude est bien moins nécessaire au bonheur des hommes qu à celui des femmes] les hommes ont une infinité de ressources qui manquent entièrement aux femmes"
-    }
+    },
+    "en_cola_desde": "2026-12-10T22:19:01+00:00"
   },
   {
     "id": "kovalevskaya-poeta-matematico",
@@ -232,7 +241,8 @@
       "fecha": "2026-12-10T22:19:01+00:00",
       "url": "https://runeberg.org/skovalvsky/0333.html",
       "contexto": "invent something which does not exist that imagination and invention are identical [it seems to me that the poet has only to perceive that which others do not perceive to look deeper than others look] and the mathematician must do the same thing as for myself all"
-    }
+    },
+    "en_cola_desde": "2026-12-10T22:19:01+00:00"
   },
   {
     "id": "tristan-union-ouvriere-1843",
@@ -301,6 +311,7 @@
       "fecha": "2026-12-10T22:19:10+00:00",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2920981/",
       "contexto": "american public health association 2010 pmc copyright notice pmcid pmc2920981 pmid 20705963 [why have women passion intellect moral activity these 3 and a place in society where no one of the 3 can be exercised] men say that god punishes for complaining no but men are angry"
-    }
+    },
+    "en_cola_desde": "2026-12-10T22:19:10+00:00"
   }
 ]
