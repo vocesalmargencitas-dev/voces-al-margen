@@ -1,0 +1,20 @@
+{
+  "nombre_cuenta": "Voces al margen",
+  "usuario_instagram": "@voces.al.margen",
+  "api_instagram": "https://graph.instagram.com/v25.0",
+  "rama": "main",
+  "anios_dominio_publico": 80,
+  "minimo_en_cola": 14,
+  "hashtags_fijos": [
+    "#VocesAlMargen",
+    "#citasverificadas",
+    "#historiadelpensamiento"
+  ],
+  "estilos": [
+    "noche",
+    "papel",
+    "tinta"
+  ],
+  "exigir_retrato": false,
+  "permitir_retratos_nc": false
+}

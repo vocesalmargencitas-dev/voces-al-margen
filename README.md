@@ -1,0 +1,105 @@
+# Voces al margen
+
+Cuenta automática de Instagram con citas de pensadoras y pensadores poco conocidos de las humanidades, la filosofía y la ciencia, con especial atención a las mujeres. **Cada cita se comprueba palabra por palabra en una edición digital del texto original antes de publicarse.** Si no aparece en su fuente, no se publica.
+
+## Cómo funciona
+
+| Cuándo | Quién | Qué hace |
+|---|---|---|
+| Cada semana | Tarea programada de Claude | Busca nuevas citas siguiendo [CRITERIOS.md](CRITERIOS.md) y las añade a `data/citas.json` como `pendiente`. |
+| Al añadir citas | GitHub Actions (`Verificar citas`) | Descarga cada fuente y comprueba que el texto aparece palabra por palabra. Marca la cita como `verificada` o `rechazada` y deja un informe en `informes/verificacion.md`. |
+| Cada día, 17:23 UTC | GitHub Actions (`Publicar en Instagram`) | Coge la siguiente cita verificada y **la vuelve a comprobar en la fuente**. Después genera la tarjeta y la publica con su descripción, el texto original y el enlace a la fuente. Actualiza [FUENTES.md](FUENTES.md). |
+| Cada semana | El mismo flujo diario | Renueva el token de Instagram para que no caduque. |
+
+Si algo falla, GitHub te envía un correo con el aviso de que el flujo ha fallado. No tienes que hacer nada más.
+
+Las tarjetas pueden llevar el retrato de la autora o el autor si tú lo añades (ver «Retratos»); si no, salen solo con texto. Todas las citas son de autoras y autores que murieron hace más de 80 años, así que sus obras están en dominio público.
+
+## Configuración inicial (una sola vez, unos 15 minutos)
+
+### 1. Cuenta de Instagram profesional
+
+1. Crea la cuenta en la app de Instagram con el nombre que quieras.
+2. Ve a **Ajustes → Tipo de cuenta y herramientas → Cambiar a cuenta profesional**. Elige **Creador**; no hace falta página de Facebook.
+3. La cuenta tiene que ser **pública**.
+
+### 2. App de Meta y token de acceso
+
+1. Entra en [developers.facebook.com](https://developers.facebook.com/) con tu cuenta de Facebook y regístrate como desarrollador si te lo pide.
+2. **Mis apps → Crear app**. Elige el caso de uso **«Gestionar mensajes y contenido en Instagram»** («Manage messaging & content on Instagram»). Ponle cualquier nombre, por ejemplo `voces-al-margen`.
+3. En el menú de la izquierda: **Instagram → Configuración de la API con inicio de sesión de Instagram** («API setup with Instagram login»).
+4. En **Generar identificadores de acceso** («Generate access tokens»), pulsa **Añadir cuenta**, inicia sesión con la cuenta de Instagram nueva y acepta.
+5. Pulsa **Generar identificador** («Generate token») junto a la cuenta y **copia el token**. Es una cadena larga. No la compartas con nadie.
+
+No hace falta publicar la app ni pasar la revisión de Meta: la app puede publicar en tu propia cuenta porque esa cuenta está añadida a la app.
+
+### 3. Guardar el token en GitHub
+
+1. En este repositorio: **Settings → Secrets and variables → Actions → New repository secret**.
+2. Nombre: `IG_TOKEN`. Valor: el token que copiaste. Pulsa **Add secret**.
+
+### 4. Probar
+
+1. Pestaña **Actions → Publicar en Instagram → Run workflow**, con modo **prueba**. Se genera la tarjeta en `vista_previa/` sin publicar nada.
+2. Si te gusta, repite con modo **publicar**. A partir de ahí se publica sola cada día.
+
+### 5. Biografía sugerida para el perfil
+
+> Pensadoras y pensadores al margen del canon. Cada cita, verificada en su texto original. Cuenta automatizada. Fuentes ↓
+
+En el enlace del perfil, pon la dirección de [FUENTES.md](FUENTES.md) en este repositorio.
+
+## Retratos (opcional)
+
+La cuenta publica igual con o sin foto. Para que una tarjeta lleve retrato:
+
+1. Mira en [retratos/FALTAN.md](retratos/FALTAN.md) qué personas de la cola no tienen foto y cómo deben llamarse los archivos. Se actualiza solo.
+2. Sube a la carpeta `retratos/` dos archivos con ese nombre (en GitHub: **Add file → Upload files**):
+   - la foto: `concepcion-arenal.jpg`, también vale `.jpeg`, `.png` o `.webp`;
+   - un texto `concepcion-arenal.txt` cuya primera línea sea el crédito, por ejemplo: `Foto: Autoría · CC BY 4.0 · Wikimedia Commons · modificada`.
+3. Opcional: añade al .txt una segunda línea `encuadre: 0.2` para subir o bajar el recorte (0 = parte de arriba de la foto, 1 = parte de abajo).
+
+**Licencias de las fotos.** Las tarjetas siempre modifican la foto (recorte, retoque y texto encima), así que solo valen licencias que permitan obras derivadas:
+
+| Licencia o declaración | ¿Se puede usar? | Qué hace falta |
+|---|---|---|
+| Dominio público, Public Domain Mark, CC0 | Sí | Nada obligatorio; se pone el crédito igualmente |
+| CC BY (cualquier versión), licencias abiertas de gobiernos con atribución (OGL del Reino Unido, Licence Ouverte de Francia…) | Sí | Autoría, licencia, enlace y «modificada» en el crédito |
+| CC BY-SA, Free Art License | Sí | Lo mismo, y la tarjeta se comparte con licencia CC BY-SA 4.0: el aviso se añade solo a la descripción |
+| «No known copyright restrictions» (Library of Congress, Flickr Commons) | Solo en fotos anteriores a 1900 | Crédito y enlace a la ficha |
+| CC BY-NC, CC BY-NC-SA, «solo uso no comercial» (por ejemplo, Gallica) | Solo si pones `"permitir_retratos_nc": true` en `config.json` y la cuenta nunca tiene publicidad, patrocinios ni ingresos | Crédito y enlace |
+| CC BY-ND, CC BY-NC-ND, «fair use», «todos los derechos reservados», licencia desconocida | No | — |
+
+La primera línea del .txt debe decir la autoría, la licencia y el origen. Si hay foto pero falta el .txt, la foto no se usa. Esto es una guía práctica, no asesoramiento legal.
+
+Cada estilo tiene su versión con foto: **noche** (foto de fondo con degradado oscuro y la cita abajo), **papel** (foto en blanco y negro arriba) y **tinta** (foto en blanco y negro a la izquierda y la cita a la derecha).
+
+**Automatizar los retratos con otro programa:** cualquier proceso que deje esos dos archivos en `retratos/` con el nombre correcto funciona sin tocar nada más. El nombre del archivo es el nombre de la persona en minúsculas, sin tildes y con guiones (función `slug_autor` de `scripts/tarjeta.py`). La lista de nombres está en `retratos/FALTAN.md`.
+
+**Solo citas con foto:** pon `"exigir_retrato": true` en `config.json`. Ojo: si faltan fotos, la cuenta deja de publicar hasta que las añadas.
+
+## Cambiar cosas
+
+- **Hora de publicación:** línea `cron` de `.github/workflows/publicar.yml`. Está en hora UTC.
+- **Nombre y usuario que salen en la tarjeta:** `config.json`.
+- **Pausar la cuenta:** Actions → Publicar en Instagram → «…» → *Disable workflow*.
+- **Añadir una cita a mano:** sigue la plantilla de [CRITERIOS.md](CRITERIOS.md) y añádela a `data/citas.json` con estado `pendiente`. Se verificará sola.
+
+## Archivos
+
+```
+config.json                 nombre de la cuenta, estilos, ajustes
+data/citas.json             cola de citas y su estado
+data/token.enc              token de Instagram renovado, cifrado (solo se descifra con tu secreto)
+scripts/verificar.py        verificación palabra por palabra contra la fuente
+scripts/validar.py          reglas de formato y de dominio público
+scripts/tarjeta.py          generador de las tarjetas 1080 × 1350
+scripts/publicar.py         publicación en Instagram con la API oficial
+retratos/                   fotos y créditos que añades tú; FALTAN.md dice cuáles faltan
+publicadas/                 tarjetas ya publicadas
+informes/verificacion.md    resultado de la última verificación
+FUENTES.md                  lista pública de citas publicadas con su fuente
+CRITERIOS.md                reglas editoriales y de verificación
+```
+
+Tipografías: Crimson Text y Fira Sans, con licencia SIL Open Font License (ver `fonts/`).
