@@ -11,6 +11,10 @@ on:
         type: choice
         default: prueba
         options: [prueba, publicar]
+      cita:
+        description: "Opcional: id de una cita verificada concreta (vacío = la siguiente de la cola)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -50,4 +54,5 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           MODO: ${{ github.event.inputs.modo || 'publicar' }}
+          CITA: ${{ github.event.inputs.cita || '' }}
         run: python scripts/publicar.py

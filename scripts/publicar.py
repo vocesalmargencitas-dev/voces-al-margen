@@ -5,6 +5,7 @@ Variables de entorno:
   IG_USER_ID         opcional: ID de la cuenta de Instagram; si falta, se obtiene con el token.
   GITHUB_REPOSITORY  usuario/repositorio (lo pone GitHub Actions).
   MODO               «publicar» (por defecto) o «prueba» (genera la tarjeta y el texto sin publicar).
+  CITA               opcional: id de una cita verificada concreta (si no, la siguiente de la cola).
 """
 import base64
 import datetime as dt
@@ -194,8 +195,12 @@ def main():
     n_publicadas = sum(1 for c in citas if c["estado"] == "publicada")
     cambios = [RAIZ / "data" / "citas.json"]
     elegida = None
+    elegir = os.environ.get("CITA", "").strip()
+    if elegir and not any(c["id"] == elegir and c["estado"] == "verificada" for c in citas):
+        print(f"::error::No hay ninguna cita verificada con id «{elegir}».")
+        sys.exit(1)
     for cita in citas:
-        if cita["estado"] != "verificada":
+        if cita["estado"] != "verificada" or (elegir and cita["id"] != elegir):
             continue
         if config.get("exigir_retrato") and not retrato_de(cita):
             print(f"{cita['id']}: espera a que se añada su retrato (exigir_retrato está activado).")
