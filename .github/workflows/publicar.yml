@@ -2,8 +2,8 @@ name: Publicar en Instagram
 
 on:
   schedule:
-    # Todos los días a las 17:23 UTC (18:23 en la España peninsular en invierno, 19:23 en verano)
-    - cron: "23 17 * * *"
+    # Lunes, jueves y sábado a las 17:23 UTC (18:23 en la España peninsular en invierno, 19:23 en verano): una cita cada 2-3 días
+    - cron: "23 17 * * 1,4,6"
   workflow_dispatch:
     inputs:
       modo:
