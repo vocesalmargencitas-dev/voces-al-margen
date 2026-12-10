@@ -78,7 +78,7 @@ Cada estilo tiene su versión con foto: **noche** (foto de fondo con degradado o
 
 **Prioridad de las citas con foto:** cada publicación elige primero, por orden de llegada, las citas cuya autora o autor tiene retrato. Las de solo texto salen cuando no queda ninguna con foto, o cuando llevan más de `dias_maximos_sin_retrato` días (120 por defecto) esperando en la cola, para que no se queden atrás para siempre. Una foto con el lado corto por debajo de `retrato_lado_minimo` píxeles (600) no se usa, porque se vería pixelada; `retratos/FALTAN.md` lo indica.
 
-**Solo citas con foto:** pon `"exigir_retrato": true` en `config.json`. Ojo: si faltan fotos, la cuenta deja de publicar hasta que las añadas.
+**Solo citas con foto (activado):** `"exigir_retrato": true` en `config.json` hace que solo se publiquen citas con retrato; las demás esperan en la cola hasta que aparezca su foto. Si ninguna cita de la cola tiene foto, ese día no se publica nada. Para volver a permitir tarjetas de solo texto, pon `false`.
 
 ## Cambiar cosas
 

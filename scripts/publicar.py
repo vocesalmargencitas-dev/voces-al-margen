@@ -246,7 +246,12 @@ def main():
         guardar_citas(citas)
         if modo == "publicar":
             guardar_en_repo("Verificación previa a publicar", cambios)
-        print("::warning::No hay citas verificadas en la cola. La tarea semanal de búsqueda añadirá más.")
+        esperando = sum(1 for c in citas if c["estado"] == "verificada")
+        if esperando and config.get("exigir_retrato"):
+            print(f"::warning::Hoy no se publica: las {esperando} citas verificadas de la cola no tienen retrato "
+                  "y config.json exige foto. Se publicarán cuando se encuentre su retrato o lleguen citas nuevas con foto.")
+        else:
+            print("::warning::No hay citas verificadas en la cola. La tarea de búsqueda añadirá más.")
         return
 
     estilo = config["estilos"][n_publicadas % len(config["estilos"])]

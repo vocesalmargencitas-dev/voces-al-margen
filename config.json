@@ -15,7 +15,7 @@
     "papel",
     "tinta"
   ],
-  "exigir_retrato": false,
+  "exigir_retrato": true,
   "dias_maximos_sin_retrato": 120,
   "retrato_lado_minimo": 600,
   "permitir_retratos_nc": false,

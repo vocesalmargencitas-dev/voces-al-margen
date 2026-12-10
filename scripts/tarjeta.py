@@ -166,7 +166,9 @@ def escribir_faltan(citas):
             filas.append(f"- **{c['autor']}** ({c['fechas']}) → `{s}.jpg` y `{s}.txt`{nota}")
     texto = ["# Retratos que faltan", "",
              "Sube a esta carpeta la foto y un .txt con el crédito (autoría de la foto, licencia y origen). "
-             "Las citas con foto se publican primero; las que no tienen foto salen después, solo con texto.", ""]
+             + ("Solo se publican citas con foto: las de esta lista esperan en la cola hasta tener retrato."
+                if cargar_config().get("exigir_retrato") else
+                "Las citas con foto se publican primero; las que no tienen foto salen después, solo con texto."), ""]
     texto += filas or ["Todas las personas de la cola tienen retrato."]
     RETRATOS.mkdir(exist_ok=True)
     (RETRATOS / "FALTAN.md").write_text("\n".join(texto) + "\n", encoding="utf-8")
