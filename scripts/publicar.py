@@ -2,6 +2,7 @@
 
 Variables de entorno:
   IG_TOKEN           token de acceso de Instagram (secreto de GitHub). Sin él no se publica nada.
+  IG_USER_ID         opcional: ID de la cuenta de Instagram; si falta, se obtiene con el token.
   GITHUB_REPOSITORY  usuario/repositorio (lo pone GitHub Actions).
   MODO               «publicar» (por defecto) o «prueba» (genera la tarjeta y el texto sin publicar).
 """
@@ -115,11 +116,34 @@ def esperar_url_publica(url, segundos=180):
     raise RuntimeError(f"La imagen no está accesible públicamente: {url}")
 
 
-def publicar_en_instagram(api, token, url_imagen, pie, alt):
+def cuenta_instagram(api, token, config):
+    """Devuelve (id, usuario) de la cuenta profesional a la que da acceso el token."""
+    if config.get("tipo_acceso", "unificado") == "unificado":
+        # Instagram API con inicio de sesión unificado (token de usuario del sistema, graph.facebook.com)
+        if os.environ.get("IG_USER_ID", "").strip():
+            return os.environ["IG_USER_ID"].strip(), config.get("usuario_instagram", "").lstrip("@")
+        datos = llamar("GET", f"{api}/me/assigned_instagram_accounts", token,
+                       params={"fields": "id,username"}).get("data", [])
+        if not datos:
+            raise ErrorInstagram("El token no tiene ninguna cuenta de Instagram asignada.")
+        buscado = config.get("usuario_instagram", "").lstrip("@").lower()
+        elegida = next((c for c in datos if c.get("username", "").lower() == buscado), datos[0])
+        return elegida["id"], elegida.get("username", buscado)
+    # Instagram API con inicio de sesión de Instagram (graph.instagram.com)
     yo = llamar("GET", f"{api}/me", token, params={"fields": "user_id,username"})
-    ig_id = yo.get("user_id") or yo["id"]
-    contenedor = llamar("POST", f"{api}/{ig_id}/media", token,
-                        json={"image_url": url_imagen, "caption": pie, "alt_text": alt})["id"]
+    return yo.get("user_id") or yo["id"], yo.get("username", "")
+
+
+def publicar_en_instagram(api, token, url_imagen, pie, alt, config):
+    ig_id, usuario = cuenta_instagram(api, token, config)
+    cuerpo = {"image_url": url_imagen, "caption": pie, "alt_text": alt}
+    try:
+        contenedor = llamar("POST", f"{api}/{ig_id}/media", token, json=cuerpo)["id"]
+    except ErrorInstagram as e:
+        if "alt_text" not in str(e):
+            raise
+        cuerpo.pop("alt_text")  # por si esta versión de la API no admite texto alternativo
+        contenedor = llamar("POST", f"{api}/{ig_id}/media", token, json=cuerpo)["id"]
     for _ in range(30):
         estado = llamar("GET", f"{api}/{contenedor}", token, params={"fields": "status_code"}).get("status_code")
         if estado == "FINISHED":
@@ -133,7 +157,7 @@ def publicar_en_instagram(api, token, url_imagen, pie, alt):
         enlace = llamar("GET", f"{api}/{media_id}", token, params={"fields": "permalink"}).get("permalink", "")
     except ErrorInstagram:
         pass
-    return media_id, enlace, yo.get("username", "")
+    return media_id, enlace, usuario
 
 
 # --------------------------------------------------------------- fuentes
@@ -205,16 +229,19 @@ def main():
         print("Modo prueba: tarjeta guardada en vista_previa/, no se ha publicado nada.")
         return
 
-    token = token_vigente(secreto)
-    token, rutas_token = renovar_token(secreto, token)
-    cambios += rutas_token
+    if config.get("tipo_acceso", "unificado") == "unificado":
+        token, rutas_token = secreto, []  # el token de usuario del sistema no caduca
+    else:
+        token = token_vigente(secreto)
+        token, rutas_token = renovar_token(secreto, token)
+        cambios += rutas_token
 
     guardar_en_repo(f"Tarjeta: {elegida['id']}", [imagen, *rutas_token])
     url = f"https://raw.githubusercontent.com/{repo}/{config['rama']}/{carpeta}/{imagen.name}"
     esperar_url_publica(url)
 
     media_id, enlace, usuario = publicar_en_instagram(config["api_instagram"], token, url, pie,
-                                                      texto_alternativo(elegida, bool(retrato)))
+                                                      texto_alternativo(elegida, bool(retrato)), config)
     elegida.update({"estado": "publicada", "publicada_en": ahora_iso(), "instagram_id": media_id,
                     "instagram": enlace, "estilo": estilo, "retrato": credito})
     guardar_citas(citas)
