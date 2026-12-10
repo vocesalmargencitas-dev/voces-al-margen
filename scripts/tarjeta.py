@@ -1,0 +1,340 @@
+"""Genera la tarjeta 1080x1350 (4:5) en JPEG para Instagram.
+
+Si en retratos/ hay una foto de la autora o el autor (aportada por el usuario, con su crédito),
+la tarjeta la incluye. Si no, se genera una tarjeta solo tipográfica.
+
+Archivos de cada retrato (el nombre sale del nombre de la persona, sin tildes):
+  retratos/concepcion-arenal.jpg   (o .jpeg, .png, .webp)
+  retratos/concepcion-arenal.txt   1.ª línea: crédito, p. ej. «Foto: Autoría · Dominio público · Wikimedia Commons»
+                                   línea opcional: «encuadre: 0.25» (0 = arriba, 1 = abajo)
+"""
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from comun import RAIZ, cargar_config, cargar_citas, linea_obra, pie_tarjeta  # noqa: E402
+
+ANCHO, ALTO = 1080, 1350
+MARGEN = 96
+FUENTES = RAIZ / "fonts"
+RETRATOS = RAIZ / "retratos"
+EXTENSIONES = (".jpg", ".jpeg", ".png", ".webp")
+
+PALETAS = {
+    "noche": {"fondo": "#14110f", "texto": "#f3eee6", "suave": "#a59c90", "acento": "#d9a441", "linea": "#2a2622"},
+    "papel": {"fondo": "#f3ede2", "texto": "#1f1b17", "suave": "#6e655b", "acento": "#a5432b", "linea": "#ddd3c3"},
+    "tinta": {"fondo": "#18263a", "texto": "#f1ebdf", "suave": "#a7b2c1", "acento": "#9fcbb5", "linea": "#25364d"},
+}
+
+
+# ------------------------------------------------------------- utilidades
+
+def fuente(nombre, tam):
+    return ImageFont.truetype(str(FUENTES / nombre), tam)
+
+
+def rgb(hexa):
+    hexa = hexa.lstrip("#")
+    return tuple(int(hexa[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def con_espaciado(draw, xy, texto, f, color, espaciado=0.0, ancla_derecha=False):
+    ancho = sum(f.getlength(c) for c in texto) + espaciado * max(len(texto) - 1, 0)
+    x, y = xy
+    if ancla_derecha:
+        x -= ancho
+    for c in texto:
+        draw.text((x, y), c, font=f, fill=color)
+        x += f.getlength(c) + espaciado
+    return ancho
+
+
+def partir(texto, f, ancho_max):
+    lineas, actual = [], ""
+    for palabra in texto.split():
+        prueba = f"{actual} {palabra}".strip()
+        if f.getlength(prueba) <= ancho_max or not actual:
+            actual = prueba
+        else:
+            lineas.append(actual)
+            actual = palabra
+    if actual:
+        lineas.append(actual)
+    return lineas
+
+
+def partir_sin_viudas(texto, f, ancho_max):
+    lineas = partir(texto, f, ancho_max)
+    if len(lineas) > 1 and len(lineas[-1].split()) == 1:
+        for factor in (0.95, 0.9, 0.86):
+            alt = partir(texto, f, ancho_max * factor)
+            if len(alt) == len(lineas) and len(alt[-1].split()) > 1:
+                return alt
+    return lineas
+
+
+def ajustar(texto, nombre_fuente, ancho_max, alto_max, tam_max, tam_min, interlinea=1.3, max_lineas=10):
+    for tam in range(tam_max, tam_min - 1, -2):
+        f = fuente(nombre_fuente, tam)
+        lineas = partir_sin_viudas(texto, f, ancho_max)
+        if len(lineas) * tam * interlinea <= alto_max and len(lineas) <= max_lineas:
+            return f, lineas, tam
+    f = fuente(nombre_fuente, tam_min)
+    return f, partir_sin_viudas(texto, f, ancho_max), tam_min
+
+
+# --------------------------------------------------------------- retratos
+
+def slug_autor(autor):
+    base = unicodedata.normalize("NFKD", autor).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", base).strip("-")
+
+
+def retrato_de(cita):
+    """Devuelve {'ruta', 'credito', 'foco'} si hay foto y crédito para esta persona; si no, None."""
+    slug = slug_autor(cita["autor"])
+    foto = next((RETRATOS / f"{slug}{ext}" for ext in EXTENSIONES if (RETRATOS / f"{slug}{ext}").exists()), None)
+    texto = RETRATOS / f"{slug}.txt"
+    if not foto:
+        return None
+    if not texto.exists():
+        print(f"::warning::Hay foto de {cita['autor']} pero falta {texto.name} con el crédito: no se usa.")
+        return None
+    lineas = [l.strip() for l in texto.read_text(encoding="utf-8").splitlines() if l.strip()]
+    if not lineas:
+        print(f"::warning::{texto.name} está vacío: falta el crédito de la foto.")
+        return None
+    credito = lineas[0]
+    if not re.match(r"(foto|retrato|imagen|grabado|pintura)\b", credito, re.I):
+        credito = "Foto: " + credito
+    foco = 0.25
+    for l in lineas[1:]:
+        m = re.match(r"encuadre\s*:\s*([0-9.]+)", l, re.I)
+        if m:
+            foco = max(0.0, min(1.0, float(m.group(1))))
+    return {"ruta": foto, "credito": credito, "foco": foco}
+
+
+def escribir_faltan(citas):
+    """retratos/FALTAN.md: qué personas de la cola aún no tienen foto y cómo llamar los archivos."""
+    vistas, filas = set(), []
+    for c in citas:
+        if c["estado"] not in ("pendiente", "verificada") or c["autor"] in vistas:
+            continue
+        vistas.add(c["autor"])
+        if not retrato_de(c):
+            s = slug_autor(c["autor"])
+            filas.append(f"- **{c['autor']}** ({c['fechas']}) → `{s}.jpg` y `{s}.txt`")
+    texto = ["# Retratos que faltan", "",
+             "Sube a esta carpeta la foto y un .txt con el crédito (autoría de la foto, licencia y origen). "
+             "Las citas sin foto se publican igualmente, solo con texto.", ""]
+    texto += filas or ["Todas las personas de la cola tienen retrato."]
+    RETRATOS.mkdir(exist_ok=True)
+    (RETRATOS / "FALTAN.md").write_text("\n".join(texto) + "\n", encoding="utf-8")
+    return RETRATOS / "FALTAN.md"
+
+
+def recortar(img, ancho, alto, foco):
+    img = ImageOps.exif_transpose(img).convert("RGB")
+    escala = max(ancho / img.width, alto / img.height)
+    nw, nh = round(img.width * escala), round(img.height * escala)
+    img = img.resize((nw, nh), Image.LANCZOS)
+    x = (nw - ancho) // 2
+    y = round((nh - alto) * foco)
+    return img.crop((x, y, x + ancho, y + alto))
+
+
+def en_gris(img, contraste=1.12):
+    return ImageEnhance.Contrast(ImageOps.grayscale(img)).enhance(contraste).convert("RGB")
+
+
+def degradado(ancho, alto, color, paradas):
+    """Capa RGBA vertical. paradas = [(posición 0-1, opacidad 0-1), ...]."""
+    capa = Image.new("RGBA", (ancho, alto), color + (0,))
+    px = []
+    for y in range(alto):
+        t = y / max(alto - 1, 1)
+        for (p0, a0), (p1, a1) in zip(paradas, paradas[1:]):
+            if p0 <= t <= p1:
+                a = a0 + (a1 - a0) * ((t - p0) / (p1 - p0) if p1 > p0 else 0)
+                break
+        else:
+            a = paradas[-1][1]
+        px.append(round(a * 255))
+    mascara = Image.new("L", (1, alto))
+    mascara.putdata(px)
+    capa.putalpha(mascara.resize((ancho, alto)))
+    return capa
+
+
+# ------------------------------------------------------- piezas comunes
+
+def cabecera(d, cita, config, p, x, ancho, apilada=False):
+    f_cab = fuente("FiraSans-Medium.ttf", 23)
+    f_disc = fuente("FiraSans-Regular.ttf", 21)
+    con_espaciado(d, (x, MARGEN - 8), config["nombre_cuenta"].upper(), f_cab, p["acento"], 4)
+    if apilada:
+        con_espaciado(d, (x, MARGEN + 26), cita["disciplina"].upper(), f_disc, p["suave"], 3)
+        return MARGEN + 60
+    con_espaciado(d, (x + ancho, MARGEN - 6), cita["disciplina"].upper(), f_disc, p["suave"], 3, ancla_derecha=True)
+    d.line([(x, MARGEN + 38), (x + ancho, MARGEN + 38)], fill=p["linea"], width=2)
+    return MARGEN + 40
+
+
+def pie(d, cita, config, p, x, ancho):
+    y = ALTO - MARGEN + 8
+    usuario = config.get("usuario_instagram", "")
+    if ancho >= 760:
+        f = fuente("FiraSans-Regular.ttf", 19)
+        d.text((x, y), pie_tarjeta(cita, config), font=f, fill=p["suave"], anchor="ls")
+        d.text((x + ancho, y), usuario, font=f, fill=p["suave"], anchor="rs")
+        return y
+    f = fuente("FiraSans-Regular.ttf", 17)
+    lineas = partir(pie_tarjeta(cita, config), f, ancho)
+    for linea in reversed(lineas):
+        d.text((x, y), linea, font=f, fill=p["suave"], anchor="ls")
+        y -= 24
+    d.text((x, y - 4), usuario, font=f, fill=p["acento"], anchor="ls")
+    return y - 24
+
+
+def bloque_autor(d, cita, p, x, ancho, y_base, tam_autor=50):
+    """Dibuja de abajo arriba obra, fechas, autor y una regla de acento. Devuelve la y de la regla."""
+    f_obra, lineas_obra, tam_obra = ajustar(linea_obra(cita), "CrimsonText-Italic.ttf", ancho, 80, 31, 22, 1.2, 2)
+    y = y_base
+    for linea in reversed(lineas_obra):
+        d.text((x, y), linea, font=f_obra, fill=p["suave"], anchor="ls")
+        y -= int(tam_obra * 1.2)
+    d.text((x, y - 4), cita["fechas"], font=fuente("FiraSans-Regular.ttf", 23), fill=p["suave"], anchor="ls")
+    y -= 40
+    f_autor, lineas_autor, tam = ajustar(cita["autor"], "CrimsonText-SemiBold.ttf", ancho, 120, tam_autor, 32, 1.1, 2)
+    for linea in reversed(lineas_autor):
+        d.text((x, y), linea, font=f_autor, fill=p["texto"], anchor="ls")
+        y -= int(tam * 1.1)
+    y_regla = y - 22
+    d.rectangle([x, y_regla, x + 72, y_regla + 4], fill=p["acento"])
+    return y_regla
+
+
+def escribir_cita(d, texto, p, x, ancho, y_sup, y_inf, tam_max, tam_min, alineacion="arriba"):
+    f, lineas, tam = ajustar(texto, "CrimsonText-Regular.ttf", ancho, y_inf - y_sup, tam_max, tam_min, 1.28, 11)
+    paso = int(tam * 1.28)
+    alto = len(lineas) * paso
+    if alineacion == "abajo":
+        y = y_inf - alto
+    elif alineacion == "centro":
+        y = y_sup + max(0, (y_inf - y_sup - alto) // 2)
+    else:
+        y = y_sup + max(0, (y_inf - y_sup - alto) // 3)
+    y_primera = y
+    for linea in lineas:
+        d.text((x, y), linea, font=f, fill=p["texto"])
+        y += paso
+    return y_primera, tam
+
+
+def credito_en(d, texto, x, y, ancho, color, ancla="ls", tam=16):
+    f = fuente("FiraSans-Regular.ttf", tam)
+    lineas = partir(texto, f, ancho)[:3]
+    for i, linea in enumerate(lineas):
+        d.text((x, y + i * (tam + 6)), linea, font=f, fill=color, anchor=ancla)
+
+
+# ------------------------------------------------------------ maquetas
+
+def solo_texto(cita, p, config):
+    img = Image.new("RGB", (ANCHO, ALTO), p["fondo"])
+    d = ImageDraw.Draw(img)
+    util = ANCHO - 2 * MARGEN
+    cabecera(d, cita, config, p, MARGEN, util)
+    pie(d, cita, config, p, MARGEN, util)
+    y_regla = bloque_autor(d, cita, p, MARGEN, util, ALTO - MARGEN + 8 - 62)
+    zona_sup = MARGEN + 110
+    d.text((MARGEN - 8, zona_sup - 40), "“", font=fuente("CrimsonText-SemiBold.ttf", 240), fill=p["acento"])
+    escribir_cita(d, cita["texto_tarjeta"], p, MARGEN, util, zona_sup + 150, y_regla - 70, 86, 34)
+    return img
+
+
+def noche_con_foto(cita, p, config, r):
+    """Foto a sangre con degradado oscuro y la cita abajo (como el estilo «Oscuro elegante»)."""
+    foto = recortar(Image.open(r["ruta"]), ANCHO, ALTO, r["foco"])
+    img = ImageEnhance.Color(foto).enhance(0.85).convert("RGBA")
+    fondo = rgb(p["fondo"])
+    img.alpha_composite(degradado(ANCHO, ALTO, fondo, [(0, 0.0), (0.26, 0.05), (0.48, 0.72), (0.72, 0.95), (1, 0.99)]))
+    img.alpha_composite(degradado(ANCHO, ALTO, fondo, [(0, 0.8), (0.17, 0.0), (1, 0.0)]))
+    img = img.convert("RGB")
+    d = ImageDraw.Draw(img)
+    util = ANCHO - 2 * MARGEN
+    y_cab = cabecera(d, cita, config, p, MARGEN, util)
+    credito_en(d, r["credito"], ANCHO - MARGEN, y_cab + 26, util * 0.6, p["suave"], ancla="rs")
+    pie(d, cita, config, p, MARGEN, util)
+    y_regla = bloque_autor(d, cita, p, MARGEN, util, ALTO - MARGEN + 8 - 62)
+    y_primera, tam = escribir_cita(d, cita["texto_tarjeta"], p, MARGEN, util, int(ALTO * 0.47), y_regla - 48,
+                                   64, 32, "abajo")
+    d.text((MARGEN - 6, y_primera - 18), "“", font=fuente("CrimsonText-SemiBold.ttf", 140),
+           fill=p["acento"], anchor="ls")
+    return img
+
+
+def papel_con_foto(cita, p, config, r):
+    """Papel crema, foto en blanco y negro arriba y la cita debajo (estilo «B/N editorial»)."""
+    img = Image.new("RGB", (ANCHO, ALTO), p["fondo"])
+    d = ImageDraw.Draw(img)
+    d.rectangle([34, 34, ANCHO - 34, ALTO - 34], outline=p["linea"], width=3)
+    util = ANCHO - 2 * MARGEN
+    y_cab = cabecera(d, cita, config, p, MARGEN, util)
+    alto_foto = round(ALTO * 0.36)
+    y_foto = y_cab + 24
+    img.paste(en_gris(recortar(Image.open(r["ruta"]), util, alto_foto, r["foco"])), (MARGEN, y_foto))
+    y_bajo = y_foto + alto_foto
+    credito_en(d, r["credito"], ANCHO - MARGEN, y_bajo + 26, util, p["suave"], ancla="rs")
+    pie(d, cita, config, p, MARGEN, util)
+    y_regla = bloque_autor(d, cita, p, MARGEN, util, ALTO - MARGEN + 8 - 62, tam_autor=46)
+    escribir_cita(d, cita["texto_tarjeta"], p, MARGEN, util, y_bajo + 64, y_regla - 40, 58, 30, "centro")
+    return img
+
+
+def tinta_con_foto(cita, p, config, r):
+    """Foto en blanco y negro a la izquierda y la cita a la derecha (estilo «Dividido»)."""
+    img = Image.new("RGB", (ANCHO, ALTO), p["fondo"])
+    corte = round(ANCHO * 0.43)
+    foto = en_gris(recortar(Image.open(r["ruta"]), corte, ALTO, r["foco"])).convert("RGBA")
+    foto.alpha_composite(degradado(corte, ALTO, (0, 0, 0), [(0, 0), (0.8, 0), (1, 0.75)]))
+    img.paste(foto.convert("RGB"), (0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([corte, 0, corte + 5, ALTO], fill=p["acento"])
+    credito_en(d, r["credito"], 36, ALTO - 96, corte - 72, "#e8e4dc")
+    x = corte + 56
+    ancho = ANCHO - x - 64
+    y_cab = cabecera(d, cita, config, p, x, ancho, apilada=True)
+    y_pie = pie(d, cita, config, p, x, ancho)
+    y_regla = bloque_autor(d, cita, p, x, ancho, y_pie - 40, tam_autor=42)
+    escribir_cita(d, cita["texto_tarjeta"], p, x, ancho, y_cab + 60, y_regla - 50, 52, 28, "centro")
+    return img
+
+
+MAQUETAS_CON_FOTO = {"noche": noche_con_foto, "papel": papel_con_foto, "tinta": tinta_con_foto}
+
+
+def generar(cita, estilo, salida, config=None):
+    config = config or cargar_config()
+    p = PALETAS[estilo]
+    r = retrato_de(cita)
+    img = MAQUETAS_CON_FOTO[estilo](cita, p, config, r) if r else solo_texto(cita, p, config)
+    salida = Path(salida)
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(salida, "JPEG", quality=92, optimize=True)
+    return salida
+
+
+if __name__ == "__main__":
+    # Uso: python scripts/tarjeta.py [carpeta_salida]  -> genera una vista previa de cada cita
+    destino = Path(sys.argv[1] if len(sys.argv) > 1 else "vista_previa")
+    cfg = cargar_config()
+    for i, c in enumerate(cargar_citas()):
+        estilo = cfg["estilos"][i % len(cfg["estilos"])]
+        print(generar(c, estilo, destino / f"{c['id']}.jpg", cfg))
