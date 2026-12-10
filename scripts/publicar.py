@@ -44,7 +44,7 @@ def guardar_en_repo(mensaje, rutas):
     git("commit", "-q", "-m", mensaje)
     for intento in range(4):
         try:
-            git("pull", "-q", "--rebase")
+            git("pull", "-q", "--rebase", "--autostash")
             git("push", "-q")
             return
         except subprocess.CalledProcessError:
