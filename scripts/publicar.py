@@ -224,6 +224,12 @@ def main():
     print(f"Cita elegida: {elegida['id']} (estilo {estilo}, {'con' if retrato else 'sin'} retrato)\n\n{pie}\n")
 
     if modo != "publicar":
+        if secreto:
+            try:
+                ig_id, usuario = cuenta_instagram(config["api_instagram"], secreto, config)
+                print(f"Token correcto: da acceso a @{usuario} (id {ig_id}).")
+            except ErrorInstagram as e:
+                print(f"::error::El token no funciona: {e}")
         guardar_citas(citas)
         guardar_en_repo(f"Vista previa: {elegida['id']}", [imagen])
         print("Modo prueba: tarjeta guardada en vista_previa/, no se ha publicado nada.")
