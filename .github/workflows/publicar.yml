@@ -34,9 +34,20 @@ jobs:
         run: |
           git config user.name "voces-al-margen-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Obtener y guardar retratos
+        continue-on-error: true
+        run: |
+          python scripts/retratos.py
+          if ! git status --porcelain -- retratos/ | grep -q .; then
+            echo "No hay cambios en retratos/"
+            exit 0
+          fi
+          git add retratos/
+          git commit -m "Retratos"
+          git pull --rebase
+          git push
       - name: Publicar la siguiente cita verificada
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           MODO: ${{ github.event.inputs.modo || 'publicar' }}
         run: python scripts/publicar.py
