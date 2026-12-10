@@ -9,7 +9,6 @@ Cuenta automática de Instagram con citas de pensadoras y pensadores poco conoci
 | Cada semana | Tarea programada de Claude | Busca nuevas citas siguiendo [CRITERIOS.md](CRITERIOS.md) y las añade a `data/citas.json` como `pendiente`. |
 | Al añadir citas | GitHub Actions (`Verificar citas`) | Descarga cada fuente y comprueba que el texto aparece palabra por palabra. Marca la cita como `verificada` o `rechazada` y deja un informe en `informes/verificacion.md`. |
 | Cada día, 17:23 UTC | GitHub Actions (`Publicar en Instagram`) | Coge la siguiente cita verificada y **la vuelve a comprobar en la fuente**. Después genera la tarjeta y la publica con su descripción, el texto original y el enlace a la fuente. Actualiza [FUENTES.md](FUENTES.md). |
-| Cada semana | El mismo flujo diario | Renueva el token de Instagram para que no caduque. |
 
 Si algo falla, GitHub te envía un correo con el aviso de que el flujo ha fallado. No tienes que hacer nada más.
 
@@ -25,13 +24,14 @@ Las tarjetas pueden llevar el retrato de la autora o el autor si tú lo añades 
 
 ### 2. App de Meta y token de acceso
 
-1. Entra en [developers.facebook.com](https://developers.facebook.com/) con tu cuenta de Facebook y regístrate como desarrollador si te lo pide.
-2. **Mis apps → Crear app**. Elige el caso de uso **«Gestionar mensajes y contenido en Instagram»** («Manage messaging & content on Instagram»). Ponle cualquier nombre, por ejemplo `voces-al-margen`.
-3. En el menú de la izquierda: **Instagram → Configuración de la API con inicio de sesión de Instagram** («API setup with Instagram login»).
-4. En **Generar identificadores de acceso** («Generate access tokens»), pulsa **Añadir cuenta**, inicia sesión con la cuenta de Instagram nueva y acepta.
-5. Pulsa **Generar identificador** («Generate token») junto a la cuenta y **copia el token**. Es una cadena larga. No la compartas con nadie.
+Desde noviembre de 2026, las apps nuevas usan la **API de Instagram con inicio de sesión unificado**. Esta cuenta ya tiene creada la app `voces-al-margen`, que pertenece al portfolio comercial «Voces al margen». La cuenta @voces.al.margen está añadida como evaluadora de Instagram.
 
-No hace falta publicar la app ni pasar la revisión de Meta: la app puede publicar en tu propia cuenta porque esa cuenta está añadida a la app.
+Para generar el token:
+1. En [developers.facebook.com](https://developers.facebook.com/apps/), abre la app **voces-al-margen** → **Casos de uso** → **API de Instagram** → **Personalizar** → **API setup with Unified login**.
+2. En el paso **2. Generar tokens de acceso**, pulsa **Generar token** junto a @voces.al.margen y acepta los permisos.
+3. **Copia el token.** Solo se muestra una vez. Es un token de usuario del sistema que **no caduca**, así que no hay que renovarlo.
+
+No hace falta pasar la revisión de Meta: la app puede publicar en @voces.al.margen porque esa cuenta tiene un rol en la app.
 
 ### 3. Guardar el token en GitHub
 

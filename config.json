@@ -1,7 +1,7 @@
 {
   "nombre_cuenta": "Voces al margen",
   "usuario_instagram": "@voces.al.margen",
-  "api_instagram": "https://graph.instagram.com/v25.0",
+  "api_instagram": "https://graph.facebook.com/v26.0",
   "rama": "main",
   "anios_dominio_publico": 80,
   "minimo_en_cola": 14,
@@ -16,5 +16,6 @@
     "tinta"
   ],
   "exigir_retrato": false,
-  "permitir_retratos_nc": false
+  "permitir_retratos_nc": false,
+  "tipo_acceso": "unificado"
 }
