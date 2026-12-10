@@ -25,7 +25,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import (RAIZ, ahora_iso, cargar_citas, cargar_config, guardar_citas, linea_obra,  # noqa: E402
                    pie_de_foto, texto_alternativo, verificar_cita)
-from tarjeta import escribir_faltan, generar, retrato_de  # noqa: E402
+from tarjeta import escribir_faltan, estilo_nitido, generar, retrato_de  # noqa: E402
 
 RUTA_TOKEN = RAIZ / "data" / "token.enc"
 RUTA_META = RAIZ / "data" / "token_meta.json"
@@ -255,6 +255,7 @@ def main():
         return
 
     estilo = config["estilos"][n_publicadas % len(config["estilos"])]
+    estilo = estilo_nitido(retrato_de(elegida, avisar=False), estilo, config) or estilo  # donde la foto se vea nítida
     carpeta = "publicadas" if modo == "publicar" else "vista_previa"
     imagen = generar(elegida, estilo, RAIZ / carpeta / f"{elegida['id']}.jpg", config)
     retrato = retrato_de(elegida)

@@ -95,6 +95,25 @@ def slug_autor(autor):
 
 
 LADO_MINIMO = 600  # px del lado corto; por debajo, la foto se ve pixelada en la tarjeta
+AMPLIACION_MAXIMA = 1.6  # cuánto se puede ampliar una foto sin que se note borrosa
+# Hueco que ocupa la foto en cada estilo (ancho, alto). La foto se recorta para llenarlo.
+HUECO_FOTO = {"noche": (ANCHO, ALTO), "papel": (ANCHO - 2 * MARGEN, round(ALTO * 0.36)),
+              "tinta": (round(ANCHO * 0.43), ALTO)}
+
+
+def ampliacion(tamano, estilo):
+    """Cuántas veces hay que ampliar una foto de ese tamaño para llenar el hueco del estilo."""
+    hueco_ancho, hueco_alto = HUECO_FOTO[estilo]
+    return max(hueco_ancho / tamano[0], hueco_alto / tamano[1])
+
+
+def estilo_nitido(retrato, preferido, config):
+    """El estilo preferido si la foto se ve nítida en él; si no, otro estilo donde sí. None si en ninguno."""
+    if not retrato:
+        return preferido
+    limite = config.get("retrato_ampliacion_maxima", AMPLIACION_MAXIMA)
+    estilos = [preferido] + [e for e in config.get("estilos", list(HUECO_FOTO)) if e != preferido]
+    return next((e for e in estilos if e in HUECO_FOTO and ampliacion(retrato["tamano"], e) <= limite), None)
 
 
 def limpiar_credito(credito):
@@ -135,8 +154,10 @@ def retrato_de(cita, avisar=True):
         if avisar:
             print(f"::warning::No se puede abrir {foto.name}: no se usa.")
         return None
-    minimo = cargar_config().get("retrato_lado_minimo", LADO_MINIMO)
-    if min(ancho, alto) < minimo:
+    config = cargar_config()
+    minimo = config.get("retrato_lado_minimo", LADO_MINIMO)
+    limite = config.get("retrato_ampliacion_maxima", AMPLIACION_MAXIMA)
+    if min(ancho, alto) < minimo or min(ampliacion((ancho, alto), e) for e in HUECO_FOTO) > limite:
         if avisar:
             print(f"::warning::La foto de {cita['autor']} es demasiado pequeña ({ancho}×{alto} px, mínimo "
                   f"{minimo} px de lado corto): se publica sin foto. Bórrala de retratos/ para que se busque otra.")
@@ -149,7 +170,7 @@ def retrato_de(cita, avisar=True):
         m = re.match(r"encuadre\s*:\s*([0-9.]+)", l, re.I)
         if m:
             foco = max(0.0, min(1.0, float(m.group(1))))
-    return {"ruta": foto, "credito": credito, "foco": foco}
+    return {"ruta": foto, "credito": credito, "foco": foco, "tamano": (ancho, alto)}
 
 
 def escribir_faltan(citas):
@@ -361,6 +382,8 @@ def generar(cita, estilo, salida, config=None):
     config = config or cargar_config()
     p = PALETAS[estilo]
     r = retrato_de(cita)
+    estilo = estilo_nitido(r, estilo, config) or estilo
+    p = PALETAS[estilo]
     img = MAQUETAS_CON_FOTO[estilo](cita, p, config, r) if r else solo_texto(cita, p, config)
     salida = Path(salida)
     salida.parent.mkdir(parents=True, exist_ok=True)
