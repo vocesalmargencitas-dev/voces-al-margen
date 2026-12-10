@@ -6,9 +6,9 @@ Cuenta automática de Instagram con citas de pensadoras y pensadores poco conoci
 
 | Cuándo | Quién | Qué hace |
 |---|---|---|
-| Cada semana | Tarea programada de Claude | Busca nuevas citas siguiendo [CRITERIOS.md](CRITERIOS.md) y las añade a `data/citas.json` como `pendiente`. |
+| Domingos y miércoles | Tarea programada de Claude | Busca nuevas citas siguiendo [CRITERIOS.md](CRITERIOS.md) y las añade a `data/citas.json` como `pendiente`, hasta tener unas 60 en cola (unos cinco meses de publicaciones). |
 | Al añadir citas | GitHub Actions (`Verificar citas`) | Descarga cada fuente y comprueba que el texto aparece palabra por palabra. Marca la cita como `verificada` o `rechazada` y deja un informe en `informes/verificacion.md`. |
-| Cada día, 17:23 UTC | GitHub Actions (`Publicar en Instagram`) | Coge la siguiente cita verificada y **la vuelve a comprobar en la fuente**. Después genera la tarjeta y la publica con su descripción, el texto original y el enlace a la fuente. Actualiza [FUENTES.md](FUENTES.md). |
+| Lunes, jueves y sábado, 17:23 UTC (una cita cada 2-3 días) | GitHub Actions (`Publicar en Instagram`) | Coge la siguiente cita verificada y **la vuelve a comprobar en la fuente**. Después genera la tarjeta y la publica con su descripción, el texto original y el enlace a la fuente. Actualiza [FUENTES.md](FUENTES.md). |
 
 Si algo falla, GitHub te envía un correo con el aviso de que el flujo ha fallado. No tienes que hacer nada más.
 
@@ -41,7 +41,7 @@ No hace falta pasar la revisión de Meta: la app puede publicar en @voces.al.mar
 ### 4. Probar
 
 1. Pestaña **Actions → Publicar en Instagram → Run workflow**, con modo **prueba**. Se genera la tarjeta en `vista_previa/` sin publicar nada.
-2. Si te gusta, repite con modo **publicar**. A partir de ahí se publica sola cada día.
+2. Si te gusta, repite con modo **publicar**. A partir de ahí se publica sola los lunes, jueves y sábados.
 
 ### 5. Biografía sugerida para el perfil
 
