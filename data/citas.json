@@ -1,7 +1,7 @@
 [
   {
     "id": "mitchell-imaginacion-ciencia",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Maria Mitchell",
     "fechas": "1818–1889",
     "fallecimiento": 1889,
@@ -17,13 +17,24 @@
     "bio": "Astrónoma estadounidense. En 1847 descubrió un cometa con un pequeño telescopio y al año siguiente fue la primera mujer elegida miembro de la Academia Estadounidense de las Artes y las Ciencias. Fue profesora de astronomía en el Vassar College.",
     "fuente_nombre": "Project Gutenberg, eBook n.º 10202",
     "fuente_url": "https://www.gutenberg.org/ebooks/10202",
-    "urls_verificacion": ["https://www.gutenberg.org/cache/epub/10202/pg10202.txt"],
-    "etiquetas": ["#astronomía", "#mujeresenlaciencia", "#historiadelaciencia"],
-    "verificacion": null
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/10202/pg10202.txt"
+    ],
+    "etiquetas": [
+      "#astronomía",
+      "#mujeresenlaciencia",
+      "#historiadelaciencia"
+    ],
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-10T22:18:58+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/10202/pg10202.txt",
+      "contexto": "man of to morrow but a middle man among these different selves [we especially need imagination in science it is not all mathematics nor all logic but it is somewhat beauty and poetry] there will come with the greater love of science greater love to"
+    }
   },
   {
     "id": "arenal-educacion-mujer-1892",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Concepción Arenal",
     "fechas": "1820–1893",
     "fallecimiento": 1893,
@@ -39,13 +50,24 @@
     "bio": "Jurista, ensayista y reformadora penitenciaria (Ferrol, 1820 – Vigo, 1893). Fue visitadora de prisiones de mujeres y es una de las pioneras del feminismo en España.",
     "fuente_nombre": "Marxists Internet Archive (texto procedente de Wikisource)",
     "fuente_url": "https://www.marxists.org/espanol/tematica/mujer/autores/arenal/1892/001.htm",
-    "urls_verificacion": ["https://www.marxists.org/espanol/tematica/mujer/autores/arenal/1892/001.htm"],
-    "etiquetas": ["#feminismo", "#educación", "#historiadeEspaña"],
-    "verificacion": null
+    "urls_verificacion": [
+      "https://www.marxists.org/espanol/tematica/mujer/autores/arenal/1892/001.htm"
+    ],
+    "etiquetas": [
+      "#feminismo",
+      "#educación",
+      "#historiadeEspaña"
+    ],
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-10T22:18:59+00:00",
+      "url": "https://www.marxists.org/espanol/tematica/mujer/autores/arenal/1892/001.htm",
+      "contexto": "y la buena persona es ilusoria si se prescinde de la personalidad [es un error grave y de los más perjudiciales inculcar a la mujer que su misión única es la de esposa y madre] equivale a decirle que por sí no puede ser nada y aniquilar"
+    }
   },
   {
     "id": "cavendish-margarita-primera",
-    "estado": "pendiente",
+    "estado": "rechazada",
     "autor": "Margaret Cavendish",
     "fechas": "1623–1673",
     "fallecimiento": 1673,
@@ -61,13 +83,25 @@
     "bio": "Filósofa natural y escritora inglesa. Discutió con los científicos experimentales de su tiempo y en 1667 fue la primera mujer invitada a una sesión de la Royal Society de Londres. «The Blazing World» se considera una de las primeras obras de ciencia ficción.",
     "fuente_nombre": "Project Gutenberg, eBook n.º 51783",
     "fuente_url": "https://www.gutenberg.org/ebooks/51783",
-    "urls_verificacion": ["https://www.gutenberg.org/cache/epub/51783/pg51783.txt"],
-    "etiquetas": ["#filosofía", "#cienciaficción", "#mujeresenlaciencia"],
-    "verificacion": null
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/51783/pg51783.txt"
+    ],
+    "etiquetas": [
+      "#filosofía",
+      "#cienciaficción",
+      "#mujeresenlaciencia"
+    ],
+    "verificacion": {
+      "ok": false,
+      "fecha": "2026-12-10T22:18:59+00:00",
+      "errores": [
+        "https://www.gutenberg.org/cache/epub/51783/pg51783.txt: el texto no aparece palabra por palabra"
+      ]
+    }
   },
   {
     "id": "sorjuana-aristoteles-guisado",
-    "estado": "pendiente",
+    "estado": "rechazada",
     "autor": "Sor Juana Inés de la Cruz",
     "fechas": "c. 1648–1695",
     "fallecimiento": 1695,
@@ -83,13 +117,25 @@
     "bio": "Monja jerónima, poeta y pensadora novohispana. En su «Respuesta a Sor Filotea» defendió el derecho de las mujeres a estudiar y a enseñar, y describió cómo observaba el mundo con ojos de filósofa incluso cuando le prohibieron los libros.",
     "fuente_nombre": "Universidad de Columbia, textos del curso de literatura colonial",
     "fuente_url": "https://www.columbia.edu/cu/spanish/courses/spanish3349/07crisisimperio/sorjuanarespuesta.html",
-    "urls_verificacion": ["https://www.columbia.edu/cu/spanish/courses/spanish3349/07crisisimperio/sorjuanarespuesta.html"],
-    "etiquetas": ["#filosofía", "#mujeresenlaciencia", "#NuevaEspaña"],
-    "verificacion": null
+    "urls_verificacion": [
+      "https://www.columbia.edu/cu/spanish/courses/spanish3349/07crisisimperio/sorjuanarespuesta.html"
+    ],
+    "etiquetas": [
+      "#filosofía",
+      "#mujeresenlaciencia",
+      "#NuevaEspaña"
+    ],
+    "verificacion": {
+      "ok": false,
+      "fecha": "2026-12-10T22:18:59+00:00",
+      "errores": [
+        "https://www.columbia.edu/cu/spanish/courses/spanish3349/07crisisimperio/sorjuanarespuesta.html: no se pudo descargar (HTTPError: 403 Client Error: Forbidden for url: https://www.columbia.edu/cu/spanish/courses/spanish3349/07crisisimperio/sorjuanarespuesta.html)"
+      ]
+    }
   },
   {
     "id": "feijoo-defensa-mujeres-1726",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Benito Jerónimo Feijoo",
     "fechas": "1676–1764",
     "fallecimiento": 1764,
@@ -105,13 +151,24 @@
     "bio": "Monje benedictino y ensayista, figura central de la primera Ilustración española. Con su «Teatro crítico universal» se propuso desmontar supersticiones y «errores comunes».",
     "fuente_nombre": "Proyecto Filosofía en español (filosofia.org)",
     "fuente_url": "https://www.filosofia.org/bjf/bjft116.htm",
-    "urls_verificacion": ["https://www.filosofia.org/bjf/bjft116.htm"],
-    "etiquetas": ["#Ilustración", "#filosofía", "#historiadeEspaña"],
-    "verificacion": null
+    "urls_verificacion": [
+      "https://www.filosofia.org/bjf/bjft116.htm"
+    ],
+    "etiquetas": [
+      "#Ilustración",
+      "#filosofía",
+      "#historiadeEspaña"
+    ],
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-10T22:19:00+00:00",
+      "url": "https://www.filosofia.org/bjf/bjft116.htm",
+      "contexto": "es ya sólo un vulgo ignorante con quien entro en la contienda [defender a todas las mujeres viene a ser lo mismo que ofender a casi todos los hombres] pues raro hay que no se interese en la precedencia de su"
+    }
   },
   {
     "id": "chatelet-amour-etude",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Émilie du Châtelet",
     "fechas": "1706–1749",
     "fallecimiento": 1749,
@@ -127,13 +184,24 @@
     "bio": "Matemática y física francesa. Tradujo y comentó los «Principia» de Newton; su versión sigue siendo la traducción francesa de referencia. En sus «Instituciones de física» defendió la noción de vis viva, antecedente de la energía cinética.",
     "fuente_nombre": "Wikisource en francés",
     "fuente_url": "https://fr.wikisource.org/wiki/R%C3%A9flexions_sur_le_Bonheur",
-    "urls_verificacion": ["https://fr.wikisource.org/wiki/R%C3%A9flexions_sur_le_Bonheur"],
-    "etiquetas": ["#física", "#matemáticas", "#mujeresenlaciencia"],
-    "verificacion": null
+    "urls_verificacion": [
+      "https://fr.wikisource.org/wiki/R%C3%A9flexions_sur_le_Bonheur"
+    ],
+    "etiquetas": [
+      "#física",
+      "#matemáticas",
+      "#mujeresenlaciencia"
+    ],
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-10T22:19:01+00:00",
+      "url": "https://fr.wikisource.org/wiki/R%C3%A9flexions_sur_le_Bonheur",
+      "contexto": "l éducation en ôte les moyens et en rend le goût impossible [il est certain que l amour de l étude est bien moins nécessaire au bonheur des hommes qu à celui des femmes] les hommes ont une infinité de ressources qui manquent entièrement aux femmes"
+    }
   },
   {
     "id": "kovalevskaya-poeta-matematico",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Sofia Kovalévskaya",
     "fechas": "1850–1891",
     "fallecimiento": 1891,
@@ -151,13 +219,24 @@
     "bio": "Matemática rusa. Se doctoró en Gotinga en 1874, fue catedrática en la Universidad de Estocolmo y en 1888 ganó el Premio Bordin de la Academia de Ciencias de París. También escribió novela y memorias.",
     "fuente_nombre": "Project Runeberg",
     "fuente_url": "https://runeberg.org/skovalvsky/0333.html",
-    "urls_verificacion": ["https://runeberg.org/skovalvsky/0333.html"],
-    "etiquetas": ["#matemáticas", "#mujeresenlaciencia", "#poesía"],
-    "verificacion": null
+    "urls_verificacion": [
+      "https://runeberg.org/skovalvsky/0333.html"
+    ],
+    "etiquetas": [
+      "#matemáticas",
+      "#mujeresenlaciencia",
+      "#poesía"
+    ],
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-10T22:19:01+00:00",
+      "url": "https://runeberg.org/skovalvsky/0333.html",
+      "contexto": "invent something which does not exist that imagination and invention are identical [it seems to me that the poet has only to perceive that which others do not perceive to look deeper than others look] and the mathematician must do the same thing as for myself all"
+    }
   },
   {
     "id": "tristan-union-ouvriere-1843",
-    "estado": "pendiente",
+    "estado": "rechazada",
     "autor": "Flora Tristán",
     "fechas": "1803–1844",
     "fallecimiento": 1844,
@@ -177,12 +256,23 @@
       "https://archive.org/stream/floratristanlunionouvriere/Tristan-Union_ouvriere_djvu.txt",
       "https://archive.org/download/floratristanlunionouvriere/Tristan-Union_ouvriere_djvu.txt"
     ],
-    "etiquetas": ["#pensamientosocial", "#feminismo", "#historiaobrera"],
-    "verificacion": null
+    "etiquetas": [
+      "#pensamientosocial",
+      "#feminismo",
+      "#historiaobrera"
+    ],
+    "verificacion": {
+      "ok": false,
+      "fecha": "2026-12-10T22:19:10+00:00",
+      "errores": [
+        "https://archive.org/stream/floratristanlunionouvriere/Tristan-Union_ouvriere_djvu.txt: el texto no aparece palabra por palabra",
+        "https://archive.org/download/floratristanlunionouvriere/Tristan-Union_ouvriere_djvu.txt: el texto no aparece palabra por palabra"
+      ]
+    }
   },
   {
     "id": "nightingale-cassandra",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Florence Nightingale",
     "fechas": "1820–1910",
     "fallecimiento": 1910,
@@ -198,8 +288,19 @@
     "bio": "Enfermera, estadística y reformista británica. Además de fundar la enfermería moderna, fue pionera en usar gráficos estadísticos para defender reformas sanitarias y en 1858 fue la primera mujer elegida miembro de la Royal Statistical Society.",
     "fuente_nombre": "American Journal of Public Health (reproducción del texto, PMC)",
     "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2920981/",
-    "urls_verificacion": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC2920981/"],
-    "etiquetas": ["#estadística", "#saludpública", "#mujeresenlaciencia"],
-    "verificacion": null
+    "urls_verificacion": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC2920981/"
+    ],
+    "etiquetas": [
+      "#estadística",
+      "#saludpública",
+      "#mujeresenlaciencia"
+    ],
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-10T22:19:10+00:00",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2920981/",
+      "contexto": "american public health association 2010 pmc copyright notice pmcid pmc2920981 pmid 20705963 [why have women passion intellect moral activity these 3 and a place in society where no one of the 3 can be exercised] men say that god punishes for complaining no but men are angry"
+    }
   }
 ]
