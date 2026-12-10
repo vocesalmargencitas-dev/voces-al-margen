@@ -6,6 +6,9 @@ Variables de entorno:
   GITHUB_REPOSITORY  usuario/repositorio (lo pone GitHub Actions).
   MODO               «publicar» (por defecto) o «prueba» (genera la tarjeta y el texto sin publicar).
   CITA               opcional: id de una cita verificada concreta (si no, la siguiente de la cola).
+
+Orden de la cola: primero las citas cuya autora o autor tiene retrato en retratos/. Las de solo texto
+salen cuando no queda ninguna con foto o cuando llevan más de «dias_maximos_sin_retrato» días esperando.
 """
 import base64
 import datetime as dt
@@ -30,6 +33,29 @@ RUTA_META = RAIZ / "data" / "token_meta.json"
 
 class ErrorInstagram(Exception):
     pass
+
+
+def orden_de_publicacion(citas, config):
+    """Citas verificadas en el orden en que se publicarán: primero las que tienen retrato."""
+    limite = config.get("dias_maximos_sin_retrato", 120)
+    ahora = dt.datetime.now(dt.timezone.utc)
+
+    def dias_en_cola(c):
+        try:
+            return (ahora - dt.datetime.fromisoformat(c["en_cola_desde"])).days
+        except (KeyError, TypeError, ValueError):
+            return 0
+
+    def prioridad(c):
+        if retrato_de(c, avisar=False):
+            return 0
+        return 0 if limite and dias_en_cola(c) >= limite else 1
+
+    verificadas = [c for c in citas if c["estado"] == "verificada"]
+    orden = sorted(verificadas, key=prioridad)  # sorted es estable: dentro de cada grupo, orden de llegada
+    con_foto = sum(1 for c in verificadas if retrato_de(c, avisar=False))
+    print(f"Cola: {len(verificadas)} citas verificadas, {con_foto} con retrato (van primero).")
+    return orden
 
 
 # ------------------------------------------------------------------ git
@@ -199,8 +225,11 @@ def main():
     if elegir and not any(c["id"] == elegir and c["estado"] == "verificada" for c in citas):
         print(f"::error::No hay ninguna cita verificada con id «{elegir}».")
         sys.exit(1)
-    for cita in citas:
-        if cita["estado"] != "verificada" or (elegir and cita["id"] != elegir):
+    for c in citas:
+        if c["estado"] == "verificada":
+            c.setdefault("en_cola_desde", (c.get("verificacion") or {}).get("fecha") or ahora_iso())
+    for cita in orden_de_publicacion(citas, config):
+        if elegir and cita["id"] != elegir:
             continue
         if config.get("exigir_retrato") and not retrato_de(cita):
             print(f"{cita['id']}: espera a que se añada su retrato (exigir_retrato está activado).")

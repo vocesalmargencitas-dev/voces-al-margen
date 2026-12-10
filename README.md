@@ -76,6 +76,8 @@ Cada estilo tiene su versión con foto: **noche** (foto de fondo con degradado o
 
 **Automatizar los retratos con otro programa:** cualquier proceso que deje esos dos archivos en `retratos/` con el nombre correcto funciona sin tocar nada más. El nombre del archivo es el nombre de la persona en minúsculas, sin tildes y con guiones (función `slug_autor` de `scripts/tarjeta.py`). La lista de nombres está en `retratos/FALTAN.md`.
 
+**Prioridad de las citas con foto:** cada publicación elige primero, por orden de llegada, las citas cuya autora o autor tiene retrato. Las de solo texto salen cuando no queda ninguna con foto, o cuando llevan más de `dias_maximos_sin_retrato` días (120 por defecto) esperando en la cola, para que no se queden atrás para siempre. Una foto con el lado corto por debajo de `retrato_lado_minimo` píxeles (600) no se usa, porque se vería pixelada; `retratos/FALTAN.md` lo indica.
+
 **Solo citas con foto:** pon `"exigir_retrato": true` en `config.json`. Ojo: si faltan fotos, la cuenta deja de publicar hasta que las añadas.
 
 ## Cambiar cosas

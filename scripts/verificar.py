@@ -27,6 +27,8 @@ def main():
             else:
                 cita["verificacion"] = verificar_cita(cita)
                 cita["estado"] = "verificada" if cita["verificacion"]["ok"] else "rechazada"
+                if cita["estado"] == "verificada":
+                    cita.setdefault("en_cola_desde", cita["verificacion"]["fecha"])
             v = cita["verificacion"]
             detalle = v.get("contexto") if v["ok"] else "; ".join(v.get("errores", []))
             filas.append(f"| {cita['id']} | {cita['estado']} | {detalle.replace('|', '/')} |")

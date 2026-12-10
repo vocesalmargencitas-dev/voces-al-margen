@@ -94,21 +94,54 @@ def slug_autor(autor):
     return re.sub(r"[^a-z0-9]+", "-", base).strip("-")
 
 
-def retrato_de(cita):
-    """Devuelve {'ruta', 'credito', 'foco'} si hay foto y crédito para esta persona; si no, None."""
+LADO_MINIMO = 600  # px del lado corto; por debajo, la foto se ve pixelada en la tarjeta
+
+
+def limpiar_credito(credito):
+    """Pasa al español y desduplica créditos como «Unknown author Unknown author · Public domain»."""
+    credito = re.sub(r"\b(\w[\w ]*?)\s+\1\b", r"\1", credito)
+    cambios = [(r"\b(unknown author|author unknown|unknown|anonymous|anonyme)\b", "autoría desconocida"),
+               (r"\bpublic domain\b", "Dominio público"),
+               (r"\bno known restrictions on publication\.?", "sin restricciones conocidas")]
+    for patron, texto in cambios:
+        credito = re.sub(patron, texto, credito, flags=re.I)
+    return credito
+
+
+def archivo_retrato(cita):
     slug = slug_autor(cita["autor"])
-    foto = next((RETRATOS / f"{slug}{ext}" for ext in EXTENSIONES if (RETRATOS / f"{slug}{ext}").exists()), None)
-    texto = RETRATOS / f"{slug}.txt"
+    return next((RETRATOS / f"{slug}{ext}" for ext in EXTENSIONES if (RETRATOS / f"{slug}{ext}").exists()), None)
+
+
+def retrato_de(cita, avisar=True):
+    """Devuelve {'ruta', 'credito', 'foco'} si hay una foto utilizable y su crédito; si no, None."""
+    foto = archivo_retrato(cita)
+    texto = RETRATOS / f"{slug_autor(cita['autor'])}.txt"
     if not foto:
         return None
     if not texto.exists():
-        print(f"::warning::Hay foto de {cita['autor']} pero falta {texto.name} con el crédito: no se usa.")
+        if avisar:
+            print(f"::warning::Hay foto de {cita['autor']} pero falta {texto.name} con el crédito: no se usa.")
         return None
     lineas = [l.strip() for l in texto.read_text(encoding="utf-8").splitlines() if l.strip()]
     if not lineas:
-        print(f"::warning::{texto.name} está vacío: falta el crédito de la foto.")
+        if avisar:
+            print(f"::warning::{texto.name} está vacío: falta el crédito de la foto.")
         return None
-    credito = lineas[0]
+    try:
+        with Image.open(foto) as im:
+            ancho, alto = im.size
+    except Exception:
+        if avisar:
+            print(f"::warning::No se puede abrir {foto.name}: no se usa.")
+        return None
+    minimo = cargar_config().get("retrato_lado_minimo", LADO_MINIMO)
+    if min(ancho, alto) < minimo:
+        if avisar:
+            print(f"::warning::La foto de {cita['autor']} es demasiado pequeña ({ancho}×{alto} px, mínimo "
+                  f"{minimo} px de lado corto): se publica sin foto. Bórrala de retratos/ para que se busque otra.")
+        return None
+    credito = limpiar_credito(lineas[0])
     if not re.match(r"(foto|retrato|imagen|grabado|pintura)\b", credito, re.I):
         credito = "Foto: " + credito
     foco = 0.25
@@ -126,12 +159,14 @@ def escribir_faltan(citas):
         if c["estado"] not in ("pendiente", "verificada") or c["autor"] in vistas:
             continue
         vistas.add(c["autor"])
-        if not retrato_de(c):
+        if not retrato_de(c, avisar=False):
             s = slug_autor(c["autor"])
-            filas.append(f"- **{c['autor']}** ({c['fechas']}) → `{s}.jpg` y `{s}.txt`")
+            nota = " — la foto actual no sirve (muy pequeña o sin crédito): bórrala para que se busque otra" \
+                if archivo_retrato(c) else ""
+            filas.append(f"- **{c['autor']}** ({c['fechas']}) → `{s}.jpg` y `{s}.txt`{nota}")
     texto = ["# Retratos que faltan", "",
              "Sube a esta carpeta la foto y un .txt con el crédito (autoría de la foto, licencia y origen). "
-             "Las citas sin foto se publican igualmente, solo con texto.", ""]
+             "Las citas con foto se publican primero; las que no tienen foto salen después, solo con texto.", ""]
     texto += filas or ["Todas las personas de la cola tienen retrato."]
     RETRATOS.mkdir(exist_ok=True)
     (RETRATOS / "FALTAN.md").write_text("\n".join(texto) + "\n", encoding="utf-8")
