@@ -30,6 +30,7 @@ PALETAS = {
     "papel": {"fondo": "#f3ede2", "texto": "#1f1b17", "suave": "#6e655b", "acento": "#a5432b", "linea": "#ddd3c3"},
     "tinta": {"fondo": "#18263a", "texto": "#f1ebdf", "suave": "#a7b2c1", "acento": "#9fcbb5", "linea": "#25364d"},
 }
+PALETAS["noche_marco"] = PALETAS["noche"]
 
 
 # ------------------------------------------------------------- utilidades
@@ -98,8 +99,10 @@ def slug_autor(autor):
 LADO_MINIMO = 600  # px del lado corto; por debajo, la foto se ve pixelada en la tarjeta
 AMPLIACION_MAXIMA = 1.6  # cuánto se puede ampliar una foto sin que se note borrosa
 # Hueco que ocupa la foto en cada estilo (ancho, alto). La foto se recorta para llenarlo.
-HUECO_FOTO = {"noche": (ANCHO, ALTO), "papel": (ANCHO - 2 * MARGEN, round(ALTO * 0.36)),
-              "tinta": (round(ANCHO * 0.43), ALTO)}
+HUECO_FOTO = {"noche": (ANCHO, ALTO), "noche_marco": (ANCHO - 2 * MARGEN, round(ALTO * 0.42)),
+              "papel": (ANCHO - 2 * MARGEN, round(ALTO * 0.36)), "tinta": (round(ANCHO * 0.43), ALTO)}
+# Variante del mismo estilo para fotos que no se verían nítidas a pantalla completa.
+VARIANTES = {"noche": ["noche_marco"]}
 
 
 def ampliacion(tamano, estilo):
@@ -113,7 +116,8 @@ def estilo_nitido(retrato, preferido, config):
     if not retrato:
         return preferido
     limite = config.get("retrato_ampliacion_maxima", AMPLIACION_MAXIMA)
-    estilos = [preferido] + [e for e in config.get("estilos", list(HUECO_FOTO)) if e != preferido]
+    estilos = [preferido] + VARIANTES.get(preferido, [])
+    estilos += [e for e in config.get("estilos", list(HUECO_FOTO)) if e not in estilos]
     return next((e for e in estilos if e in HUECO_FOTO and ampliacion(retrato["tamano"], e) <= limite), None)
 
 
@@ -303,6 +307,16 @@ def credito_en(d, texto, x, y, ancho, color, ancla="ls", tam=16):
         d.text((x, y + i * (tam + 6)), linea, font=f, fill=color, anchor=ancla)
 
 
+def credito_abajo(d, texto, p):
+    """Crédito de la foto en la franja inferior, sobre fondo oscuro, donde siempre se lee."""
+    f = fuente("FiraSans-Regular.ttf", 15)
+    lineas = partir(texto, f, ANCHO - 2 * MARGEN)[:2]
+    y = ALTO - 50 - (len(lineas) - 1) * 20
+    for linea in lineas:
+        d.text((MARGEN, y), linea, font=f, fill=p["suave"], anchor="ls")
+        y += 20
+
+
 # ------------------------------------------------------------ maquetas
 
 def solo_texto(cita, p, config):
@@ -329,7 +343,7 @@ def noche_con_foto(cita, p, config, r):
     d = ImageDraw.Draw(img)
     util = ANCHO - 2 * MARGEN
     y_cab = cabecera(d, cita, config, p, MARGEN, util)
-    credito_en(d, r["credito"], ANCHO - MARGEN, y_cab + 26, util * 0.6, p["suave"], ancla="rs")
+    credito_abajo(d, r["credito"], p)
     pie(d, cita, config, p, MARGEN, util)
     y_regla = bloque_autor(d, cita, p, MARGEN, util, ALTO - MARGEN + 8 - 62)
     y_primera, tam = escribir_cita(d, cita["texto_tarjeta"], p, MARGEN, util, int(ALTO * 0.47), y_regla - 48,
@@ -376,7 +390,32 @@ def tinta_con_foto(cita, p, config, r):
     return img
 
 
-MAQUETAS_CON_FOTO = {"noche": noche_con_foto, "papel": papel_con_foto, "tinta": tinta_con_foto}
+def noche_marco_con_foto(cita, p, config, r):
+    """Estilo noche para fotos más pequeñas: foto enmarcada arriba que se funde con el fondo oscuro."""
+    img = Image.new("RGB", (ANCHO, ALTO), p["fondo"])
+    d = ImageDraw.Draw(img)
+    util = ANCHO - 2 * MARGEN
+    y_cab = cabecera(d, cita, config, p, MARGEN, util)
+    ancho_f, alto_f = HUECO_FOTO["noche_marco"]
+    y_foto = y_cab + 28
+    foto = ImageEnhance.Color(recortar(Image.open(r["ruta"]), ancho_f, alto_f, r["foco"])).enhance(0.85)
+    foto = foto.convert("RGBA")
+    foto.alpha_composite(degradado(ancho_f, alto_f, rgb(p["fondo"]), [(0, 0.0), (0.55, 0.0), (1, 0.92)]))
+    img.paste(foto.convert("RGB"), (MARGEN, y_foto))
+    d = ImageDraw.Draw(img)
+    credito_abajo(d, r["credito"], p)
+    pie(d, cita, config, p, MARGEN, util)
+    y_regla = bloque_autor(d, cita, p, MARGEN, util, ALTO - MARGEN + 8 - 62)
+    y_texto = y_foto + alto_f - 20
+    y_primera, tam = escribir_cita(d, cita["texto_tarjeta"], p, MARGEN, util, y_texto + 40, y_regla - 48,
+                                   60, 30, "centro")
+    d.text((MARGEN - 6, y_primera - 18), "“", font=fuente("CrimsonText-SemiBold.ttf", 140),
+           fill=p["acento"], anchor="ls")
+    return img
+
+
+MAQUETAS_CON_FOTO = {"noche": noche_con_foto, "noche_marco": noche_marco_con_foto, "papel": papel_con_foto,
+                     "tinta": tinta_con_foto}
 
 
 def generar(cita, estilo, salida, config=None):

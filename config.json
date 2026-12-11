@@ -10,9 +10,7 @@
   ],
   "max_hashtags": 5,
   "estilos": [
-    "noche",
-    "papel",
-    "tinta"
+    "noche"
   ],
   "carrusel": true,
   "zona_horaria": "Europe/Madrid",
