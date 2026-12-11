@@ -509,8 +509,14 @@ def diapositiva_origen(cita, estilo, config):
             y = _parrafo(d, cita["contexto"], "CrimsonText-Regular.ttf", p["texto"], y,
                          300 if traduccion else 420, 36 if traduccion else 50, 26) + 50
         if traduccion:
+            sin_contexto = not cita.get("contexto")
             y = _etiqueta(d, f"Texto original ({idioma_de(cita)})", p, y)
-            y = _parrafo(d, f"«{cita['texto_original']}»", "CrimsonText-Italic.ttf", p["texto"], y, 380, 44, 26) + 50
+            y = _parrafo(d, f"«{cita['texto_original']}»", "CrimsonText-Italic.ttf", p["texto"], y, 380,
+                         50 if sin_contexto else 44, 26) + 50
+            if sin_contexto:  # sin contexto, se muestra también la traducción para comparar
+                y = _etiqueta(d, "Nuestra traducción", p, y)
+                y = _parrafo(d, f"«{cita['texto_tarjeta']}»", "CrimsonText-Regular.ttf", p["suave"], y, 300,
+                             40, 26) + 50
         y = _etiqueta(d, "Verificado palabra por palabra en", p, y + 20)
         y = _parrafo(d, cita["fuente_nombre"], "CrimsonText-SemiBold.ttf", p["texto"], y, 90, 36, 26, 1.2, 2) + 8
         detalle = cita["obra"] + (f", {cita['localizacion']}" if cita.get("localizacion") else "")
