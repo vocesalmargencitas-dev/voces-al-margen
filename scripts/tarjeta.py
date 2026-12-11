@@ -438,10 +438,13 @@ def _lienzo(estilo):
 
 def _centrar(componer, y_sup, y_inf, img_ref):
     """Mide el bloque en un lienzo de prueba y lo dibuja centrado ópticamente entre y_sup e y_inf."""
-    prueba = ImageDraw.Draw(Image.new("RGB", img_ref.size))
-    alto = componer(prueba, 0) - 0
+    prueba = Image.new("RGB", img_ref.size)
+    alto = componer(prueba, ImageDraw.Draw(prueba), 0)
     y0 = y_sup + max(0, int((y_inf - y_sup - alto) * 0.4))
-    return componer(ImageDraw.Draw(img_ref), y0)
+    return componer(img_ref, ImageDraw.Draw(img_ref), y0)
+
+
+RETRATO_PEQUENO = (280, 350)  # tamaño del retrato en la imagen «Quién fue» (4:5)
 
 
 def diapositiva_quien(cita, estilo, config, ultima):
@@ -451,18 +454,34 @@ def diapositiva_quien(cita, estilo, config, ultima):
     y_inf = _pie_seccion(d, config, p, "Cada cita, verificada en su fuente original" if ultima
                          else "Desliza: de dónde sale la cita →") - 20
     util = ANCHO - 2 * MARGEN
+    r = retrato_de(cita, avisar=False)
+    miniatura = None
+    if r:
+        ancho_r, alto_r = RETRATO_PEQUENO
+        miniatura = en_gris(recortar(Image.open(r["ruta"]), ancho_r, alto_r, r["foco"]))
 
-    def componer(d, y):
-        f_nombre, lineas, tam = ajustar(cita["autor"], "CrimsonText-SemiBold.ttf", util, 170, 76, 48, 1.08, 2)
+    def componer(img, d, y):
+        y_inicio = y
+        ancho_texto = util - (RETRATO_PEQUENO[0] + 44 if miniatura else 0)
+        if miniatura:
+            x_r = ANCHO - MARGEN - RETRATO_PEQUENO[0]
+            img.paste(miniatura, (x_r, y))
+            y += max(0, (RETRATO_PEQUENO[1] - 230) // 2)  # el nombre, a media altura del retrato
+        f_nombre, lineas, tam = ajustar(cita["autor"], "CrimsonText-SemiBold.ttf", ancho_texto, 170, 76, 44, 1.08, 2)
         for linea in lineas:
             d.text((MARGEN, y), linea, font=f_nombre, fill=p["texto"])
             y += int(tam * 1.08)
         y += 18
-        d.text((MARGEN, y), f"{cita['fechas']} · {cita['disciplina']}", font=fuente("FiraSans-Regular.ttf", 26),
-               fill=p["suave"])
-        y += 64
+        f_datos, lineas_datos, tam_datos = ajustar(f"{cita['fechas']} · {cita['disciplina']}", "FiraSans-Regular.ttf",
+                                                   ancho_texto, 80, 26, 20, 1.3, 2)
+        for linea in lineas_datos:
+            d.text((MARGEN, y), linea, font=f_datos, fill=p["suave"])
+            y += int(tam_datos * 1.3)
+        y += 30
         d.rectangle([MARGEN, y, MARGEN + 72, y + 4], fill=p["acento"])
         y += 46
+        if miniatura:
+            y = max(y, y_inicio + RETRATO_PEQUENO[1] + 50)
         y = _parrafo(d, cita["bio"], "CrimsonText-Regular.ttf", p["texto"], y, 520, 46, 28)
         y = _etiqueta(d, "Para leer", p, y + 70)
         y = _parrafo(d, obra_recomendada(cita), "CrimsonText-Italic.ttf", p["texto"], y, 110, 40, 28, 1.2, 2) + 10
@@ -484,7 +503,7 @@ def diapositiva_origen(cita, estilo, config):
     y_inf = _pie_seccion(d, config, p, nota) - 20
     traduccion = cita.get("tipo_texto") == "traduccion"
 
-    def componer(d, y):
+    def componer(img, d, y):
         if cita.get("contexto"):
             y = _etiqueta(d, "Contexto", p, y)
             y = _parrafo(d, cita["contexto"], "CrimsonText-Regular.ttf", p["texto"], y,

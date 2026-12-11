@@ -85,7 +85,7 @@ Cada estilo tiene su versión con foto: **noche** (foto de fondo con degradado o
 Cada publicación es un **carrusel de tres imágenes** (o dos, si la cita está en español y no tiene contexto):
 
 1. **La cita**, con el retrato de la autora o el autor.
-2. **Quién fue**: biografía breve y **qué leer**, con la edición digital gratuita donde está el texto.
+2. **Quién fue**: el retrato en pequeño y en blanco y negro, una biografía breve y **qué leer**, con la edición digital gratuita donde está el texto.
 3. **De dónde sale**: el contexto, el texto en su lengua original y dónde se ha verificado palabra por palabra.
 
 El pie de foto empieza por la cita, explica por qué se publica ese día (si hay una efeméride o un tema de actualidad), añade el contexto, **una pregunta para conversar**, quién fue, qué leer, una invitación sobria a guardar o compartir, las fuentes y **5 hashtags** (el máximo que admite Instagram desde diciembre de 2025): #VocesAlMargen, el nombre de la persona, el del día o el tema si lo hay, y los del tema de la cita.

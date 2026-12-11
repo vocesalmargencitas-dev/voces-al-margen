@@ -360,8 +360,9 @@ def texto_alternativo(cita, con_retrato=False):
             f"{linea_obra(cita)}: «{cita['texto_tarjeta']}»")[:1000]
 
 
-def texto_alternativo_quien(cita):
-    return (f"Quién fue {cita['autor']} ({cita['fechas']}), {cita['disciplina'].lower()}: {cita['bio']} "
+def texto_alternativo_quien(cita, con_retrato=False):
+    inicio = "Retrato en blanco y negro y biografía. " if con_retrato else ""
+    return (f"{inicio}Quién fue {cita['autor']} ({cita['fechas']}), {cita['disciplina'].lower()}: {cita['bio']} "
             f"Para leer: {obra_recomendada(cita)}, gratis en {cita['fuente_nombre']}.")[:1000]
 
 

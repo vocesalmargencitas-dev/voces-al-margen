@@ -323,7 +323,7 @@ def main():
     credito = retrato["credito"] if retrato else ""
     contexto = contexto_del_dia(elegida, hoy, config)
     pie = pie_de_foto(elegida, config, credito, contexto)
-    alts = [texto_alternativo(elegida, bool(retrato)), texto_alternativo_quien(elegida),
+    alts = [texto_alternativo(elegida, bool(retrato)), texto_alternativo_quien(elegida, bool(retrato)),
             texto_alternativo_origen(elegida)][:len(imagenes)]
     print(f"Cita elegida: {elegida['id']} (estilo {estilo}, {'con' if retrato else 'sin'} retrato, "
           f"{len(imagenes)} {'imágenes' if len(imagenes) > 1 else 'imagen'}"
