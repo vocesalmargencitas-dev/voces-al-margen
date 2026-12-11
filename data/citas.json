@@ -31,7 +31,16 @@
       "url": "https://www.gutenberg.org/cache/epub/10202/pg10202.txt",
       "contexto": "man of to morrow but a middle man among these different selves [we especially need imagination in science it is not all mathematics nor all logic but it is somewhat beauty and poetry] there will come with the greater love of science greater love to"
     },
-    "en_cola_desde": "2026-12-10T22:18:58+00:00"
+    "en_cola_desde": "2026-12-10T22:18:58+00:00",
+    "pregunta": "¿Dónde has encontrado belleza en algo que parecía solo cálculo o lógica?",
+    "dias": [
+      "dia-mujer-ciencia"
+    ],
+    "aniversarios": {
+      "nacimiento": "1818-08-01",
+      "muerte": "1889-06-28",
+      "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Mitchell_Maria/"
+    }
   },
   {
     "id": "arenal-educacion-mujer-1892",
@@ -172,7 +181,16 @@
       "url": "https://www.filosofia.org/bjf/bjft116.htm",
       "contexto": "es ya sólo un vulgo ignorante con quien entro en la contienda [defender a todas las mujeres viene a ser lo mismo que ofender a casi todos los hombres] pues raro hay que no se interese en la precedencia de su"
     },
-    "en_cola_desde": "2026-12-10T22:19:00+00:00"
+    "en_cola_desde": "2026-12-10T22:19:00+00:00",
+    "pregunta": "¿Qué idea que hoy damos por obvia crees que en su momento sonó a provocación?",
+    "dias": [
+      "8m"
+    ],
+    "aniversarios": {
+      "nacimiento": "1676-10-08",
+      "muerte": "1764-09-26",
+      "fuente": "https://www.britannica.com/biography/Benito-Jeronimo-Feijoo-y-Montenegro"
+    }
   },
   {
     "id": "chatelet-amour-etude",
@@ -196,9 +214,9 @@
       "https://fr.wikisource.org/wiki/R%C3%A9flexions_sur_le_Bonheur"
     ],
     "etiquetas": [
+      "#mujeresenlaciencia",
       "#física",
-      "#matemáticas",
-      "#mujeresenlaciencia"
+      "#matemáticas"
     ],
     "verificacion": {
       "ok": true,
@@ -206,7 +224,17 @@
       "url": "https://fr.wikisource.org/wiki/R%C3%A9flexions_sur_le_Bonheur",
       "contexto": "l éducation en ôte les moyens et en rend le goût impossible [il est certain que l amour de l étude est bien moins nécessaire au bonheur des hommes qu à celui des femmes] les hommes ont une infinité de ressources qui manquent entièrement aux femmes"
     },
-    "en_cola_desde": "2026-12-10T22:19:01+00:00"
+    "en_cola_desde": "2026-12-10T22:19:01+00:00",
+    "pregunta": "¿Qué te ha dado a ti el estudio: refugio, independencia, placer… o algo distinto?",
+    "dias": [
+      "dia-felicidad",
+      "dia-mujer-ciencia"
+    ],
+    "aniversarios": {
+      "nacimiento": "1706-12-17",
+      "muerte": "1749-09-10",
+      "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Chatelet/"
+    }
   },
   {
     "id": "kovalevskaya-poeta-matematico",
@@ -242,7 +270,19 @@
       "url": "https://runeberg.org/skovalvsky/0333.html",
       "contexto": "invent something which does not exist that imagination and invention are identical [it seems to me that the poet has only to perceive that which others do not perceive to look deeper than others look] and the mathematician must do the same thing as for myself all"
     },
-    "en_cola_desde": "2026-12-10T22:19:01+00:00"
+    "en_cola_desde": "2026-12-10T22:19:01+00:00",
+    "pregunta": "¿En qué se parecen, para ti, la mirada de una poeta y la de una matemática?",
+    "dias": [
+      "dia-mujer-ciencia",
+      "dia-mujeres-matematicas",
+      "dia-matematicas"
+    ],
+    "lectura": "Sónya Kovalévsky: Her Recollections of Childhood (1895), sus memorias de infancia en la traducción inglesa de Isabel F. Hapgood",
+    "aniversarios": {
+      "nacimiento": "1850-01-15",
+      "muerte": "1891-02-10",
+      "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Kovalevskaya/"
+    }
   },
   {
     "id": "tristan-union-ouvriere-1843",
@@ -312,6 +352,16 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2920981/",
       "contexto": "american public health association 2010 pmc copyright notice pmcid pmc2920981 pmid 20705963 [why have women passion intellect moral activity these 3 and a place in society where no one of the 3 can be exercised] men say that god punishes for complaining no but men are angry"
     },
-    "en_cola_desde": "2026-12-10T22:19:10+00:00"
+    "en_cola_desde": "2026-12-10T22:19:10+00:00",
+    "pregunta": "¿Qué talentos ves hoy desaprovechados por falta de oportunidades?",
+    "dias": [
+      "dia-enfermeria",
+      "dia-salud"
+    ],
+    "aniversarios": {
+      "nacimiento": "1820-05-12",
+      "muerte": "1910-08-13",
+      "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/"
+    }
   }
 ]

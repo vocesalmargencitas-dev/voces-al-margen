@@ -16,7 +16,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import RAIZ, cargar_config, cargar_citas, linea_obra, pie_tarjeta  # noqa: E402
+from comun import (RAIZ, cargar_config, cargar_citas, hay_diapositiva_origen, idioma_de, linea_obra,  # noqa: E402
+                   obra_recomendada, pie_tarjeta)
 
 ANCHO, ALTO = 1080, 1350
 MARGEN = 96
@@ -391,10 +392,138 @@ def generar(cita, estilo, salida, config=None):
     return salida
 
 
+# ------------------------------------------------- diapositivas del carrusel
+
+def _cabecera_seccion(d, config, p, titulo):
+    util = ANCHO - 2 * MARGEN
+    con_espaciado(d, (MARGEN, MARGEN - 8), config["nombre_cuenta"].upper(), fuente("FiraSans-Medium.ttf", 23),
+                  p["acento"], 4)
+    con_espaciado(d, (MARGEN + util, MARGEN - 6), titulo.upper(), fuente("FiraSans-Regular.ttf", 21), p["suave"], 3,
+                  ancla_derecha=True)
+    d.line([(MARGEN, MARGEN + 38), (MARGEN + util, MARGEN + 38)], fill=p["linea"], width=2)
+    return MARGEN + 40
+
+
+def _pie_seccion(d, config, p, izquierda):
+    y = ALTO - MARGEN + 8
+    f = fuente("FiraSans-Regular.ttf", 19)
+    d.text((MARGEN, y), izquierda, font=f, fill=p["suave"], anchor="ls")
+    d.text((ANCHO - MARGEN, y), config.get("usuario_instagram", ""), font=f, fill=p["suave"], anchor="rs")
+    return y - 40
+
+
+def _etiqueta(d, texto, p, y):
+    con_espaciado(d, (MARGEN, y), texto.upper(), fuente("FiraSans-Medium.ttf", 21), p["acento"], 3)
+    return y + 42
+
+
+def _parrafo(d, texto, nombre_fuente, color, y, alto_max, tam_max, tam_min, interlinea=1.32, max_lineas=12):
+    util = ANCHO - 2 * MARGEN
+    f, lineas, tam = ajustar(texto, nombre_fuente, util, alto_max, tam_max, tam_min, interlinea, max_lineas)
+    paso = int(tam * interlinea)
+    for linea in lineas:
+        d.text((MARGEN, y), linea, font=f, fill=color)
+        y += paso
+    return y
+
+
+def _lienzo(estilo):
+    p = PALETAS[estilo]
+    img = Image.new("RGB", (ANCHO, ALTO), p["fondo"])
+    d = ImageDraw.Draw(img)
+    if estilo == "papel":
+        d.rectangle([34, 34, ANCHO - 34, ALTO - 34], outline=p["linea"], width=3)
+    return img, d, p
+
+
+def _centrar(componer, y_sup, y_inf, img_ref):
+    """Mide el bloque en un lienzo de prueba y lo dibuja centrado ópticamente entre y_sup e y_inf."""
+    prueba = ImageDraw.Draw(Image.new("RGB", img_ref.size))
+    alto = componer(prueba, 0) - 0
+    y0 = y_sup + max(0, int((y_inf - y_sup - alto) * 0.4))
+    return componer(ImageDraw.Draw(img_ref), y0)
+
+
+def diapositiva_quien(cita, estilo, config, ultima):
+    """Segunda imagen: quién fue la persona y qué leer de ella."""
+    img, d, p = _lienzo(estilo)
+    y_sup = _cabecera_seccion(d, config, p, "Quién fue") + 40
+    y_inf = _pie_seccion(d, config, p, "Cada cita, verificada en su fuente original" if ultima
+                         else "Desliza: de dónde sale la cita →") - 20
+    util = ANCHO - 2 * MARGEN
+
+    def componer(d, y):
+        f_nombre, lineas, tam = ajustar(cita["autor"], "CrimsonText-SemiBold.ttf", util, 170, 76, 48, 1.08, 2)
+        for linea in lineas:
+            d.text((MARGEN, y), linea, font=f_nombre, fill=p["texto"])
+            y += int(tam * 1.08)
+        y += 18
+        d.text((MARGEN, y), f"{cita['fechas']} · {cita['disciplina']}", font=fuente("FiraSans-Regular.ttf", 26),
+               fill=p["suave"])
+        y += 64
+        d.rectangle([MARGEN, y, MARGEN + 72, y + 4], fill=p["acento"])
+        y += 46
+        y = _parrafo(d, cita["bio"], "CrimsonText-Regular.ttf", p["texto"], y, 520, 46, 28)
+        y = _etiqueta(d, "Para leer", p, y + 70)
+        y = _parrafo(d, obra_recomendada(cita), "CrimsonText-Italic.ttf", p["texto"], y, 110, 40, 28, 1.2, 2) + 10
+        d.text((MARGEN, y), f"Texto gratuito en {cita['fuente_nombre']}", font=fuente("FiraSans-Regular.ttf", 23),
+               fill=p["suave"])
+        return y + 30
+
+    _centrar(componer, y_sup, y_inf, img)
+    return img
+
+
+def diapositiva_origen(cita, estilo, config):
+    """Tercera imagen: contexto, texto en su lengua original y dónde se ha verificado."""
+    img, d, p = _lienzo(estilo)
+    nota = "Traducción: " + config["nombre_cuenta"] if cita.get("tipo_texto") == "traduccion" else "Cita literal"
+    if cita.get("nota_traduccion"):
+        nota = "Traducción hecha a partir de una versión intermedia (detalles en la descripción)"
+    y_sup = _cabecera_seccion(d, config, p, "De dónde sale") + 40
+    y_inf = _pie_seccion(d, config, p, nota) - 20
+    traduccion = cita.get("tipo_texto") == "traduccion"
+
+    def componer(d, y):
+        if cita.get("contexto"):
+            y = _etiqueta(d, "Contexto", p, y)
+            y = _parrafo(d, cita["contexto"], "CrimsonText-Regular.ttf", p["texto"], y,
+                         300 if traduccion else 420, 36 if traduccion else 50, 26) + 50
+        if traduccion:
+            y = _etiqueta(d, f"Texto original ({idioma_de(cita)})", p, y)
+            y = _parrafo(d, f"«{cita['texto_original']}»", "CrimsonText-Italic.ttf", p["texto"], y, 380, 44, 26) + 50
+        y = _etiqueta(d, "Verificado palabra por palabra en", p, y + 20)
+        y = _parrafo(d, cita["fuente_nombre"], "CrimsonText-SemiBold.ttf", p["texto"], y, 90, 36, 26, 1.2, 2) + 8
+        detalle = cita["obra"] + (f", {cita['localizacion']}" if cita.get("localizacion") else "")
+        return _parrafo(d, detalle, "FiraSans-Regular.ttf", p["suave"], y, 70, 22, 18, 1.3, 2)
+
+    _centrar(componer, y_sup, y_inf, img)
+    return img
+
+
+def generar_carrusel(cita, estilo, carpeta, config=None):
+    """Genera las imágenes de la publicación. Devuelve (rutas, estilo usado)."""
+    config = config or cargar_config()
+    carpeta = Path(carpeta)
+    r = retrato_de(cita, avisar=False)
+    estilo = estilo_nitido(r, estilo, config) or estilo
+    rutas = [generar(cita, estilo, carpeta / f"{cita['id']}.jpg", config)]
+    if config.get("carrusel", True):
+        con_origen = hay_diapositiva_origen(cita)
+        diapositivas = [diapositiva_quien(cita, estilo, config, ultima=not con_origen)]
+        if con_origen:
+            diapositivas.append(diapositiva_origen(cita, estilo, config))
+        for n, img in enumerate(diapositivas, start=2):
+            ruta = carpeta / f"{cita['id']}-{n}.jpg"
+            img.save(ruta, "JPEG", quality=92, optimize=True)
+            rutas.append(ruta)
+    return rutas, estilo
+
+
 if __name__ == "__main__":
     # Uso: python scripts/tarjeta.py [carpeta_salida]  -> genera una vista previa de cada cita
     destino = Path(sys.argv[1] if len(sys.argv) > 1 else "vista_previa")
     cfg = cargar_config()
     for i, c in enumerate(cargar_citas()):
         estilo = cfg["estilos"][i % len(cfg["estilos"])]
-        print(generar(c, estilo, destino / f"{c['id']}.jpg", cfg))
+        print(*generar_carrusel(c, estilo, destino, cfg)[0])

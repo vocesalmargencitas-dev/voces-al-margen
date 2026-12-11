@@ -6,15 +6,23 @@
   "anios_dominio_publico": 80,
   "minimo_en_cola": 14,
   "hashtags_fijos": [
-    "#VocesAlMargen",
-    "#citasverificadas",
-    "#historiadelpensamiento"
+    "#VocesAlMargen"
   ],
+  "max_hashtags": 5,
   "estilos": [
     "noche",
     "papel",
     "tinta"
   ],
+  "carrusel": true,
+  "zona_horaria": "Europe/Madrid",
+  "dias_publicacion": [
+    0,
+    3,
+    5
+  ],
+  "ventana_efemerides_dias": 3,
+  "reserva_efemerides_dias": 12,
   "exigir_retrato": true,
   "dias_maximos_sin_retrato": 120,
   "retrato_lado_minimo": 600,

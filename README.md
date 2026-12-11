@@ -80,6 +80,27 @@ Cada estilo tiene su versión con foto: **noche** (foto de fondo con degradado o
 
 **Solo citas con foto (activado):** `"exigir_retrato": true` en `config.json` hace que solo se publiquen citas con retrato; las demás esperan en la cola hasta que aparezca su foto. Si ninguna cita de la cola tiene foto, ese día no se publica nada. Para volver a permitir tarjetas de solo texto, pon `false`.
 
+## Cómo es cada publicación
+
+Cada publicación es un **carrusel de tres imágenes** (o dos, si la cita está en español y no tiene contexto):
+
+1. **La cita**, con el retrato de la autora o el autor.
+2. **Quién fue**: biografía breve y **qué leer**, con la edición digital gratuita donde está el texto.
+3. **De dónde sale**: el contexto, el texto en su lengua original y dónde se ha verificado palabra por palabra.
+
+El pie de foto empieza por la cita, explica por qué se publica ese día (si hay una efeméride o un tema de actualidad), añade el contexto, **una pregunta para conversar**, quién fue, qué leer, una invitación sobria a guardar o compartir, las fuentes y **5 hashtags** (el máximo que admite Instagram desde diciembre de 2025): #VocesAlMargen, el nombre de la persona, el del día o el tema si lo hay, y los del tema de la cita.
+
+Si Instagram rechazara el carrusel, se publica solo la tarjeta de la cita, para no perder el día. Para volver a imagen única, pon `"carrusel": false` en `config.json`.
+
+### Qué se publica cada día
+
+1. **Efemérides**: citas cuyo aniversario (de nacimiento o muerte) es redondo o cae justo ese día, o que están enlazadas a un día internacional de `data/efemerides.json` en los próximos 3 días (`ventana_efemerides_dias`).
+2. **Actualidad**: citas que la tarea de búsqueda ha enlazado con un tema del momento, hasta la fecha `hasta`.
+3. **El resto**, por orden de llegada.
+4. Las citas con una efeméride en los próximos 12 días (`reserva_efemerides_dias`) **se guardan** para ese día, salvo que no quede otra cita disponible.
+
+Siempre van primero las citas con foto. `dias_publicacion` indica los días de la semana en que se publica (0 = lunes): si cambias la línea `cron` de `publicar.yml`, cámbialo también.
+
 ## Cambiar cosas
 
 - **Hora de publicación:** línea `cron` de `.github/workflows/publicar.yml`. Está en hora UTC.

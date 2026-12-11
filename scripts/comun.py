@@ -1,5 +1,6 @@
 """Funciones compartidas: datos, verificación de citas y textos para Instagram."""
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -126,35 +127,230 @@ def nota_traduccion(cita, config):
     return f"Traducción del {idioma}: {config['nombre_cuenta']}."
 
 
+MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+         "octubre", "noviembre", "diciembre")
+RUTA_EFEMERIDES = RAIZ / "data" / "efemerides.json"
+
+
+def idioma_de(cita):
+    return IDIOMAS.get(cita.get("idioma", ""), cita.get("idioma", ""))
+
+
+def fecha_texto(fecha, con_anio=False):
+    texto = f"{fecha.day} de {MESES[fecha.month - 1]}"
+    return f"{texto} de {fecha.year}" if con_anio else texto
+
+
+# ---------------------------------------------------------- efemérides y actualidad
+
+def hoy_local(config):
+    """Fecha de hoy en la zona horaria de la cuenta (por defecto, España peninsular)."""
+    from zoneinfo import ZoneInfo
+    return dt.datetime.now(ZoneInfo(config.get("zona_horaria", "Europe/Madrid"))).date()
+
+
+def cargar_efemerides():
+    if not RUTA_EFEMERIDES.exists():
+        return {}
+    return {k: v for k, v in json.loads(RUTA_EFEMERIDES.read_text(encoding="utf-8")).items()
+            if not k.startswith("_")}
+
+
+def fecha_del_dia(dia, anio):
+    """Fecha de un día internacional en un año: fija (MM-DD) o por regla (n-ésimo día de la semana del mes)."""
+    if "fecha" in dia:
+        mes, d = (int(x) for x in dia["fecha"].split("-"))
+        return dt.date(anio, mes, d)
+    mes, dia_semana, orden = dia["regla"]
+    primero = dt.date(anio, mes, 1)
+    return primero + dt.timedelta(days=(dia_semana - primero.weekday()) % 7 + 7 * (orden - 1))
+
+
+def _cuando(fecha, hoy):
+    if fecha == hoy:
+        return "Hoy"
+    if fecha == hoy + dt.timedelta(days=1):
+        return "Mañana"
+    return "El"
+
+
+def efemerides_de(cita, hoy, config, desde=0, hasta=None):
+    """Efemérides de la cita entre hoy+desde y hoy+hasta (días, ambos incluidos).
+
+    Cuentan: los días internacionales de su campo «dias», los aniversarios redondos de nacimiento o muerte
+    (múltiplos de 25 años, o de 10 a partir de 100) y cualquier aniversario que caiga justo hoy.
+    """
+    hasta = config.get("ventana_efemerides_dias", 3) - 1 if hasta is None else hasta
+    encontradas = []
+    for n in range(desde, hasta + 1):
+        fecha = hoy + dt.timedelta(days=n)
+        cuando = _cuando(fecha, hoy)
+        for clave, dia in cargar_efemerides().items():
+            if clave in cita.get("dias", []) and fecha_del_dia(dia, fecha.year) == fecha:
+                inicio = f"{cuando}, {fecha_texto(fecha)}," if cuando != "El" else f"El {fecha_texto(fecha)}"
+                encontradas.append({"fecha": fecha.isoformat(), "tipo": "dia", "clave": clave,
+                                    "hashtag": dia.get("hashtag"), "texto": f"{inicio} es {dia['nombre']}."})
+        for evento, verbo_pasado, sustantivo in (("nacimiento", "nació", "nacimiento"),
+                                                 ("muerte", "murió", "muerte")):
+            iso = (cita.get("aniversarios") or {}).get(evento)
+            if not iso:
+                continue
+            original = dt.date.fromisoformat(iso)
+            if (original.month, original.day) != (fecha.month, fecha.day):
+                continue
+            anios = fecha.year - original.year
+            redondo = anios > 0 and (anios % 25 == 0 or (anios >= 100 and anios % 10 == 0))
+            if fecha == hoy:
+                texto = f"Un día como hoy, el {fecha_texto(original, True)}, {verbo_pasado} {cita['autor']}."
+                if redondo:
+                    texto += f" Se cumplen {anios} años."
+            elif redondo:
+                inicio = "Mañana" if cuando == "Mañana" else f"El {fecha_texto(fecha)}"
+                texto = f"{inicio} se cumplen {anios} años del {sustantivo} de {cita['autor']}."
+            else:
+                continue
+            encontradas.append({"fecha": fecha.isoformat(), "tipo": evento, "anios": anios, "redondo": redondo,
+                                "hashtag": None, "texto": texto})
+    return encontradas
+
+
+def efemeride_para_publicar(cita, hoy, config):
+    """La efeméride que justifica publicar hoy esta cita (dentro de la ventana), o None."""
+    candidatas = efemerides_de(cita, hoy, config)
+    # primero las de hoy, luego los aniversarios redondos, luego los días internacionales
+    candidatas.sort(key=lambda e: (e["fecha"], 0 if e["tipo"] != "dia" else 1))
+    return candidatas[0] if candidatas else None
+
+
+def efemeride_proxima(cita, hoy, config):
+    """Una efeméride que llega después de la ventana de hoy, dentro del horizonte de reserva (o None).
+
+    También cuenta un aniversario cualquiera que caiga exactamente en un próximo día de publicación.
+    """
+    ventana = config.get("ventana_efemerides_dias", 3)
+    horizonte = config.get("reserva_efemerides_dias", 12)
+    proximas = [e for e in efemerides_de(cita, hoy, config, ventana, horizonte)
+                if e["tipo"] == "dia" or e.get("redondo")]
+    dias_publicacion = config.get("dias_publicacion", [])
+    for n in range(ventana, horizonte + 1):
+        fecha = hoy + dt.timedelta(days=n)
+        if fecha.weekday() in dias_publicacion:
+            proximas += [e for e in efemerides_de(cita, fecha, config, 0, 0) if e["tipo"] != "dia"]
+    proximas.sort(key=lambda e: e["fecha"])
+    return proximas[0] if proximas else None
+
+
+def actualidad_vigente(cita, hoy):
+    a = cita.get("actualidad")
+    if not a or not a.get("hasta"):
+        return None
+    try:
+        return a if dt.date.fromisoformat(a["hasta"]) >= hoy else None
+    except ValueError:
+        return None
+
+
+# --------------------------------------------------------------- hashtags
+
+def hashtag_de_nombre(nombre):
+    base = unicodedata.normalize("NFKD", nombre).encode("ascii", "ignore").decode()
+    return "#" + "".join(p[:1].upper() + p[1:] for p in re.findall(r"[A-Za-z0-9]+", base))
+
+
+def hashtags_para(cita, config, contexto=None):
+    """Como máximo 5 (límite de Instagram desde diciembre de 2025): marca, contexto del día, autoría y tema."""
+    maximo = config.get("max_hashtags", 5)
+    lista = list(config.get("hashtags_fijos", []))
+    if contexto and contexto.get("hashtag"):
+        lista.append(contexto["hashtag"])
+    lista.append(cita.get("hashtag_autor") or hashtag_de_nombre(cita["autor"]))
+    lista += cita.get("etiquetas", [])
+    vistos, final = set(), []
+    for h in lista:
+        clave = h.lower()
+        if clave not in vistos:
+            vistos.add(clave)
+            final.append(h)
+    return final[:maximo]
+
+
+# ------------------------------------------------------------------ textos
+
+def hay_diapositiva_origen(cita):
+    return cita.get("tipo_texto") == "traduccion" or bool(cita.get("contexto"))
+
+
 def pie_tarjeta(cita, config):
-    if cita.get("tipo_texto") == "traduccion":
-        idioma = IDIOMAS.get(cita.get("idioma", ""), cita.get("idioma", ""))
-        return f"Traducción del {idioma} · Original y fuente en la descripción"
-    return "Texto original · Fuente en la descripción"
+    traduccion = cita.get("tipo_texto") == "traduccion"
+    origen = f"Traducción del {idioma_de(cita)}" if traduccion else "Texto original"
+    if config.get("carrusel", True):
+        return f"{origen} · Desliza: quién fue y qué leer →"
+    return f"{origen} · {'Original y fuente' if traduccion else 'Fuente'} en la descripción"
 
 
-def pie_de_foto(cita, config, credito_retrato=""):
-    partes = [f"«{cita['texto_tarjeta']}»", "",
-              f"— {cita['autor']} ({cita['fechas']}), {linea_obra(cita)}."]
+LLAMADAS = (
+    "Si te ha descubierto a alguien, compártela con quien también le pueda interesar.",
+    "Guárdala para volver a ella con calma.",
+    "Si conoces a alguien a quien le haría pensar, envíasela.",
+    "Guárdala si quieres leer la obra más adelante.",
+)
+
+
+def llamada_de(cita):
+    n = int(hashlib.sha1(cita["id"].encode()).hexdigest(), 16)
+    return LLAMADAS[n % len(LLAMADAS)]
+
+
+def obra_recomendada(cita):
+    """Lo que se recomienda leer: el campo «lectura» si existe (p. ej., el libro que contiene una carta)."""
+    return cita.get("lectura") or linea_obra(cita)
+
+
+def linea_lectura(cita):
+    idioma = idioma_de(cita)
+    en_idioma = f" (en {idioma})" if cita.get("idioma") != "es" and idioma not in cita["fuente_nombre"] else ""
+    return (f"Para leer: {obra_recomendada(cita)}. Puedes leer el texto gratis{en_idioma} "
+            f"en {cita['fuente_nombre']}; enlace abajo.")
+
+
+def pie_de_foto(cita, config, credito_retrato="", contexto=None):
+    """Texto de la publicación. «contexto» es una efeméride o la actualidad que justifica publicarla hoy."""
+    bloques = [
+        ("cita", [f"«{cita['texto_tarjeta']}»", "", f"— {cita['autor']} ({cita['fechas']}), {linea_obra(cita)}."]),
+    ]
+    if contexto and contexto.get("texto"):
+        bloques.append(("hoy", [contexto["texto"]]))
     if cita.get("contexto"):
-        partes += ["", cita["contexto"]]
-    partes += ["", cita["bio"]]
+        bloques.append(("contexto", [cita["contexto"]]))
+    if cita.get("pregunta"):
+        bloques.append(("pregunta", [cita["pregunta"]]))
+    bloques.append(("bio", [f"Quién fue: {cita['bio']}"]))
+    bloques.append(("lectura", [linea_lectura(cita)]))
     if cita.get("tipo_texto") == "traduccion":
-        idioma = IDIOMAS.get(cita.get("idioma", ""), cita.get("idioma", ""))
-        partes += ["", f"Texto original ({idioma}): «{cita['texto_original']}»",
-                   nota_traduccion(cita, config)]
+        bloques.append(("original", [f"Texto original ({idioma_de(cita)}): «{cita['texto_original']}»",
+                                     nota_traduccion(cita, config) or None]))
+    bloques.append(("llamada", [llamada_de(cita)]))
+    if credito_retrato:
+        lineas = [credito_retrato]
+        if re.search(r"\bBY[\s-]*SA\b", credito_retrato, re.I):
+            lineas.append("Esta publicación se comparte con licencia CC BY-SA 4.0, como exige la licencia de la foto.")
+        bloques.append(("credito", lineas))
     fuente = f"Fuente: {cita['obra']}"
     if cita.get("localizacion"):
         fuente += f", {cita['localizacion']}"
-    if credito_retrato:
-        partes += ["", credito_retrato]
-        if re.search(r"\bBY[\s-]*SA\b", credito_retrato, re.I):
-            partes += ["Esta tarjeta se comparte con licencia CC BY-SA 4.0, como exige la licencia de la foto."]
-    partes += ["", fuente + ".",
-               f"Texto verificado palabra por palabra en: {cita['fuente_nombre']} — {cita['fuente_url']}"]
-    etiquetas = list(dict.fromkeys(config.get("hashtags_fijos", []) + cita.get("etiquetas", [])))[:20]
-    partes += ["", " ".join(etiquetas)]
-    texto = "\n".join(partes)
+    bloques.append(("fuente", [fuente + ".",
+                               f"Texto verificado palabra por palabra en: {cita['fuente_nombre']} — {cita['fuente_url']}"]))
+    bloques.append(("hashtags", [" ".join(hashtags_para(cita, config, contexto))]))
+
+    def unir(bs):
+        return "\n\n".join("\n".join(l for l in lineas if l is not None) for _, lineas in bs)
+
+    texto = unir(bloques)
+    for prescindible in ("llamada", "original", "contexto", "lectura"):  # si no cabe en 2.200 caracteres
+        if len(texto) <= 2200:
+            break
+        bloques = [b for b in bloques if b[0] != prescindible]
+        texto = unir(bloques)
     return texto[:2200]
 
 
@@ -162,3 +358,18 @@ def texto_alternativo(cita, con_retrato=False):
     tipo = "Tarjeta con retrato y" if con_retrato else "Tarjeta tipográfica con"
     return (f"{tipo} una cita de {cita['autor']} ({cita['fechas']}), "
             f"{linea_obra(cita)}: «{cita['texto_tarjeta']}»")[:1000]
+
+
+def texto_alternativo_quien(cita):
+    return (f"Quién fue {cita['autor']} ({cita['fechas']}), {cita['disciplina'].lower()}: {cita['bio']} "
+            f"Para leer: {obra_recomendada(cita)}, gratis en {cita['fuente_nombre']}.")[:1000]
+
+
+def texto_alternativo_origen(cita):
+    partes = [f"De dónde sale la cita de {cita['autor']}."]
+    if cita.get("contexto"):
+        partes.append(cita["contexto"])
+    if cita.get("tipo_texto") == "traduccion":
+        partes.append(f"Texto original en {idioma_de(cita)}: «{cita['texto_original']}»")
+    partes.append(f"Verificado palabra por palabra en {cita['fuente_nombre']}.")
+    return " ".join(partes)[:1000]

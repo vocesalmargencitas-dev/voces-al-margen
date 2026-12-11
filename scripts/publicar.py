@@ -7,8 +7,14 @@ Variables de entorno:
   MODO               «publicar» (por defecto) o «prueba» (genera la tarjeta y el texto sin publicar).
   CITA               opcional: id de una cita verificada concreta (si no, la siguiente de la cola).
 
-Orden de la cola: primero las citas cuya autora o autor tiene retrato en retratos/. Las de solo texto
-salen cuando no queda ninguna con foto o cuando llevan más de «dias_maximos_sin_retrato» días esperando.
+Orden de la cola (dentro de cada nivel, por orden de llegada; primero las que tienen retrato):
+  1. Citas con una efeméride en los próximos días: aniversario de la autora o el autor, o un día
+     internacional enlazado en su campo «dias».
+  2. Citas ligadas a un tema de actualidad todavía vigente (campo «actualidad», hasta su fecha «hasta»).
+  3. El resto.
+  4. Citas reservadas para una efeméride cercana: solo salen antes si no hay ninguna otra.
+Las de solo texto salen cuando no queda ninguna con foto o cuando llevan más de «dias_maximos_sin_retrato»
+días esperando (o nunca, si config.json exige retrato).
 """
 import base64
 import datetime as dt
@@ -23,9 +29,10 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import (RAIZ, ahora_iso, cargar_citas, cargar_config, guardar_citas, linea_obra,  # noqa: E402
-                   pie_de_foto, texto_alternativo, verificar_cita)
-from tarjeta import escribir_faltan, estilo_nitido, generar, retrato_de  # noqa: E402
+from comun import (RAIZ, actualidad_vigente, ahora_iso, cargar_citas, cargar_config, efemeride_para_publicar,  # noqa: E402
+                   efemeride_proxima, guardar_citas, hoy_local, linea_obra, pie_de_foto, texto_alternativo,
+                   texto_alternativo_origen, texto_alternativo_quien, verificar_cita)
+from tarjeta import escribir_faltan, generar_carrusel, retrato_de  # noqa: E402
 
 RUTA_TOKEN = RAIZ / "data" / "token.enc"
 RUTA_META = RAIZ / "data" / "token_meta.json"
@@ -35,8 +42,21 @@ class ErrorInstagram(Exception):
     pass
 
 
-def orden_de_publicacion(citas, config):
-    """Citas verificadas en el orden en que se publicarán: primero las que tienen retrato."""
+def contexto_del_dia(cita, hoy, config):
+    """Efeméride o actualidad que justifica publicar hoy la cita (para el pie de foto), o None."""
+    efemeride = efemeride_para_publicar(cita, hoy, config)
+    if efemeride:
+        return efemeride
+    actualidad = actualidad_vigente(cita, hoy)
+    if actualidad:
+        return {"tipo": "actualidad", "texto": actualidad["nota"], "hashtag": actualidad.get("hashtag"),
+                "tema": actualidad.get("tema")}
+    return None
+
+
+def orden_de_publicacion(citas, config, hoy=None):
+    """Citas verificadas en el orden en que se publicarán (ver la explicación al principio del archivo)."""
+    hoy = hoy or hoy_local(config)
     limite = config.get("dias_maximos_sin_retrato", 120)
     ahora = dt.datetime.now(dt.timezone.utc)
 
@@ -46,15 +66,29 @@ def orden_de_publicacion(citas, config):
         except (KeyError, TypeError, ValueError):
             return 0
 
-    def prioridad(c):
+    def nivel(c):
+        if efemeride_para_publicar(c, hoy, config):
+            return 0
+        if actualidad_vigente(c, hoy):
+            return 1
+        if efemeride_proxima(c, hoy, config):
+            return 3
+        return 2
+
+    def sin_foto(c):
         if retrato_de(c, avisar=False):
             return 0
         return 0 if limite and dias_en_cola(c) >= limite else 1
 
     verificadas = [c for c in citas if c["estado"] == "verificada"]
-    orden = sorted(verificadas, key=prioridad)  # sorted es estable: dentro de cada grupo, orden de llegada
-    con_foto = sum(1 for c in verificadas if retrato_de(c, avisar=False))
-    print(f"Cola: {len(verificadas)} citas verificadas, {con_foto} con retrato (van primero).")
+    orden = sorted(verificadas, key=lambda c: (nivel(c), sin_foto(c)))  # estable: respeta el orden de llegada
+    nombres = {0: "efeméride", 1: "actualidad", 2: "normal", 3: "reservada"}
+    print(f"Cola del {hoy.isoformat()}: {len(verificadas)} citas verificadas.")
+    for c in orden:
+        extra = ""
+        if nivel(c) == 3:
+            extra = f" (espera a: {efemeride_proxima(c, hoy, config)['texto']})"
+        print(f"  {nombres[nivel(c)]:>10} · {'con foto' if not sin_foto(c) else 'sin foto':8} · {c['id']}{extra}")
     return orden
 
 
@@ -161,30 +195,57 @@ def cuenta_instagram(api, token, config):
     return yo.get("user_id") or yo["id"], yo.get("username", "")
 
 
-def publicar_en_instagram(api, token, url_imagen, pie, alt, config):
-    ig_id, usuario = cuenta_instagram(api, token, config)
-    cuerpo = {"image_url": url_imagen, "caption": pie, "alt_text": alt}
+def crear_contenedor(api, token, ig_id, cuerpo):
     try:
-        contenedor = llamar("POST", f"{api}/{ig_id}/media", token, json=cuerpo)["id"]
+        return llamar("POST", f"{api}/{ig_id}/media", token, json=cuerpo)["id"]
     except ErrorInstagram as e:
-        if "alt_text" not in str(e):
+        if "alt_text" not in cuerpo or "alt_text" not in str(e):
             raise
-        cuerpo.pop("alt_text")  # por si esta versión de la API no admite texto alternativo
-        contenedor = llamar("POST", f"{api}/{ig_id}/media", token, json=cuerpo)["id"]
-    for _ in range(30):
+        cuerpo = {k: v for k, v in cuerpo.items() if k != "alt_text"}  # por si la API no admite texto alternativo
+        return llamar("POST", f"{api}/{ig_id}/media", token, json=cuerpo)["id"]
+
+
+def esperar_contenedor(api, token, contenedor):
+    for _ in range(36):
         estado = llamar("GET", f"{api}/{contenedor}", token, params={"fields": "status_code"}).get("status_code")
         if estado == "FINISHED":
-            break
+            return
         if estado in ("ERROR", "EXPIRED"):
-            raise ErrorInstagram(f"Instagram no pudo procesar la imagen (estado {estado})")
+            raise ErrorInstagram(f"Instagram no pudo procesar el contenido (estado {estado})")
         time.sleep(5)
+    raise ErrorInstagram("Instagram tardó demasiado en procesar el contenido")
+
+
+def publicar_en_instagram(api, token, urls, pie, alts, config):
+    """Publica una imagen o, si hay varias, un carrusel. Si el carrusel falla antes de publicarse,
+    publica solo la primera imagen para no perder el día."""
+    ig_id, usuario = cuenta_instagram(api, token, config)
+    contenedor, n_imagenes = None, len(urls)
+    if len(urls) > 1:
+        try:
+            hijos = []
+            for url, alt in zip(urls, alts):
+                hijos.append(crear_contenedor(api, token, ig_id,
+                                              {"image_url": url, "is_carousel_item": True, "alt_text": alt}))
+            for hijo in hijos:
+                esperar_contenedor(api, token, hijo)
+            contenedor = llamar("POST", f"{api}/{ig_id}/media", token,
+                                json={"media_type": "CAROUSEL", "children": ",".join(hijos), "caption": pie})["id"]
+            esperar_contenedor(api, token, contenedor)
+        except ErrorInstagram as e:
+            print(f"::warning::No se pudo preparar el carrusel ({e}). Se publica solo la tarjeta de la cita.")
+            contenedor = None
+    if not contenedor:
+        n_imagenes = 1
+        contenedor = crear_contenedor(api, token, ig_id, {"image_url": urls[0], "caption": pie, "alt_text": alts[0]})
+        esperar_contenedor(api, token, contenedor)
     media_id = llamar("POST", f"{api}/{ig_id}/media_publish", token, json={"creation_id": contenedor})["id"]
     enlace = ""
     try:
         enlace = llamar("GET", f"{api}/{media_id}", token, params={"fields": "permalink"}).get("permalink", "")
     except ErrorInstagram:
         pass
-    return media_id, enlace, usuario
+    return media_id, enlace, usuario, n_imagenes
 
 
 # --------------------------------------------------------------- fuentes
@@ -228,7 +289,8 @@ def main():
     for c in citas:
         if c["estado"] == "verificada":
             c.setdefault("en_cola_desde", (c.get("verificacion") or {}).get("fecha") or ahora_iso())
-    for cita in orden_de_publicacion(citas, config):
+    hoy = hoy_local(config)
+    for cita in orden_de_publicacion(citas, config, hoy):
         if elegir and cita["id"] != elegir:
             continue
         if config.get("exigir_retrato") and not retrato_de(cita):
@@ -255,13 +317,17 @@ def main():
         return
 
     estilo = config["estilos"][n_publicadas % len(config["estilos"])]
-    estilo = estilo_nitido(retrato_de(elegida, avisar=False), estilo, config) or estilo  # donde la foto se vea nítida
     carpeta = "publicadas" if modo == "publicar" else "vista_previa"
-    imagen = generar(elegida, estilo, RAIZ / carpeta / f"{elegida['id']}.jpg", config)
+    imagenes, estilo = generar_carrusel(elegida, estilo, RAIZ / carpeta, config)  # estilo donde la foto se ve nítida
     retrato = retrato_de(elegida)
     credito = retrato["credito"] if retrato else ""
-    pie = pie_de_foto(elegida, config, credito)
-    print(f"Cita elegida: {elegida['id']} (estilo {estilo}, {'con' if retrato else 'sin'} retrato)\n\n{pie}\n")
+    contexto = contexto_del_dia(elegida, hoy, config)
+    pie = pie_de_foto(elegida, config, credito, contexto)
+    alts = [texto_alternativo(elegida, bool(retrato)), texto_alternativo_quien(elegida),
+            texto_alternativo_origen(elegida)][:len(imagenes)]
+    print(f"Cita elegida: {elegida['id']} (estilo {estilo}, {'con' if retrato else 'sin'} retrato, "
+          f"{len(imagenes)} {'imágenes' if len(imagenes) > 1 else 'imagen'}"
+          f"{', ' + contexto['tipo'] if contexto else ''})\n\n{pie}\n")
 
     if modo != "publicar":
         if secreto:
@@ -271,7 +337,7 @@ def main():
             except ErrorInstagram as e:
                 print(f"::error::El token no funciona: {e}")
         guardar_citas(citas)
-        guardar_en_repo(f"Vista previa: {elegida['id']}", [imagen])
+        guardar_en_repo(f"Vista previa: {elegida['id']}", imagenes)
         print("Modo prueba: tarjeta guardada en vista_previa/, no se ha publicado nada.")
         return
 
@@ -282,14 +348,17 @@ def main():
         token, rutas_token = renovar_token(secreto, token)
         cambios += rutas_token
 
-    guardar_en_repo(f"Tarjeta: {elegida['id']}", [imagen, *rutas_token])
-    url = f"https://raw.githubusercontent.com/{repo}/{config['rama']}/{carpeta}/{imagen.name}"
-    esperar_url_publica(url)
+    guardar_en_repo(f"Tarjeta: {elegida['id']}", [*imagenes, *rutas_token])
+    urls = [f"https://raw.githubusercontent.com/{repo}/{config['rama']}/{carpeta}/{img.name}" for img in imagenes]
+    for url in urls:
+        esperar_url_publica(url)
 
-    media_id, enlace, usuario = publicar_en_instagram(config["api_instagram"], token, url, pie,
-                                                      texto_alternativo(elegida, bool(retrato)), config)
+    media_id, enlace, usuario, n_imagenes = publicar_en_instagram(config["api_instagram"], token, urls, pie, alts,
+                                                                  config)
     elegida.update({"estado": "publicada", "publicada_en": ahora_iso(), "instagram_id": media_id,
-                    "instagram": enlace, "estilo": estilo, "retrato": credito})
+                    "instagram": enlace, "estilo": estilo, "retrato": credito, "imagenes": n_imagenes})
+    if contexto:
+        elegida["publicada_por"] = {k: v for k, v in contexto.items() if k in ("tipo", "texto", "fecha", "tema")}
     guardar_citas(citas)
     escribir_fuentes(citas, config)
     faltan = escribir_faltan(citas)
