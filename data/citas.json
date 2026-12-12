@@ -1,7 +1,7 @@
 [
   {
     "id": "mitchell-imaginacion-ciencia",
-    "estado": "verificada",
+    "estado": "publicada",
     "autor": "Maria Mitchell",
     "fechas": "1818–1889",
     "fallecimiento": 1889,
@@ -27,7 +27,7 @@
     ],
     "verificacion": {
       "ok": true,
-      "fecha": "2026-12-10T22:18:58+00:00",
+      "fecha": "2026-12-12T18:19:22+00:00",
       "url": "https://www.gutenberg.org/cache/epub/10202/pg10202.txt",
       "contexto": "man of to morrow but a middle man among these different selves [we especially need imagination in science it is not all mathematics nor all logic but it is somewhat beauty and poetry] there will come with the greater love of science greater love to"
     },
@@ -40,7 +40,13 @@
       "nacimiento": "1818-08-01",
       "muerte": "1889-06-28",
       "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Mitchell_Maria/"
-    }
+    },
+    "publicada_en": "2026-12-12T18:19:50+00:00",
+    "instagram_id": "18142510585641014",
+    "instagram": "https://www.instagram.com/p/Dg27qxsDcfk/",
+    "estilo": "noche_marco",
+    "retrato": "Retrato: H. Dassell · Dominio público · Wikimedia Commons · modificada",
+    "imagenes": 3
   },
   {
     "id": "arenal-educacion-mujer-1892",
