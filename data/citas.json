@@ -123,7 +123,7 @@
   },
   {
     "id": "sorjuana-aristoteles-guisado",
-    "estado": "rechazada",
+    "estado": "pendiente",
     "autor": "Sor Juana Inés de la Cruz",
     "fechas": "c. 1648–1695",
     "fallecimiento": 1695,
@@ -137,23 +137,21 @@
     "tipo_texto": "original",
     "contexto": "Lo dice al contar los «secretos naturales» que descubría en la cocina: por qué un huevo se fríe en aceite y en cambio se deshace en almíbar.",
     "bio": "Monja jerónima, poeta y pensadora novohispana. En su «Respuesta a Sor Filotea» defendió el derecho de las mujeres a estudiar y a enseñar, y describió cómo observaba el mundo con ojos de filósofa incluso cuando le prohibieron los libros.",
-    "fuente_nombre": "Universidad de Columbia, textos del curso de literatura colonial",
-    "fuente_url": "https://www.columbia.edu/cu/spanish/courses/spanish3349/07crisisimperio/sorjuanarespuesta.html",
+    "fuente_nombre": "Marxists Internet Archive (texto procedente de Wikisource)",
+    "fuente_url": "https://www.marxists.org/espanol/tematica/mujer/autores/sorjuana/1692/marzo01.htm",
     "urls_verificacion": [
-      "https://www.columbia.edu/cu/spanish/courses/spanish3349/07crisisimperio/sorjuanarespuesta.html"
+      "https://www.marxists.org/espanol/tematica/mujer/autores/sorjuana/1692/marzo01.htm"
     ],
     "etiquetas": [
       "#filosofía",
       "#mujeresenlaciencia",
       "#NuevaEspaña"
     ],
-    "verificacion": {
-      "ok": false,
-      "fecha": "2026-12-10T22:18:59+00:00",
-      "errores": [
-        "https://www.columbia.edu/cu/spanish/courses/spanish3349/07crisisimperio/sorjuanarespuesta.html: no se pudo descargar (HTTPError: 403 Client Error: Forbidden for url: https://www.columbia.edu/cu/spanish/courses/spanish3349/07crisisimperio/sorjuanarespuesta.html)"
-      ]
-    }
+    "verificacion": null,
+    "pregunta": "¿Qué has aprendido de algo cotidiano, como cocinar, que ningún libro te había enseñado?",
+    "dias": [
+      "dia-mujer-ciencia"
+    ]
   },
   {
     "id": "feijoo-defensa-mujeres-1726",
@@ -369,5 +367,286 @@
       "muerte": "1910-08-13",
       "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/"
     }
+  },
+  {
+    "id": "fuller-capitanas-de-barco",
+    "estado": "pendiente",
+    "autor": "Margaret Fuller",
+    "fechas": "1810–1850",
+    "fallecimiento": 1850,
+    "disciplina": "Periodismo y pensamiento",
+    "obra": "Woman in the Nineteenth Century",
+    "anio_obra": "1845",
+    "localizacion": "en Woman in the Nineteenth Century, and Kindred Papers, ed. de Arthur B. Fuller (1855)",
+    "idioma": "en",
+    "texto_original": "But if you ask me what offices they may fill, I reply—any. I do not care what case you put; let them be sea-captains, if you will.",
+    "texto_tarjeta": "Pero si me preguntáis qué cargos pueden ocupar, respondo: cualquiera. Me da igual el caso que pongáis: que sean capitanas de barco, si queréis.",
+    "tipo_texto": "traduccion",
+    "contexto": "Habla de las mujeres: al preguntarse qué trabajos pueden ejercer, responde que ninguno debe estarles vedado de antemano.",
+    "bio": "Periodista, crítica y pensadora estadounidense del trascendentalismo. En 1840 asumió la dirección de la revista The Dial, recién fundada, y en 1846 viajó a Europa como corresponsal del New York Tribune. «Woman in the Nineteenth Century» (1845) se considera la primera gran obra feminista de Estados Unidos.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 8642",
+    "fuente_url": "https://www.gutenberg.org/ebooks/8642",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/8642/pg8642.txt"
+    ],
+    "etiquetas": [
+      "#feminismo",
+      "#trabajo",
+      "#historiadelasmujeres"
+    ],
+    "pregunta": "¿Hay hoy algún oficio que todavía se vea como «de hombres» o «de mujeres»?",
+    "aniversarios": {
+      "nacimiento": "1810-05-23",
+      "muerte": "1850-07-19",
+      "fuente": "https://www.ebsco.com/research-starters/history/margaret-fuller"
+    },
+    "dias": [
+      "8m"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "gilman-mente-femenina",
+    "estado": "pendiente",
+    "autor": "Charlotte Perkins Gilman",
+    "fechas": "1860–1935",
+    "fallecimiento": 1935,
+    "disciplina": "Sociología y economía",
+    "obra": "Women and Economics",
+    "anio_obra": "1898",
+    "localizacion": "cap. VIII",
+    "idioma": "en",
+    "texto_original": "There is no female mind. The brain is not an organ of sex. As well speak of a female liver.",
+    "texto_tarjeta": "No existe una mente femenina. El cerebro no es un órgano sexual. Sería como hablar de un hígado femenino.",
+    "tipo_texto": "traduccion",
+    "contexto": "Lo escribe justo después de afirmar que la claridad y la fuerza del cerebro de las mujeres demuestran lo injusto del desprecio que han sufrido durante mucho tiempo.",
+    "bio": "Escritora, conferenciante y reformadora social estadounidense. «Women and Economics» (1898), sobre la dependencia económica de las mujeres, se tradujo a siete idiomas y le dio fama internacional. También escribió el relato «El papel pintado amarillo» (1892) y la utopía «Herland» (1915).",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 57913",
+    "fuente_url": "https://www.gutenberg.org/ebooks/57913",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/57913/pg57913.txt"
+    ],
+    "etiquetas": [
+      "#feminismo",
+      "#sociología",
+      "#historiadelasmujeres"
+    ],
+    "pregunta": "¿Qué piensas cuando oyes hablar de «cerebros masculinos» y «cerebros femeninos»?",
+    "aniversarios": {
+      "nacimiento": "1860-07-03",
+      "muerte": "1935-08-17",
+      "fuente": "https://www.ebsco.com/research-starters/history/charlotte-perkins-gilman"
+    },
+    "verificacion": null
+  },
+  {
+    "id": "schreiner-trabajo-y-formacion",
+    "estado": "pendiente",
+    "autor": "Olive Schreiner",
+    "fechas": "1855–1920",
+    "fallecimiento": 1920,
+    "disciplina": "Literatura y pensamiento social",
+    "obra": "Woman and Labour",
+    "anio_obra": "1911",
+    "localizacion": "cap. I, «Parasitism»",
+    "idioma": "en",
+    "texto_original": "Give us labour and the training which fits for labour! We demand this, not for ourselves alone, but for the race.",
+    "texto_tarjeta": "¡Dadnos trabajo y la formación que prepara para el trabajo! Lo exigimos no solo para nosotras, sino para toda la humanidad.",
+    "tipo_texto": "traduccion",
+    "contexto": "Así abre el capítulo I. Schreiner sostiene que los cambios de la economía moderna estaban quitando a las mujeres sus trabajos tradicionales y que debían poder acceder a todos los demás.",
+    "bio": "Escritora sudafricana. Su novela «The Story of an African Farm» (1883), publicada con el seudónimo de Ralph Iron, le dio fama en Gran Bretaña. En «Woman and Labour» (1911) defendió el derecho de las mujeres a cualquier trabajo, y fue también una activa pacifista.",
+    "fuente_nombre": "Marxists Internet Archive (texto de Project Gutenberg)",
+    "fuente_url": "https://www.marxists.org/subject/women/authors/schrein/labour/ch01.htm",
+    "urls_verificacion": [
+      "https://www.marxists.org/subject/women/authors/schrein/labour/ch01.htm",
+      "https://www.gutenberg.org/cache/epub/1440/pg1440.txt"
+    ],
+    "etiquetas": [
+      "#trabajo",
+      "#educación",
+      "#feminismo"
+    ],
+    "pregunta": "¿Qué formación te habría gustado recibir y nunca tuviste a tu alcance?",
+    "aniversarios": {
+      "nacimiento": "1855-03-24",
+      "fuente": "https://sahistory.org.za/people/olive-schreiner"
+    },
+    "dias": [
+      "dia-trabajo",
+      "dia-educacion"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "rokeya-leon-mas-fuerte",
+    "estado": "pendiente",
+    "autor": "Rokeya Sakhawat Hossain",
+    "fechas": "1880–1932",
+    "fallecimiento": 1932,
+    "disciplina": "Literatura y educación",
+    "obra": "Sultana's Dream",
+    "anio_obra": "1905",
+    "localizacion": "publicado en The Indian Ladies' Magazine, Madrás, 1905",
+    "idioma": "en",
+    "texto_original": "A lion is stronger than a man, but it does not enable him to dominate the human race.",
+    "texto_tarjeta": "Un león es más fuerte que un hombre, pero eso no le permite dominar a la especie humana.",
+    "tipo_texto": "traduccion",
+    "contexto": "En este relato, una utopía en la que las mujeres gobiernan y dirigen la ciencia, es la respuesta que recibe Sultana cuando justifica que las mujeres vivan recluidas porque los hombres son más fuertes.",
+    "bio": "Escritora, educadora y reformista bengalí. Escribió en inglés «Sultana's Dream» (1905), una utopía feminista, y en 1911 fundó en Calcuta la Sakhawat Memorial Girls' School para niñas musulmanas. En Bangladés, el 9 de diciembre se celebra el Día de Rokeya.",
+    "fuente_nombre": "A Celebration of Women Writers (Biblioteca de la Universidad de Pensilvania)",
+    "fuente_url": "https://digital.library.upenn.edu/women/sultana/dream/dream.html",
+    "urls_verificacion": [
+      "https://digital.library.upenn.edu/women/sultana/dream/dream.html",
+      "https://en.wikisource.org/wiki/Sultana%27s_Dream"
+    ],
+    "etiquetas": [
+      "#cienciaficción",
+      "#feminismo",
+      "#utopía"
+    ],
+    "pregunta": "¿Qué cosas damos por «naturales» solo porque siempre se han hecho así?",
+    "aniversarios": {
+      "nacimiento": "1880-12-09",
+      "muerte": "1932-12-09",
+      "fuente": "https://en.banglapedia.org/index.php/Hossain,_Roquiah_Sakhawat"
+    },
+    "verificacion": null
+  },
+  {
+    "id": "amar-entendimiento-ilustrado-1786",
+    "estado": "pendiente",
+    "autor": "Josefa Amar y Borbón",
+    "fechas": "1749–1833",
+    "fallecimiento": 1833,
+    "disciplina": "Pedagogía e Ilustración",
+    "obra": "Discurso en defensa del talento de las mugeres, y de su aptitud para el gobierno, y otros cargos en que se emplean los hombres",
+    "anio_obra": "1786",
+    "localizacion": "párrafo 4.º",
+    "idioma": "es",
+    "texto_original": "No contentos los hombres con haberse reservado, los empleos, las honras, las utilidades, en una palabra, todo lo que pueden animar su aplicación y desvelo, han despojado a las mugeres hasta de la complacencia que resulta de tener un entendimiento ilustrado",
+    "texto_tarjeta": "No contentos los hombres con haberse reservado, los empleos, las honras, las utilidades, en una palabra, todo lo que pueden animar su aplicación y desvelo, han despojado a las mugeres hasta de la complacencia que resulta de tener un entendimiento ilustrado.",
+    "tipo_texto": "original",
+    "contexto": "Justo después añade que, criadas en la ignorancia, las mujeres acaban convencidas de que no son capaces de otra cosa.",
+    "bio": "Escritora y pedagoga aragonesa de la Ilustración. Aprendió latín, griego y varias lenguas modernas. En 1782 fue la primera mujer admitida en la Real Sociedad Económica Aragonesa de Amigos del País, y en 1790 publicó el «Discurso sobre la educación física y moral de las mujeres».",
+    "fuente_nombre": "Marxists Internet Archive (texto procedente de Wikisource)",
+    "fuente_url": "https://www.marxists.org/espanol/tematica/mujer/autores/amar/1786/junio05.htm",
+    "urls_verificacion": [
+      "https://www.marxists.org/espanol/tematica/mujer/autores/amar/1786/junio05.htm"
+    ],
+    "etiquetas": [
+      "#Ilustración",
+      "#educación",
+      "#historiadeEspaña"
+    ],
+    "pregunta": "¿Qué conocimientos crees que hoy siguen reservados, en la práctica, a unos pocos?",
+    "dias": [
+      "dia-educacion"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "martineau-consentimiento-gobernados",
+    "estado": "pendiente",
+    "autor": "Harriet Martineau",
+    "fechas": "1802–1876",
+    "fallecimiento": 1876,
+    "disciplina": "Sociología",
+    "obra": "Society in America",
+    "anio_obra": "1837",
+    "localizacion": "vol. I, parte I, cap. III, sección VII: «Political Non-Existence of Women»",
+    "idioma": "en",
+    "texto_original": "One of the fundamental principles announced in the Declaration of Independence is, that governments derive their just powers from the consent of the governed. How can the political condition of women be reconciled with this?",
+    "texto_tarjeta": "Uno de los principios fundamentales que proclama la Declaración de Independencia es que los gobiernos derivan sus justos poderes del consentimiento de los gobernados. ¿Cómo puede conciliarse con esto la condición política de las mujeres?",
+    "tipo_texto": "traduccion",
+    "contexto": "Así empieza la sección sobre la «inexistencia política de las mujeres» del libro que escribió tras su viaje por Estados Unidos, iniciado en 1834.",
+    "bio": "Escritora y teórica social inglesa, a menudo considerada una de las primeras sociólogas. Tras viajar por Estados Unidos publicó «Society in America» (1837) y «How to Observe Morals and Manners» (1838), quizá el primer libro sobre el método de la investigación social. También tradujo y condensó la obra de Auguste Comte.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 52621",
+    "fuente_url": "https://www.gutenberg.org/ebooks/52621",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/52621/pg52621-images.html",
+      "https://www.gutenberg.org/cache/epub/52621/pg52621.txt"
+    ],
+    "etiquetas": [
+      "#sociología",
+      "#democracia",
+      "#feminismo"
+    ],
+    "pregunta": "¿Qué principio que casi todo el mundo dice defender crees que se aplica solo a medias?",
+    "aniversarios": {
+      "nacimiento": "1802-06-12",
+      "muerte": "1876-06-27",
+      "fuente": "https://oll.libertyfund.org/publications/reading-room/2022-06-27-Martineau-Mentzel-Birthday-June"
+    },
+    "verificacion": null
+  },
+  {
+    "id": "clifford-etica-creencia",
+    "estado": "pendiente",
+    "autor": "William Kingdon Clifford",
+    "fechas": "1845–1879",
+    "fallecimiento": 1879,
+    "disciplina": "Matemáticas y filosofía",
+    "obra": "The Ethics of Belief",
+    "anio_obra": "1877",
+    "localizacion": "en The Scientific Basis of Morals, and Other Essays, Humboldt Library, n.º 55",
+    "idioma": "en",
+    "texto_original": "it is wrong always, everywhere and for any one, to believe anything upon insufficient evidence",
+    "texto_tarjeta": "Está mal, siempre, en todas partes y para cualquiera, creer algo sin pruebas suficientes.",
+    "tipo_texto": "traduccion",
+    "contexto": "Es la conclusión de su ensayo, que empieza con un armador que manda al mar un barco viejo convenciéndose, sin comprobarlo, de que está en buen estado.",
+    "bio": "Matemático y filósofo inglés. Desde 1871 ocupó la cátedra de Matemáticas y Mecánica del University College de Londres. Murió a los 33 años en Madeira, adonde había viajado para recuperar la salud.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 50189",
+    "fuente_url": "https://www.gutenberg.org/ebooks/50189",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/50189/pg50189-images.html",
+      "https://www.gutenberg.org/cache/epub/50189/pg50189.txt"
+    ],
+    "etiquetas": [
+      "#filosofía",
+      "#pensamientocrítico",
+      "#matemáticas"
+    ],
+    "pregunta": "¿Qué haces para comprobar algo antes de creértelo o compartirlo?",
+    "aniversarios": {
+      "nacimiento": "1845-05-04",
+      "muerte": "1879-03-03",
+      "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Clifford/"
+    },
+    "verificacion": null
+  },
+  {
+    "id": "ingenieros-proa-visionaria",
+    "estado": "pendiente",
+    "autor": "José Ingenieros",
+    "fechas": "1877–1925",
+    "fallecimiento": 1925,
+    "disciplina": "Psiquiatría y filosofía",
+    "obra": "El hombre mediocre",
+    "anio_obra": "1913",
+    "localizacion": "«La moral de los idealistas», cap. I: «Las luces del camino»",
+    "idioma": "es",
+    "texto_original": "Cuando pones la proa visionaria hacia una estrella y tiendes el ala hacia tal excelsitud inasible, afanoso de perfección y rebelde á la mediocridad, llevas en ti el resorte misterioso de un Ideal",
+    "texto_tarjeta": "Cuando pones la proa visionaria hacia una estrella y tiendes el ala hacia tal excelsitud inasible, afanoso de perfección y rebelde á la mediocridad, llevas en ti el resorte misterioso de un Ideal.",
+    "tipo_texto": "original",
+    "contexto": "Son las primeras líneas del libro, que dedica a defender a quienes persiguen ideales frente a la rutina y el conformismo.",
+    "bio": "Médico, psiquiatra y filósofo argentino nacido en Palermo (Italia). En 1908 fundó la Sociedad de Psicología de Buenos Aires y ocupó la cátedra de Psicología Experimental de la Universidad de Buenos Aires. Sus escritos, como «El hombre mediocre» (1913), tuvieron gran eco en toda América Latina.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 64974",
+    "fuente_url": "https://www.gutenberg.org/ebooks/64974",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/64974/pg64974.txt",
+      "https://www.gutenberg.org/cache/epub/64974/pg64974-images.html"
+    ],
+    "etiquetas": [
+      "#filosofía",
+      "#psicología",
+      "#Argentina"
+    ],
+    "pregunta": "¿Qué ideal te ha empujado alguna vez a intentar algo que parecía imposible?",
+    "aniversarios": {
+      "nacimiento": "1877-04-24",
+      "muerte": "1925-10-31",
+      "fuente": "https://revistas.unlp.edu.ar/Estrategias/article/download/3674/3492/10636"
+    },
+    "verificacion": null
   }
 ]
