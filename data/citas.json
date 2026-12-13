@@ -123,7 +123,7 @@
   },
   {
     "id": "sorjuana-aristoteles-guisado",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Sor Juana Inés de la Cruz",
     "fechas": "c. 1648–1695",
     "fallecimiento": 1695,
@@ -147,11 +147,17 @@
       "#mujeresenlaciencia",
       "#NuevaEspaña"
     ],
-    "verificacion": null,
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-13T22:47:13+00:00",
+      "url": "https://www.marxists.org/espanol/tematica/mujer/autores/sorjuana/1692/marzo01.htm",
+      "contexto": "filosofar y aderezar la cena y yo suelo decir viendo estas cosillas [si aristóteles hubiera guisado mucho más hubiera escrito] y prosiguiendo en mi modo de cogitaciones digo que esto es tan"
+    },
     "pregunta": "¿Qué has aprendido de algo cotidiano, como cocinar, que ningún libro te había enseñado?",
     "dias": [
       "dia-mujer-ciencia"
-    ]
+    ],
+    "en_cola_desde": "2026-12-13T22:47:13+00:00"
   },
   {
     "id": "feijoo-defensa-mujeres-1726",
@@ -370,7 +376,7 @@
   },
   {
     "id": "fuller-capitanas-de-barco",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Margaret Fuller",
     "fechas": "1810–1850",
     "fallecimiento": 1850,
@@ -403,11 +409,17 @@
     "dias": [
       "8m"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-13T22:47:14+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/8642/pg8642.txt",
+      "contexto": "teach the rest to regulate their steps to the measure of beauty [but if you ask me what offices they may fill i reply any i do not care what case you put let them be sea captains if you will] i do not doubt there are women well fitted for such an"
+    },
+    "en_cola_desde": "2026-12-13T22:47:14+00:00"
   },
   {
     "id": "gilman-mente-femenina",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Charlotte Perkins Gilman",
     "fechas": "1860–1935",
     "fallecimiento": 1935,
@@ -437,11 +449,17 @@
       "muerte": "1935-08-17",
       "fuente": "https://www.ebsco.com/research-starters/history/charlotte-perkins-gilman"
     },
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-13T22:47:14+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/57913/pg57913.txt",
+      "contexto": "clamorous contempt long poured upon what was scornfully called the female mind [there is no female mind the brain is not an organ of sex as well speak of a female liver] woman s progress in the arts and sciences the trades and professions"
+    },
+    "en_cola_desde": "2026-12-13T22:47:14+00:00"
   },
   {
     "id": "schreiner-trabajo-y-formacion",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Olive Schreiner",
     "fechas": "1855–1920",
     "fallecimiento": 1920,
@@ -475,11 +493,17 @@
       "dia-trabajo",
       "dia-educacion"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-13T22:47:15+00:00",
+      "url": "https://www.marxists.org/subject/women/authors/schrein/labour/ch01.htm",
+      "contexto": "a demand which may be embodied in such a cry as this [give us labour and the training which fits for labour we demand this not for ourselves alone but for the race] if this demand be logically expanded it will take such form as"
+    },
+    "en_cola_desde": "2026-12-13T22:47:15+00:00"
   },
   {
     "id": "rokeya-leon-mas-fuerte",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Rokeya Sakhawat Hossain",
     "fechas": "1880–1932",
     "fallecimiento": 1932,
@@ -510,11 +534,17 @@
       "muerte": "1932-12-09",
       "fuente": "https://en.banglapedia.org/index.php/Hossain,_Roquiah_Sakhawat"
     },
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-13T22:47:16+00:00",
+      "url": "https://digital.library.upenn.edu/women/sultana/dream/dream.html",
+      "contexto": "up because it cannot be helped as they are stronger than women [a lion is stronger than a man but it does not enable him to dominate the human race] you have neglected the duty you owe to yourselves and you have"
+    },
+    "en_cola_desde": "2026-12-13T22:47:16+00:00"
   },
   {
     "id": "amar-entendimiento-ilustrado-1786",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Josefa Amar y Borbón",
     "fechas": "1749–1833",
     "fallecimiento": 1833,
@@ -542,11 +572,17 @@
     "dias": [
       "dia-educacion"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-13T22:47:16+00:00",
+      "url": "https://www.marxists.org/espanol/tematica/mujer/autores/amar/1786/junio05.htm",
+      "contexto": "de ellas porque acreditan que no está aun decidida la questión 4 [no contentos los hombres con haberse reservado los empleos las honras las utilidades en una palabra todo lo que pueden animar su aplicación y desvelo han despojado a las mugeres hasta de la complacencia que resulta de tener un entendimiento ilustrado] nacen y se crían en la ignorancia absoluta aquéllos las desprecian por"
+    },
+    "en_cola_desde": "2026-12-13T22:47:16+00:00"
   },
   {
     "id": "martineau-consentimiento-gobernados",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Harriet Martineau",
     "fechas": "1802–1876",
     "fallecimiento": 1876,
@@ -577,11 +613,17 @@
       "muerte": "1876-06-27",
       "fuente": "https://oll.libertyfund.org/publications/reading-room/2022-06-27-Martineau-Mentzel-Birthday-June"
     },
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-13T22:47:17+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/52621/pg52621-images.html",
+      "contexto": "soon to be her throne section vii political non existence of women [one of the fundamental principles announced in the declaration of independence is that governments derive their just powers from the consent of the governed how can the political condition of women be reconciled with this] governments in the united states have power to tax women who hold"
+    },
+    "en_cola_desde": "2026-12-13T22:47:17+00:00"
   },
   {
     "id": "clifford-etica-creencia",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "William Kingdon Clifford",
     "fechas": "1845–1879",
     "fallecimiento": 1879,
@@ -612,11 +654,17 @@
       "muerte": "1879-03-03",
       "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Clifford/"
     },
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-13T22:47:17+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/50189/pg50189-images.html",
+      "contexto": "offend in one point he is guilty of all to sum up [it is wrong always everywhere and for any one to believe anything upon insufficient evidence] if a man holding a belief which he was taught in childhood"
+    },
+    "en_cola_desde": "2026-12-13T22:47:17+00:00"
   },
   {
     "id": "ingenieros-proa-visionaria",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "José Ingenieros",
     "fechas": "1877–1925",
     "fallecimiento": 1925,
@@ -647,6 +695,12 @@
       "muerte": "1925-10-31",
       "fuente": "https://revistas.unlp.edu.ar/Estrategias/article/download/3674/3492/10636"
     },
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-13T22:47:18+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/64974/pg64974.txt",
+      "contexto": "los idealistas románticos iv el idealismo experimental i las luces del camino [cuando pones la proa visionaria hacia una estrella y tiendes el ala hacia tal excelsitud inasible afanoso de perfección y rebelde á la mediocridad llevas en ti el resorte misterioso de un ideal] es ascua sagrada capaz de templarte para grandes acciones custódiala si la"
+    },
+    "en_cola_desde": "2026-12-13T22:47:18+00:00"
   }
 ]
