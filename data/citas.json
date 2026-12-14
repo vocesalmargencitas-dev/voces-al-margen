@@ -123,7 +123,7 @@
   },
   {
     "id": "sorjuana-aristoteles-guisado",
-    "estado": "verificada",
+    "estado": "publicada",
     "autor": "Sor Juana Inés de la Cruz",
     "fechas": "c. 1648–1695",
     "fallecimiento": 1695,
@@ -149,7 +149,7 @@
     ],
     "verificacion": {
       "ok": true,
-      "fecha": "2026-12-13T22:47:13+00:00",
+      "fecha": "2026-12-14T18:57:11+00:00",
       "url": "https://www.marxists.org/espanol/tematica/mujer/autores/sorjuana/1692/marzo01.htm",
       "contexto": "filosofar y aderezar la cena y yo suelo decir viendo estas cosillas [si aristóteles hubiera guisado mucho más hubiera escrito] y prosiguiendo en mi modo de cogitaciones digo que esto es tan"
     },
@@ -157,7 +157,13 @@
     "dias": [
       "dia-mujer-ciencia"
     ],
-    "en_cola_desde": "2026-12-13T22:47:13+00:00"
+    "en_cola_desde": "2026-12-13T22:47:13+00:00",
+    "publicada_en": "2026-12-14T18:57:46+00:00",
+    "instagram_id": "18081283625762741",
+    "instagram": "https://www.instagram.com/p/Dg8JljADXIw/",
+    "estilo": "noche",
+    "retrato": "Foto: Fray Miguel de Herrera · Dominio público · Wikimedia Commons · modificada",
+    "imagenes": 3
   },
   {
     "id": "feijoo-defensa-mujeres-1726",

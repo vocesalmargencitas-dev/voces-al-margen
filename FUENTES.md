@@ -2,6 +2,14 @@
 
 Cada cita se ha comprobado palabra por palabra en una edición digital del texto original antes de publicarse. Las traducciones al español son de la cuenta.
 
+## Sor Juana Inés de la Cruz (c. 1648–1695)
+«Si Aristóteles hubiera guisado, mucho más hubiera escrito.»
+
+- Obra: Respuesta a Sor Filotea de la Cruz (1691), carta fechada en México el 1 de marzo de 1691
+- Texto original en español
+- Fuente: [Marxists Internet Archive (texto procedente de Wikisource)](https://www.marxists.org/espanol/tematica/mujer/autores/sorjuana/1692/marzo01.htm)
+- Publicada: 2026-12-14 · [ver en Instagram](https://www.instagram.com/p/Dg8JljADXIw/)
+
 ## Maria Mitchell (1818–1889)
 «En la ciencia necesitamos especialmente imaginación. No todo es matemáticas ni todo es lógica: también hay algo de belleza y de poesía.»
 
