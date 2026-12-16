@@ -89,37 +89,34 @@
   },
   {
     "id": "cavendish-margarita-primera",
-    "estado": "rechazada",
+    "estado": "pendiente",
     "autor": "Margaret Cavendish",
     "fechas": "1623–1673",
     "fallecimiento": 1673,
     "disciplina": "Filosofía natural",
     "obra": "The Blazing World",
     "anio_obra": "1666",
-    "localizacion": "«To the Reader», prefacio de The Description of a New World, Called the Blazing-World",
+    "localizacion": "epístola preliminar «To all Noble and Worthy Ladies», en The Description of a New World, Called the Blazing-World",
     "idioma": "en",
-    "texto_original": "though I cannot be Henry the Fifth, or Charles the Second, yet I endeavour to be Margaret the First",
-    "texto_tarjeta": "Aunque no puedo ser Enrique V ni Carlos II, me esfuerzo por ser Margarita I.",
+    "texto_original": "though I cannot be Henry the Fifth, or Charles the Second; yet, I will endeavour to be, Margaret the First",
+    "texto_tarjeta": "Aunque no puedo ser Enrique V ni Carlos II, me esforzaré por ser Margarita I.",
     "tipo_texto": "traduccion",
-    "contexto": "Lo escribe en el prefacio al lector: ya que no podía conquistar un mundo, como Alejandro o César, se inventó uno propio.",
+    "contexto": "Lo escribe en la dedicatoria a las damas: ya que no podía conquistar un mundo, como Alejandro o César, se inventó uno propio.",
     "bio": "Filósofa natural y escritora inglesa. Discutió con los científicos experimentales de su tiempo y en 1667 fue la primera mujer invitada a una sesión de la Royal Society de Londres. «The Blazing World» se considera una de las primeras obras de ciencia ficción.",
     "fuente_nombre": "Project Gutenberg, eBook n.º 51783",
     "fuente_url": "https://www.gutenberg.org/ebooks/51783",
     "urls_verificacion": [
-      "https://www.gutenberg.org/cache/epub/51783/pg51783.txt"
+      "https://www.gutenberg.org/cache/epub/51783/pg51783-images.html",
+      "https://www.gutenberg.org/cache/epub/51783/pg51783.txt",
+      "https://pressbooks.pub/earlybritishlit/chapter/margaret-cavendish-the-blazing-world"
     ],
     "etiquetas": [
       "#filosofía",
       "#cienciaficción",
       "#mujeresenlaciencia"
     ],
-    "verificacion": {
-      "ok": false,
-      "fecha": "2026-12-10T22:18:59+00:00",
-      "errores": [
-        "https://www.gutenberg.org/cache/epub/51783/pg51783.txt: el texto no aparece palabra por palabra"
-      ]
-    }
+    "verificacion": null,
+    "pregunta": "¿Qué sería lo primero que cambiarías en un mundo inventado por ti?"
   },
   {
     "id": "sorjuana-aristoteles-guisado",
@@ -708,5 +705,456 @@
       "contexto": "los idealistas románticos iv el idealismo experimental i las luces del camino [cuando pones la proa visionaria hacia una estrella y tiendes el ala hacia tal excelsitud inasible afanoso de perfección y rebelde á la mediocridad llevas en ti el resorte misterioso de un ideal] es ascua sagrada capaz de templarte para grandes acciones custódiala si la"
     },
     "en_cola_desde": "2026-12-13T22:47:18+00:00"
+  },
+  {
+    "id": "taylormill-esfera-propia",
+    "estado": "pendiente",
+    "autor": "Harriet Taylor Mill",
+    "fechas": "1807–1858",
+    "fallecimiento": 1858,
+    "disciplina": "Filosofía",
+    "obra": "The Enfranchisement of Women",
+    "anio_obra": "1851",
+    "localizacion": "publicado en la Westminster Review, julio de 1851; reimpresión de Nueva York, 1868",
+    "idioma": "en",
+    "texto_original": "We deny the right of any portion of the species to decide for another portion, or any individual for another individual, what is and what is not their “proper sphere.” The proper sphere for all human beings is the largest and highest which they are able to attain to.",
+    "texto_tarjeta": "Negamos el derecho de una parte de la especie a decidir por otra parte, o de un individuo por otro individuo, cuál es y cuál no es su «esfera propia». La esfera propia de todos los seres humanos es la más amplia y elevada que sean capaces de alcanzar.",
+    "tipo_texto": "traduccion",
+    "contexto": "Responde a quienes decían que la «esfera propia» de las mujeres era la vida privada y doméstica. Y añade que esa esfera no puede conocerse sin plena libertad de elección.",
+    "bio": "Filósofa inglesa. Publicó este ensayo en 1851, el mismo año en que se casó con John Stuart Mill, con quien mantuvo unos veinte años de colaboración intelectual. Él llamó a «Sobre la libertad» una «producción conjunta» de ambos.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 73404",
+    "fuente_url": "https://www.gutenberg.org/ebooks/73404",
+    "urls_verificacion": [
+      "https://gutenberg.org/cache/epub/73404/pg73404-images.html",
+      "https://www.gutenberg.org/cache/epub/73404/pg73404.txt"
+    ],
+    "etiquetas": [
+      "#filosofía",
+      "#feminismo",
+      "#libertad"
+    ],
+    "pregunta": "¿Quién o qué ha influido más en lo que creías que podías llegar a ser?",
+    "dias": [
+      "8m"
+    ],
+    "actualidad": {
+      "tema": "«Agency», palabra del año 2026 de Merriam-Webster",
+      "nota": "El diccionario estadounidense Merriam-Webster ha elegido «agency» como palabra del año 2026. Una de sus acepciones es la capacidad y la libertad de ejercer la propia voluntad.",
+      "fuente": "https://abcnews.com/US/wireStory/merriam-webster-declares-agency-word-year-138898038",
+      "hasta": "2026-12-28",
+      "hashtag": "#PalabraDelAño"
+    },
+    "verificacion": null
+  },
+  {
+    "id": "clerke-astrofisica-juventud",
+    "estado": "pendiente",
+    "autor": "Agnes Mary Clerke",
+    "fechas": "1842–1907",
+    "fallecimiento": 1907,
+    "disciplina": "Historia de la astronomía",
+    "obra": "A Popular History of Astronomy during the Nineteenth Century",
+    "anio_obra": "1885",
+    "localizacion": "parte II, cap. I",
+    "idioma": "en",
+    "texto_original": "It is full of the audacities, the inconsistencies, the imperfections, the possibilities of youth. It promises everything; it has already performed much; it will doubtless perform much more.",
+    "texto_tarjeta": "[La ciencia de los cuerpos celestes] está llena de las audacias, las incoherencias, las imperfecciones y las posibilidades de la juventud. Lo promete todo; ya ha hecho mucho; sin duda hará mucho más.",
+    "tipo_texto": "traduccion",
+    "contexto": "Habla de la astrofísica, la ciencia que estudia la naturaleza de los astros, que entonces, según escribe, estaba solo al principio de su carrera.",
+    "bio": "Historiadora y divulgadora de la astronomía, nacida en Skibbereen (Irlanda) y educada en casa. Escribió también «The System of the Stars» (1890) y 159 biografías para el Dictionary of National Biography. En 1903 fue nombrada miembro honorario de la Royal Astronomical Society. Un cráter de la Luna lleva su nombre.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 28247",
+    "fuente_url": "https://www.gutenberg.org/ebooks/28247",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/28247/pg28247-images.html",
+      "https://www.gutenberg.org/cache/epub/28247/pg28247.txt"
+    ],
+    "etiquetas": [
+      "#astronomía",
+      "#mujeresenlaciencia",
+      "#historiadelaciencia"
+    ],
+    "pregunta": "¿Qué te gustaría que la ciencia descubriera sobre el universo mientras vivas?",
+    "aniversarios": {
+      "nacimiento": "1842-02-10",
+      "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Clerke/"
+    },
+    "dias": [
+      "dia-mujer-ciencia"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "somerville-deseo-conocimiento",
+    "estado": "pendiente",
+    "autor": "Mary Somerville",
+    "fechas": "1780–1872",
+    "fallecimiento": 1872,
+    "disciplina": "Matemáticas y astronomía",
+    "obra": "Personal Recollections, from Early Life to Old Age",
+    "anio_obra": "",
+    "localizacion": "cap. II, pp. 27-28",
+    "idioma": "en",
+    "texto_original": "I was annoyed that my turn for reading was so much disapproved of, and thought it unjust that women should have been given a desire for knowledge if it were wrong to acquire it.",
+    "texto_tarjeta": "Me molestaba que mi afición a la lectura se desaprobara tanto, y me parecía injusto que a las mujeres se les hubiera dado el deseo de conocimiento si estaba mal adquirirlo.",
+    "tipo_texto": "traduccion",
+    "contexto": "Recuerda su juventud: su tía se extrañaba de que su madre la dejara «perder el tiempo leyendo», y la mandaron a la escuela del pueblo a aprender costura.",
+    "bio": "Científica escocesa. Publicó «The Mechanism of the Heavens» (1831), basado en la «Mécanique céleste» de Laplace, y «Physical Geography» (1848). En 1835 fue elegida miembro honorario de la Royal Astronomical Society, junto con Caroline Herschel. El Somerville College de Oxford lleva su nombre.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 27747",
+    "fuente_url": "https://www.gutenberg.org/ebooks/27747",
+    "urls_verificacion": [
+      "https://gutenberg.org/cache/epub/27747/pg27747-images.html",
+      "https://www.gutenberg.org/cache/epub/27747/pg27747.txt"
+    ],
+    "etiquetas": [
+      "#mujeresenlaciencia",
+      "#lectura",
+      "#educación"
+    ],
+    "pregunta": "¿Qué curiosidad tuya te dijeron alguna vez que era una pérdida de tiempo?",
+    "aniversarios": {
+      "nacimiento": "1780-12-26",
+      "muerte": "1872-11-29",
+      "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Somerville/"
+    },
+    "dias": [
+      "dia-mujer-ciencia",
+      "dia-libro"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "rizal-esclavos-tiranos",
+    "estado": "pendiente",
+    "autor": "José Rizal",
+    "fechas": "1861–1896",
+    "fallecimiento": 1896,
+    "disciplina": "Medicina y literatura",
+    "obra": "El filibusterismo",
+    "anio_obra": "1891",
+    "localizacion": "capítulo final",
+    "idioma": "es",
+    "texto_original": "¿A qué la independencia si los esclavos de hoy serán los tiranos de mañana? ¡Y lo serán sin duda porque ama la tiranía quien se somete á ella!",
+    "texto_tarjeta": "¿A qué la independencia si los esclavos de hoy serán los tiranos de mañana? ¡Y lo serán sin duda porque ama la tiranía quien se somete á ella!",
+    "tipo_texto": "original",
+    "contexto": "Son palabras de un personaje de la novela, el padre Florentino, en su última conversación con Simoun, que está a punto de morir.",
+    "bio": "Médico y escritor filipino. Se licenció en Medicina en Madrid en 1884 y escribió en español las novelas «Noli me tángere» (Berlín, 1887) y «El filibusterismo» (1891). Las autoridades coloniales españolas lo condenaron por rebelión, sedición y asociación ilegal, y fue fusilado en 1896.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 30903",
+    "fuente_url": "https://www.gutenberg.org/ebooks/30903",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/30903/pg30903-images.html",
+      "https://www.gutenberg.org/cache/epub/30903/pg30903.txt"
+    ],
+    "etiquetas": [
+      "#Filipinas",
+      "#literatura",
+      "#libertad"
+    ],
+    "pregunta": "¿Qué hace falta, además de la independencia, para que una sociedad sea libre?",
+    "aniversarios": {
+      "nacimiento": "1861-06-19",
+      "fuente": "https://www.ebsco.com/research-starters/literature-and-writing/jose-rizal"
+    },
+    "actualidad": {
+      "tema": "130 años de la muerte de José Rizal",
+      "nota": "El 30 de diciembre se cumplen 130 años de la muerte de José Rizal.",
+      "fuente": "https://www.ebsco.com/research-starters/literature-and-writing/jose-rizal",
+      "hasta": "2026-12-30"
+    },
+    "verificacion": null
+  },
+  {
+    "id": "herschel-primer-salario",
+    "estado": "pendiente",
+    "autor": "Caroline Herschel",
+    "fechas": "1750–1848",
+    "fallecimiento": 1848,
+    "disciplina": "Astronomía",
+    "obra": "Memoir and Correspondence of Caroline Herschel",
+    "anio_obra": "",
+    "localizacion": "«Recollections», años 1786-1787, p. 76; ed. de Mrs. John Herschel",
+    "idioma": "en",
+    "texto_original": "in October I received twelve pounds ten, being the first quarterly payment of my salary, and the first money I ever in all my lifetime thought myself to be at liberty to spend to my own liking",
+    "texto_tarjeta": "En octubre recibí doce libras y diez chelines: el primer pago trimestral de mi salario y el primer dinero que en toda mi vida me creí con libertad de gastar a mi gusto.",
+    "tipo_texto": "traduccion",
+    "contexto": "Habla de 1787: el rey Jorge III le había asignado cincuenta libras al año como ayudante de su hermano, el astrónomo William Herschel. Ella tenía 37 años.",
+    "bio": "Astrónoma nacida en Hannover. Descubrió ocho cometas entre 1786 y 1797. En 1828 recibió la medalla de oro de la Royal Astronomical Society por su catálogo de nebulosas, y en 1835 fue elegida miembro honorario de esa sociedad, junto con Mary Somerville.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 52923",
+    "fuente_url": "https://www.gutenberg.org/ebooks/52923",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/52923/pg52923.txt",
+      "https://m.gutenberg.org/ebooks/52923.txt.utf-8"
+    ],
+    "etiquetas": [
+      "#astronomía",
+      "#mujeresenlaciencia",
+      "#independenciaeconómica"
+    ],
+    "pregunta": "¿Recuerdas qué hiciste con el primer dinero que sentiste de verdad tuyo?",
+    "aniversarios": {
+      "nacimiento": "1750-03-16",
+      "muerte": "1848-01-09",
+      "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Herschel_Caroline/"
+    },
+    "dias": [
+      "dia-mujer-ciencia"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "boole-algebra-ignorancia",
+    "estado": "pendiente",
+    "autor": "Mary Everest Boole",
+    "fechas": "1832–1916",
+    "fallecimiento": 1916,
+    "disciplina": "Matemáticas y pedagogía",
+    "obra": "Philosophy and Fun of Algebra",
+    "anio_obra": "1909",
+    "localizacion": "cap. 1, «From Arithmetic to Algebra»",
+    "idioma": "en",
+    "texto_original": "This method of solving problems by honest confession of one’s ignorance is called Algebra.",
+    "texto_tarjeta": "Este método de resolver problemas mediante la confesión honesta de la propia ignorancia se llama Álgebra.",
+    "tipo_texto": "traduccion",
+    "contexto": "Explica de dónde sale la x: en lugar de adivinar lo que no se sabe, se le pone un nombre y se razona con ello como con los demás datos.",
+    "bio": "Educadora y matemática inglesa. Fue bibliotecaria en el Queen's College de Londres y enseñó matemáticas a mujeres y niños; usaba figuras cosidas con hilo para explicar los ángulos y el espacio. Estuvo casada con el matemático George Boole.",
+    "fuente_nombre": "Lit2Go, Universidad del Sur de Florida",
+    "fuente_url": "https://etc.usf.edu/lit2go/95/philosophy-and-fun-of-algebra/1639/chapter-1-from-arithmetic-to-algebra",
+    "urls_verificacion": [
+      "https://etc.usf.edu/lit2go/95/philosophy-and-fun-of-algebra/1639/chapter-1-from-arithmetic-to-algebra",
+      "https://archive.org/stream/philosophyfunofa00boolrich/philosophyfunofa00boolrich_djvu.txt"
+    ],
+    "etiquetas": [
+      "#matemáticas",
+      "#álgebra",
+      "#educación"
+    ],
+    "pregunta": "¿En qué ocasión te ayudó reconocer en voz alta que no sabías algo?",
+    "aniversarios": {
+      "nacimiento": "1832-03-11",
+      "muerte": "1916-05-17",
+      "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Boole_Mary/"
+    },
+    "dias": [
+      "dia-matematicas",
+      "dia-mujeres-matematicas"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "gournay-gato-ventana",
+    "estado": "pendiente",
+    "autor": "Marie de Gournay",
+    "fechas": "1565–1645",
+    "fallecimiento": 1645,
+    "disciplina": "Filosofía",
+    "obra": "Égalité des hommes et des femmes",
+    "anio_obra": "1622",
+    "idioma": "fr",
+    "texto_original": "Et s’il est permis de rire en passant, le quolibet ne sera pas hors de saison, nous apprenant; qu’il n’est rien plus semblable au chat sur une fenestre, que la chatte.",
+    "texto_tarjeta": "Y si se permite reír de paso, no estará fuera de lugar la broma que nos enseña que nada se parece más al gato en una ventana que la gata.",
+    "tipo_texto": "traduccion",
+    "contexto": "Con esta broma remata un argumento serio: los sexos solo se distinguen para la reproducción, y lo que define al ser humano es el alma, no el sexo.",
+    "bio": "Escritora y filósofa francesa. Aprendió latín en gran parte por su cuenta, leyendo a los clásicos. Fue amiga y discípula de Montaigne y publicó en 1595 la edición póstuma de sus «Ensayos». En este tratado defendió la igualdad de mujeres y hombres en la educación y en los cargos públicos.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 72251",
+    "fuente_url": "https://www.gutenberg.org/ebooks/72251",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/72251/pg72251-images.html",
+      "https://www.gutenberg.org/cache/epub/72251/pg72251.txt"
+    ],
+    "etiquetas": [
+      "#filosofía",
+      "#igualdad",
+      "#historiadelasmujeres"
+    ],
+    "pregunta": "¿Qué idea seria has entendido mejor gracias a una broma?",
+    "aniversarios": {
+      "nacimiento": "1565-10-06",
+      "muerte": "1645-07-13",
+      "fuente": "https://iep.utm.edu/?p=9264"
+    },
+    "dias": [
+      "8m"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "matto-tontos-miedo",
+    "estado": "pendiente",
+    "autor": "Clorinda Matto de Turner",
+    "fechas": "1852–1909",
+    "fallecimiento": 1909,
+    "disciplina": "Literatura y periodismo",
+    "obra": "Las obreras del pensamiento en la América del Sud",
+    "anio_obra": "1895",
+    "localizacion": "conferencia en el Ateneo de Buenos Aires; en Boreales, miniaturas y porcelanas (1902), p. 265, ed. digital de Thomas Ward con ortografía modernizada",
+    "idioma": "es",
+    "texto_original": "si algunos hombres de talento procuran acercarse a la mujer ilustrada, los tontos le tienen miedo",
+    "texto_tarjeta": "Si algunos hombres de talento procuran acercarse a la mujer ilustrada, los tontos le tienen miedo.",
+    "tipo_texto": "original",
+    "contexto": "Lo dice al contar las dificultades de las mujeres que escriben: la calumnia, la rivalidad, la indiferencia y hasta el riesgo de quedarse solteras.",
+    "bio": "Escritora y periodista peruana, nacida en el Cuzco. Dirigió «El Recreo del Cuzco» y «El Perú Ilustrado», y en 1889 publicó la novela «Aves sin nido». En 1895 se marchó a Buenos Aires, donde leyó esta conferencia y fundó la revista «El Búcaro Americano» (1897).",
+    "fuente_nombre": "Universitat de València (ed. digital de Thomas Ward)",
+    "fuente_url": "https://www.uv.es/~fores/MattoObreras.html",
+    "urls_verificacion": [
+      "https://www.uv.es/~fores/MattoObreras.html",
+      "https://evergreen.loyola.edu/tward/www/mujeres/matto/obreras/obreras.html"
+    ],
+    "etiquetas": [
+      "#Perú",
+      "#escritoras",
+      "#historiadelasmujeres"
+    ],
+    "pregunta": "¿Has notado alguna vez que saber mucho de algo incomodara a alguien?",
+    "aniversarios": {
+      "nacimiento": "1852-11-11",
+      "muerte": "1909-10-25",
+      "fuente": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/matto-de-turner-clorinda-1852-1909"
+    },
+    "dias": [
+      "8m"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "harper-haz-de-humanidad",
+    "estado": "pendiente",
+    "autor": "Frances Ellen Watkins Harper",
+    "hashtag_autor": "#FrancesEWHarper",
+    "fechas": "1825–1911",
+    "fallecimiento": 1911,
+    "disciplina": "Literatura y derechos civiles",
+    "obra": "We Are All Bound Up Together",
+    "anio_obra": "1866",
+    "localizacion": "discurso en la Convención Nacional por los Derechos de la Mujer, 10 de mayo de 1866, párrafo 3",
+    "idioma": "en",
+    "texto_original": "We are all bound up together in one great bundle of humanity, and society cannot trample on the weakest and feeblest of its members without receiving the curse in its own soul.",
+    "texto_tarjeta": "Estamos todos atados juntos en un gran haz de humanidad, y la sociedad no puede pisotear a los más débiles y frágiles de sus miembros sin recibir la maldición en su propia alma.",
+    "tipo_texto": "traduccion",
+    "contexto": "",
+    "bio": "Poeta, escritora y oradora estadounidense. Nació libre, se educó en Baltimore y en 1852 se trasladó a Filadelfia para dar conferencias contra la esclavitud. Tras la guerra de Secesión sostuvo que el voto, por sí solo, no garantizaría la igualdad de las mujeres afroamericanas.",
+    "fuente_nombre": "Voices of Democracy, Universidad de Maryland",
+    "fuente_url": "https://voicesofdemocracy.umd.edu/pauley-harper-speech-text/",
+    "urls_verificacion": [
+      "https://voicesofdemocracy.umd.edu/pauley-harper-speech-text/"
+    ],
+    "etiquetas": [
+      "#derechoshumanos",
+      "#abolicionismo",
+      "#historiadelasmujeres"
+    ],
+    "pregunta": "¿En qué momento has sentido que lo que le pasaba a otra persona también te pasaba a ti?",
+    "dias": [
+      "dia-derechos-humanos"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "plaatje-paria-en-su-tierra",
+    "estado": "pendiente",
+    "autor": "Sol Plaatje",
+    "fechas": "1876–1932",
+    "fallecimiento": 1932,
+    "disciplina": "Periodismo y lingüística",
+    "obra": "Native Life in South Africa",
+    "anio_obra": "1916",
+    "localizacion": "primera frase del cap. I",
+    "idioma": "en",
+    "texto_original": "Awaking on Friday morning, June 20, 1913, the South African Native found himself, not actually a slave, but a pariah in the land of his birth.",
+    "texto_tarjeta": "Al despertar la mañana del viernes 20 de junio de 1913, el nativo sudafricano se encontró convertido, no exactamente en un esclavo, pero sí en un paria en la tierra en que nació.",
+    "tipo_texto": "traduccion",
+    "contexto": "El día anterior se había publicado oficialmente la Ley de Tierras de los Nativos (Natives' Land Act). Plaatje escribió el libro para denunciarla.",
+    "bio": "Periodista, escritor y traductor sudafricano. Fundó en 1901 el primer semanario en setsuana e inglés y en 1912 fue el primer secretario general del Congreso Nacional de los Nativos Sudafricanos. Tradujo cuatro obras de Shakespeare al setsuana y escribió la novela «Mhudi» (1930).",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 1452",
+    "fuente_url": "https://www.gutenberg.org/ebooks/1452",
+    "urls_verificacion": [
+      "https://gutenberg.org/cache/epub/1452/pg1452-images.html",
+      "https://www.gutenberg.org/cache/epub/1452/pg1452.txt"
+    ],
+    "etiquetas": [
+      "#Sudáfrica",
+      "#derechoshumanos",
+      "#periodismo"
+    ],
+    "pregunta": "¿Qué significa para ti sentirte en casa en un lugar?",
+    "aniversarios": {
+      "nacimiento": "1876-10-09",
+      "muerte": "1932-06-19",
+      "fuente": "https://www.sahistory.org.za/people/solomon-tshekisho-plaatje"
+    },
+    "dias": [
+      "dia-derechos-humanos"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "ramabai-grano-de-mostaza",
+    "estado": "pendiente",
+    "autor": "Pandita Ramabai",
+    "fechas": "1858–1922",
+    "fallecimiento": 1922,
+    "disciplina": "Educación y reforma social",
+    "obra": "Testimonio ante la Comisión de Educación de la India",
+    "anio_obra": "1882",
+    "localizacion": "respuesta a la pregunta 3; en The High-Caste Hindu Woman (1887), introducción de Rachel L. Bodley",
+    "idioma": "en",
+    "texto_original": "In ninety-nine cases out of a hundred, the educated men of this country are opposed to Female Education and the proper position of woman. If they observe the slightest fault, they magnify the grain of mustard-seed into a mountain, and try to ruin the character of a woman",
+    "texto_tarjeta": "En noventa y nueve de cada cien casos, los hombres instruidos de este país se oponen a la educación femenina y a la posición que corresponde a la mujer. Si observan la más mínima falta, convierten el grano de mostaza en una montaña e intentan arruinar la reputación de una mujer.",
+    "tipo_texto": "traduccion",
+    "nota_traduccion": "Traducción al español a partir de la versión inglesa del testimonio, que el presidente de la comisión mandó traducir del maratí (traductor no identificado).",
+    "contexto": "Lo declaró en Poona en 1882, al explicar por qué no convenía que los inspectores de las escuelas de niñas fueran hombres.",
+    "bio": "Erudita y reformadora social india. Recibió en Calcuta el título de «Pandita» por su conocimiento de los textos sánscritos. Fundó la asociación Arya Mahila Samaj y en 1889 abrió en Bombay el Sharada Sadan, una escuela para viudas hindúes.",
+    "fuente_nombre": "A Celebration of Women Writers (Biblioteca de la Universidad de Pensilvania)",
+    "fuente_url": "https://digital.library.upenn.edu/women/ramabai/woman/woman.html",
+    "urls_verificacion": [
+      "https://digital.library.upenn.edu/women/ramabai/woman/woman.html"
+    ],
+    "etiquetas": [
+      "#India",
+      "#educación",
+      "#historiadelasmujeres"
+    ],
+    "pregunta": "¿Crees que hoy se juzgan con la misma vara los errores de unas personas y de otras?",
+    "lectura": "The High-Caste Hindu Woman (1887), el libro de Ramabai en cuya introducción se reproduce este testimonio",
+    "aniversarios": {
+      "nacimiento": "1858-04-23",
+      "muerte": "1922-04-05",
+      "fuente": "https://encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/ramabai-pandita-1858-1922"
+    },
+    "dias": [
+      "dia-educacion"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "zayas-no-darnos-maestros",
+    "estado": "pendiente",
+    "autor": "María de Zayas",
+    "fechas": "1590–c. 1650",
+    "fallecimiento": 1650,
+    "disciplina": "Literatura",
+    "obra": "Novelas amorosas y ejemplares",
+    "anio_obra": "1637",
+    "localizacion": "prólogo «Al que leyere», ed. modernizada de More than Muses",
+    "idioma": "es",
+    "texto_original": "¿qué razón hay para que ellos sean sabios y presuman que nosotras no podemos serlo? Esto no tiene, a mi parecer, más respuesta que su impiedad o tiranía en encerrarnos y no darnos maestros.",
+    "texto_tarjeta": "¿Qué razón hay para que ellos sean sabios y presuman que nosotras no podemos serlo? Esto no tiene, a mi parecer, más respuesta que su impiedad o tiranía en encerrarnos y no darnos maestros.",
+    "tipo_texto": "original",
+    "contexto": "En el prólogo de su primer libro responde a quien se extrañe de que una mujer escriba y publique.",
+    "bio": "Escritora del Siglo de Oro, bautizada en Madrid en 1590. Entre 1637 y 1646 se hicieron al menos cinco ediciones de sus «Novelas amorosas y ejemplares», y sus relatos se tradujeron a otras lenguas. También escribió la comedia «La traición en la amistad». Se desconocen el lugar y la fecha de su muerte.",
+    "fuente_nombre": "More than Muses, Brigham Young University",
+    "fuente_url": "https://morethanmuses.byu.edu/text/al-que-leyere",
+    "urls_verificacion": [
+      "https://morethanmuses.byu.edu/text/al-que-leyere"
+    ],
+    "etiquetas": [
+      "#SiglodeOro",
+      "#educación",
+      "#escritoras"
+    ],
+    "pregunta": "¿Qué maestra o maestro te abrió una puerta que creías cerrada?",
+    "dias": [
+      "dia-educacion",
+      "8m"
+    ],
+    "verificacion": null
   }
 ]
