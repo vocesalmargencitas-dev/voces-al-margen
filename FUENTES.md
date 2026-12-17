@@ -2,6 +2,14 @@
 
 Cada cita se ha comprobado palabra por palabra en una edición digital del texto original antes de publicarse. Las traducciones al español son de la cuenta.
 
+## Émilie du Châtelet (1706–1749)
+«Es cierto que el amor al estudio es mucho menos necesario para la felicidad de los hombres que para la de las mujeres.»
+
+- Obra: Discurso sobre la felicidad (publ. 1779), Réflexions sur le bonheur, en Opuscules philosophiques et littéraires, París, Chevet
+- Texto original: «Il est certain que l'amour de l'étude est bien moins nécessaire au bonheur des hommes qu'à celui des femmes.»
+- Fuente: [Wikisource en francés](https://fr.wikisource.org/wiki/R%C3%A9flexions_sur_le_Bonheur)
+- Publicada: 2026-12-17 · [ver en Instagram](https://www.instagram.com/p/DhDxVJIDwEm/)
+
 ## Sor Juana Inés de la Cruz (c. 1648–1695)
 «Si Aristóteles hubiera guisado, mucho más hubiera escrito.»
 

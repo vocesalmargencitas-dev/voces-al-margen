@@ -213,7 +213,7 @@
   },
   {
     "id": "chatelet-amour-etude",
-    "estado": "verificada",
+    "estado": "publicada",
     "autor": "Émilie du Châtelet",
     "fechas": "1706–1749",
     "fallecimiento": 1749,
@@ -239,7 +239,7 @@
     ],
     "verificacion": {
       "ok": true,
-      "fecha": "2026-12-10T22:19:01+00:00",
+      "fecha": "2026-12-17T17:59:10+00:00",
       "url": "https://fr.wikisource.org/wiki/R%C3%A9flexions_sur_le_Bonheur",
       "contexto": "l éducation en ôte les moyens et en rend le goût impossible [il est certain que l amour de l étude est bien moins nécessaire au bonheur des hommes qu à celui des femmes] les hommes ont une infinité de ressources qui manquent entièrement aux femmes"
     },
@@ -253,6 +253,17 @@
       "nacimiento": "1706-12-17",
       "muerte": "1749-09-10",
       "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Chatelet/"
+    },
+    "publicada_en": "2026-12-17T17:59:37+00:00",
+    "instagram_id": "18051028400635709",
+    "instagram": "https://www.instagram.com/p/DhDxVJIDwEm/",
+    "estilo": "noche",
+    "retrato": "Retrato: autoría desconocida · Dominio público · Wikimedia Commons · modificada",
+    "imagenes": 3,
+    "publicada_por": {
+      "fecha": "2026-12-17",
+      "tipo": "nacimiento",
+      "texto": "Un día como hoy, el 17 de diciembre de 1706, nació Émilie du Châtelet. Se cumplen 320 años."
     }
   },
   {
