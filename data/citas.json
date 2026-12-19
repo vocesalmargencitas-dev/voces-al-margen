@@ -725,7 +725,7 @@
   },
   {
     "id": "taylormill-esfera-propia",
-    "estado": "verificada",
+    "estado": "publicada",
     "autor": "Harriet Taylor Mill",
     "fechas": "1807–1858",
     "fallecimiento": 1858,
@@ -763,11 +763,22 @@
     },
     "verificacion": {
       "ok": true,
-      "fecha": "2026-12-16T19:53:58+00:00",
+      "fecha": "2026-12-19T17:51:10+00:00",
       "url": "https://gutenberg.org/cache/epub/73404/pg73404-images.html",
       "contexto": "of women is not politics or publicity but private and domestic life [we deny the right of any portion of the species to decide for another portion or any individual for another individual what is and what is not their proper sphere the proper sphere for all human beings is the largest and highest which they are able to attain to] what this is cannot be ascertained without complete liberty of choice the"
     },
-    "en_cola_desde": "2026-12-16T19:53:58+00:00"
+    "en_cola_desde": "2026-12-16T19:53:58+00:00",
+    "publicada_en": "2026-12-19T17:51:55+00:00",
+    "instagram_id": "18092648279513120",
+    "instagram": "https://www.instagram.com/p/DhI6BRQIwY3/",
+    "estilo": "noche",
+    "retrato": "Retrato: autoría desconocida · Dominio público · Wikimedia Commons · modificada",
+    "imagenes": 3,
+    "publicada_por": {
+      "tipo": "actualidad",
+      "texto": "El diccionario estadounidense Merriam-Webster ha elegido «agency» como palabra del año 2026. Una de sus acepciones es la capacidad y la libertad de ejercer la propia voluntad.",
+      "tema": "«Agency», palabra del año 2026 de Merriam-Webster"
+    }
   },
   {
     "id": "clerke-astrofisica-juventud",

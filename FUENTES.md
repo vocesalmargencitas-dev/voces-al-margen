@@ -2,6 +2,14 @@
 
 Cada cita se ha comprobado palabra por palabra en una edición digital del texto original antes de publicarse. Las traducciones al español son de la cuenta.
 
+## Harriet Taylor Mill (1807–1858)
+«Negamos el derecho de una parte de la especie a decidir por otra parte, o de un individuo por otro individuo, cuál es y cuál no es su «esfera propia». La esfera propia de todos los seres humanos es la más amplia y elevada que sean capaces de alcanzar.»
+
+- Obra: The Enfranchisement of Women (1851), publicado en la Westminster Review, julio de 1851; reimpresión de Nueva York, 1868
+- Texto original: «We deny the right of any portion of the species to decide for another portion, or any individual for another individual, what is and what is not their “proper sphere.” The proper sphere for all human beings is the largest and highest which they are able to attain to.»
+- Fuente: [Project Gutenberg, eBook n.º 73404](https://www.gutenberg.org/ebooks/73404)
+- Publicada: 2026-12-19 · [ver en Instagram](https://www.instagram.com/p/DhI6BRQIwY3/)
+
 ## Émilie du Châtelet (1706–1749)
 «Es cierto que el amor al estudio es mucho menos necesario para la felicidad de los hombres que para la de las mujeres.»
 
