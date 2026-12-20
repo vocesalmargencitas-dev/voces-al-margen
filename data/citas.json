@@ -995,6 +995,12 @@
       "dia-matematicas",
       "dia-mujeres-matematicas"
     ],
+    "actualidad": {
+      "tema": "IA y matemáticas, avance científico del año para Science",
+      "nota": "La revista Science ha elegido como avance científico del año 2026 el impacto de la inteligencia artificial en las matemáticas.",
+      "fuente": "https://english.news.cn/20261218/49bd024a6edf4fa4a4754d66a1a10665/c.html",
+      "hasta": "2026-12-31"
+    },
     "verificacion": {
       "ok": true,
       "fecha": "2026-12-16T19:54:41+00:00",
@@ -1256,5 +1262,422 @@
       "contexto": "misma alma que ellos porque las almas ni son hombres ni mujeres [qué razón hay para que ellos sean sabios y presuman que nosotras no podemos serlo esto no tiene a mi parecer más respuesta que su impiedad o tiranía en encerrarnos y no darnos maestros] y así la verdadera causa de no ser las mujeres doctas no"
     },
     "en_cola_desde": "2026-12-16T19:54:44+00:00"
+  },
+  {
+    "id": "hill-personas-y-casas",
+    "estado": "pendiente",
+    "autor": "Octavia Hill",
+    "fechas": "1838–1912",
+    "fallecimiento": 1912,
+    "disciplina": "Reforma social y vivienda",
+    "obra": "Homes of the London Poor",
+    "anio_obra": "1875",
+    "localizacion": "cap. «Blank Court; or, Landlords and Tenants», fechado en octubre de 1871",
+    "idioma": "en",
+    "texto_original": "You cannot deal with the people and their houses separately. The principle on which the whole work rests, is that the inhabitants and their surroundings must be improved together.",
+    "texto_tarjeta": "No es posible ocuparse de las personas y de sus casas por separado. El principio en que se apoya todo el trabajo es que hay que mejorar a la vez a los habitantes y su entorno.",
+    "tipo_texto": "traduccion",
+    "contexto": "Lo escribió al contar su experiencia con las viviendas de alquiler que reparaba y gestionaba para familias pobres de Londres.",
+    "bio": "Reformadora social inglesa. Con dinero del crítico John Ruskin empezó en Londres, a mediados de la década de 1860, a reparar y gestionar viviendas para personas pobres, y formó a mujeres para ese trabajo. También defendió los espacios abiertos y fue una de las fundadoras del National Trust.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 59674",
+    "fuente_url": "https://www.gutenberg.org/ebooks/59674",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/59674/pg59674.txt",
+      "https://gutenberg.org/cache/epub/59674/pg59674-images.html",
+      "https://dev4.gutenberg.org/ebooks/59674.txt.utf-8"
+    ],
+    "etiquetas": [
+      "#vivienda",
+      "#ciudades",
+      "#historiasocial"
+    ],
+    "pregunta": "¿Cómo ha influido en tu vida la casa o el barrio en el que creciste?",
+    "aniversarios": {
+      "nacimiento": "1838-12-03",
+      "fuente": "https://encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/hill-octavia-1838-1912"
+    },
+    "actualidad": {
+      "tema": "«Vivienda», palabra del año 2026 de la FundéuRAE",
+      "nota": "El 17 de diciembre, la FundéuRAE eligió «vivienda» como palabra del año 2026.",
+      "fuente": "https://www.canalsur.es/noticias/andalucia/cultura/vivienda-palabra-ano-2026-fundeu_1_1462130.html",
+      "hasta": "2026-12-31",
+      "hashtag": "#PalabraDelAño"
+    },
+    "verificacion": null
+  },
+  {
+    "id": "otto-pensar-en-si-mismos",
+    "estado": "pendiente",
+    "autor": "Louise Otto-Peters",
+    "fechas": "1819–1895",
+    "fallecimiento": 1895,
+    "disciplina": "Periodismo y pensamiento social",
+    "obra": "Programa de la Frauen-Zeitung",
+    "anio_obra": "1849",
+    "localizacion": "Frauen-Zeitung, año 1, n.º 1, 21 de abril de 1849",
+    "idioma": "de",
+    "texto_original": "Die Geschichte aller Zeiten, und die heutige ganz besonders, lehrt: daß diejenigen auch vergessen werden, welche an sich selbst zu denken vergaßen!",
+    "texto_tarjeta": "La historia de todos los tiempos, y muy especialmente la de hoy, enseña que también se olvida a quienes olvidaron pensar en sí mismos.",
+    "tipo_texto": "traduccion",
+    "contexto": "Es parte del programa con el que presentó, el 21 de abril de 1849, el primer número de su periódico para mujeres.",
+    "bio": "Escritora y periodista alemana nacida en Meissen. Cuando la ley de prensa sajona de 1850 prohibió a las mujeres dirigir periódicos, trasladó su Frauen-Zeitung a Gera. En 1865 cofundó en Leipzig la Asociación General de Mujeres Alemanas, que reclamaba el derecho a la educación y al trabajo, y la presidió hasta su muerte.",
+    "fuente_nombre": "German History in Documents and Images (Instituto Histórico Alemán)",
+    "fuente_url": "https://germanhistorydocs.org/de/vom-vormaerz-bis-zur-preussischen-vorherrschaft-1815-1866/frauenaktivismus-in-der-revolution-louise-ottos-programm-in-der-ersten-ausgabe-der-frauen-zeitung-1849",
+    "urls_verificacion": [
+      "https://germanhistorydocs.org/de/vom-vormaerz-bis-zur-preussischen-vorherrschaft-1815-1866/frauenaktivismus-in-der-revolution-louise-ottos-programm-in-der-ersten-ausgabe-der-frauen-zeitung-1849",
+      "https://germanhistorydocs.org/de/vom-vormaerz-bis-zur-preussischen-vorherrschaft-1815-1866/ghdi:document-459"
+    ],
+    "etiquetas": [
+      "#historiadelasmujeres",
+      "#periodismo",
+      "#Alemania"
+    ],
+    "pregunta": "¿En qué situaciones te cuesta más pensar en ti?",
+    "aniversarios": {
+      "nacimiento": "1819-03-26",
+      "muerte": "1895-03-13",
+      "fuente": "https://www.dhm.de/lemo/biografie/louise-otto-peters"
+    },
+    "dias": [
+      "8m"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "joshee-medicas-india",
+    "estado": "pendiente",
+    "autor": "Anandibai Joshee",
+    "fechas": "1865–1887",
+    "fallecimiento": 1887,
+    "disciplina": "Medicina",
+    "obra": "Discurso en Serampore",
+    "anio_obra": "1883",
+    "localizacion": "reproducido en Caroline Healey Dall, The Life of Dr. Anandabai Joshee, Boston, 1888",
+    "idioma": "en",
+    "texto_original": "there is a growing need for Hindu lady doctors in India, and I volunteer to qualify myself for one.",
+    "texto_tarjeta": "Hay una necesidad creciente de médicas hindúes en la India, y yo me ofrezco voluntaria para formarme como tal.",
+    "tipo_texto": "traduccion",
+    "contexto": "Es su respuesta, en una conferencia en Serampore, a quienes le preguntaban por qué quería irse a Estados Unidos: para estudiar Medicina.",
+    "bio": "Médica india nacida en Poona. En 1886 se graduó en el Woman's Medical College de Pensilvania con una tesis sobre obstetricia. Fue nombrada responsable de la sala de mujeres de un hospital de Kolhapur, pero murió de tuberculosis en febrero de 1887, antes de poder ejercer.",
+    "fuente_nombre": "Internet Archive",
+    "fuente_url": "https://archive.org/details/lifeofdranandaba00dall",
+    "urls_verificacion": [
+      "https://archive.org/stream/lifeofdranandaba00dall/lifeofdranandaba00dall_djvu.txt",
+      "https://archive.org/download/lifeofdranandaba00dall/lifeofdranandaba00dall_djvu.txt"
+    ],
+    "etiquetas": [
+      "#mujeresenlaciencia",
+      "#historiadelamedicina",
+      "#India"
+    ],
+    "pregunta": "¿Qué necesidad has visto a tu alrededor que te diera ganas de formarte en algo?",
+    "lectura": "The Life of Dr. Anandabai Joshee (1888), la biografía de Caroline Healey Dall que reproduce este discurso",
+    "aniversarios": {
+      "muerte": "1887-02-26",
+      "fuente": "https://drexel.edu/legacy-center/the-collections/research-guides/joshee/"
+    },
+    "dias": [
+      "dia-mujer-ciencia",
+      "dia-salud"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "harrison-vejez-butaca",
+    "estado": "pendiente",
+    "autor": "Jane Ellen Harrison",
+    "fechas": "1850–1928",
+    "fallecimiento": 1928,
+    "disciplina": "Filología clásica",
+    "obra": "Reminiscences of a Student's Life",
+    "anio_obra": "1925",
+    "localizacion": "páginas finales",
+    "idioma": "en",
+    "texto_original": "Old age, believe me, is a good and pleasant thing. It is true you are gently shouldered off the stage, but then you are given such a comfortable front stall as spectator",
+    "texto_tarjeta": "La vejez, créeme, es algo bueno y agradable. Es verdad que te apartan suavemente del escenario, pero a cambio te dan una butaca comodísima, en las primeras filas, como espectadora.",
+    "tipo_texto": "traduccion",
+    "contexto": "Está al final de las memorias que publicó en 1925, con más de setenta años.",
+    "bio": "Estudiosa inglesa de la Grecia antigua. Se formó en el Newnham College de Cambridge, donde después dio clase. En libros como «Prolegomena to the Study of Greek Religion» (1903) y «Themis» (1912) investigó la religión griega. Ya mayor estudió ruso y publicó traducciones con Hope Mirrlees.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 75986",
+    "fuente_url": "https://www.gutenberg.org/ebooks/75986",
+    "urls_verificacion": [
+      "https://gutenberg.org/cache/epub/75986/pg75986-images.html",
+      "https://www.gutenberg.org/ebooks/75986.txt.utf-8"
+    ],
+    "etiquetas": [
+      "#envejecer",
+      "#Greciaantigua",
+      "#historiadelasmujeres"
+    ],
+    "pregunta": "¿Qué ventajas le ves, o le imaginas, a hacerse mayor?",
+    "aniversarios": {
+      "nacimiento": "1850-09-09",
+      "muerte": "1928-04-15",
+      "fuente": "https://dbcs.rutgers.edu/all-scholars/9351-harrison-jane-ellen"
+    },
+    "dias": [
+      "dia-personas-mayores"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "montagu-inoculacion-viruela",
+    "estado": "pendiente",
+    "autor": "Mary Wortley Montagu",
+    "fechas": "1689–1762",
+    "fallecimiento": 1762,
+    "disciplina": "Literatura epistolar",
+    "obra": "Carta desde Adrianópolis",
+    "anio_obra": "1717",
+    "localizacion": "carta 36, a Mrs. S. C.; ed. de Aix, Anthony Henricy, 1796, vol. I, pp. 167-169",
+    "idioma": "en",
+    "texto_original": "The small-pox, so fatal, and so general amongst us, is here entirely harmless, by the invention of engrafting, which is the term they give it. […] I am patriot enough to take the pains to bring this useful invention into fashion in England",
+    "texto_tarjeta": "La viruela, tan mortal y tan extendida entre nosotros, es aquí del todo inofensiva gracias a la invención del injerto, que es el nombre que le dan. […] Soy lo bastante patriota como para esforzarme en poner de moda en Inglaterra esta útil invención.",
+    "tipo_texto": "traduccion",
+    "contexto": "Describe la inoculación que vio practicar en el Imperio otomano. Era anterior a la vacuna y, aunque la carta no lo diga, no estaba exenta de riesgos.",
+    "bio": "Escritora inglesa, esposa del embajador británico ante la corte otomana. En Turquía conoció la inoculación contra la viruela e hizo inocular a su hijo en 1718. De vuelta en Inglaterra, en 1721, insistió en que su médico inoculara también a su hija.",
+    "fuente_nombre": "Internet Modern History Sourcebook, Universidad de Fordham",
+    "fuente_url": "https://sourcebooks.web.fordham.edu/mod/montagu-smallpox.asp",
+    "urls_verificacion": [
+      "https://sourcebooks.web.fordham.edu/mod/montagu-smallpox.asp",
+      "https://fordham.edu/Halsall/mod/montagu-smallpox.asp",
+      "https://origin-rh.web.fordham.edu/halsall/mod/montagu-smallpox.asp"
+    ],
+    "etiquetas": [
+      "#historiadelamedicina",
+      "#saludpública",
+      "#viajeras"
+    ],
+    "pregunta": "¿Qué costumbre o idea de otro país te gustaría traer al tuyo?",
+    "dias": [
+      "dia-salud"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "fleming-sueldo-de-mujer",
+    "estado": "pendiente",
+    "autor": "Williamina Fleming",
+    "fechas": "1857–1911",
+    "fallecimiento": 1911,
+    "disciplina": "Astronomía",
+    "obra": "Diario",
+    "anio_obra": "1900",
+    "localizacion": "anotación del 12 de marzo de 1900",
+    "idioma": "en",
+    "texto_original": "He seems to think that no work is too much or too hard for me, no matter what the responsibility or how long the hours. But let me raise the question of salary and I am immediately told that I receive an excellent salary as women's salaries stand.",
+    "texto_tarjeta": "Parece creer que ningún trabajo es demasiado ni demasiado duro para mí, sea cual sea la responsabilidad y por largas que sean las horas. Pero en cuanto planteo la cuestión del sueldo, me dicen de inmediato que recibo un sueldo excelente para lo que son los sueldos de las mujeres.",
+    "tipo_texto": "traduccion",
+    "contexto": "Cuenta en su diario una conversación con el director del observatorio de Harvard, donde trabajaba.",
+    "bio": "Astrónoma nacida en Dundee (Escocia). Emigró a Estados Unidos y fue empleada doméstica de Edward C. Pickering, director del observatorio de Harvard, antes de entrar en su equipo. Clasificó los espectros de más de 10.000 estrellas, descubrió diez novas y localizó en una placa fotográfica la nebulosa Cabeza de Caballo.",
+    "fuente_nombre": "MacTutor, Universidad de St Andrews",
+    "fuente_url": "https://mathshistory.st-andrews.ac.uk/Extras/Fleming_papers/",
+    "urls_verificacion": [
+      "https://mathshistory.st-andrews.ac.uk/Extras/Fleming_papers/"
+    ],
+    "etiquetas": [
+      "#astronomía",
+      "#mujeresenlaciencia",
+      "#brechasalarial"
+    ],
+    "pregunta": "¿Cómo viviste la última vez que tuviste que hablar de tu sueldo?",
+    "aniversarios": {
+      "nacimiento": "1857-05-15",
+      "muerte": "1911-05-21",
+      "fuente": "https://mathshistory.st-andrews.ac.uk/Biographies/Fleming/"
+    },
+    "dias": [
+      "dia-mujer-ciencia"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "zitkalasa-jardines-naturales",
+    "estado": "pendiente",
+    "autor": "Zitkala-Ša",
+    "fechas": "1876–1938",
+    "fallecimiento": 1938,
+    "disciplina": "Literatura y derechos de los pueblos indígenas",
+    "obra": "American Indian Stories",
+    "anio_obra": "1921",
+    "localizacion": "«The Great Spirit», pp. 101-107",
+    "idioma": "en",
+    "texto_original": "A wee child toddling in a wonder world, I prefer to their dogma my excursions into the natural gardens where the voice of the Great Spirit is heard in the twittering of birds, the rippling of mighty waters, and the sweet breathing of flowers.",
+    "texto_tarjeta": "Como una niña que da sus primeros pasos en un mundo de maravillas, prefiero a su dogma mis excursiones a los jardines naturales, donde la voz del Gran Espíritu se oye en el gorjeo de los pájaros, el murmullo de las aguas poderosas y el dulce respirar de las flores.",
+    "tipo_texto": "traduccion",
+    "contexto": "En este ensayo contrapone la espiritualidad de su pueblo al dogma de quienes le predicaban otra fe.",
+    "bio": "Escritora, música y activista yankton dakota, también llamada Gertrude Simmons Bonnin. A los ocho años la llevaron a un internado de misioneros, y más tarde criticó por escrito esas escuelas. Escribió el libreto y las canciones de la ópera «The Sun Dance» (1913) y en 1926 cofundó el National Council of American Indians.",
+    "fuente_nombre": "A Celebration of Women Writers (Biblioteca de la Universidad de Pensilvania)",
+    "fuente_url": "https://digital.library.upenn.edu/women/zitkala-sa/stories/spirit.html",
+    "urls_verificacion": [
+      "https://digital.library.upenn.edu/women/zitkala-sa/stories/spirit.html",
+      "https://gutenberg.org/cache/epub/10376/pg10376-images.html"
+    ],
+    "etiquetas": [
+      "#naturaleza",
+      "#pueblosoriginarios",
+      "#escritoras"
+    ],
+    "pregunta": "¿En qué lugar de la naturaleza sientes que escuchas mejor?",
+    "aniversarios": {
+      "nacimiento": "1876-02-22",
+      "muerte": "1938-01-26",
+      "fuente": "https://home.nps.gov/people/zitkala-sa.htm"
+    },
+    "dias": [
+      "dia-tierra"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "joyes-almas-iguales",
+    "estado": "pendiente",
+    "autor": "Inés Joyes y Blake",
+    "fechas": "1731–1808",
+    "fallecimiento": 1808,
+    "disciplina": "Ensayo",
+    "obra": "Apología de las mujeres",
+    "anio_obra": "1798",
+    "localizacion": "p. 180; publicada con su traducción de Rasselas, de Samuel Johnson («El príncipe de Abisinia»)",
+    "idioma": "es",
+    "texto_original": "Digan los hombres lo que quieran, las almas son iguales",
+    "texto_tarjeta": "Digan los hombres lo que quieran, las almas son iguales.",
+    "tipo_texto": "original",
+    "contexto": "Sostiene que la diferencia de fuerza física entre hombres y mujeres no hace inferior a nadie.",
+    "bio": "Escritora y traductora nacida en Madrid en 1731 y fallecida en Málaga en 1808. En 1798 publicó su traducción de «Rasselas», de Samuel Johnson, con el título de «El príncipe de Abisinia», y la acompañó de esta «Apología de las mujeres», escrita como una carta a sus hijas.",
+    "fuente_nombre": "More than Muses, Brigham Young University",
+    "fuente_url": "https://morethanmuses.byu.edu/text/una-apologia-de-las-mujeres/",
+    "urls_verificacion": [
+      "https://morethanmuses.byu.edu/text/una-apologia-de-las-mujeres/"
+    ],
+    "etiquetas": [
+      "#Ilustración",
+      "#igualdad",
+      "#historiadeEspaña"
+    ],
+    "pregunta": "¿Qué idea sobre la igualdad ha cambiado más entre la generación de tus abuelos y la tuya?",
+    "aniversarios": {
+      "nacimiento": "1731-12-27",
+      "muerte": "1808-05-21",
+      "fuente": "https://morethanmuses.byu.edu/biography/ines-joyes-y-blake/"
+    },
+    "dias": [
+      "8m"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "germain-algebra-geometria",
+    "estado": "pendiente",
+    "autor": "Sophie Germain",
+    "fechas": "1776–1831",
+    "fallecimiento": 1831,
+    "disciplina": "Matemáticas",
+    "obra": "Pensées diverses",
+    "anio_obra": "publ. 1879",
+    "localizacion": "en Œuvres philosophiques de Sophie Germain, ed. de Hippolyte Stupuy",
+    "idioma": "fr",
+    "texto_original": "L’algèbre n’est qu’une géométrie écrite, la géométrie n’est qu’une algèbre figurée.",
+    "texto_tarjeta": "El álgebra no es más que una geometría escrita; la geometría no es más que un álgebra en figuras.",
+    "tipo_texto": "traduccion",
+    "contexto": "Es una de las notas sueltas, sobre ciencia, historia y filosofía, que se publicaron después de su muerte.",
+    "bio": "Matemática francesa. Como la Escuela Politécnica no admitía mujeres, presentó trabajos con el nombre de «M. Le Blanc», con el que también empezó a escribirse con Gauss. En 1816 ganó el gran premio del Instituto de Francia por su estudio de las superficies elásticas, y obtuvo un resultado parcial sobre el último teorema de Fermat.",
+    "fuente_nombre": "Wikisource en francés",
+    "fuente_url": "https://fr.wikisource.org/wiki/%C5%92uvres_philosophiques_de_Sophie_Germain/Pens%C3%A9es_diverses",
+    "urls_verificacion": [
+      "https://fr.wikisource.org/wiki/%C5%92uvres_philosophiques_de_Sophie_Germain/Pens%C3%A9es_diverses",
+      "https://fr.wikisource.org/wiki/%C5%92uvres_philosophiques_de_Sophie_Germain/Texte_entier"
+    ],
+    "etiquetas": [
+      "#matemáticas",
+      "#mujeresenlaciencia",
+      "#geometría"
+    ],
+    "pregunta": "¿Entiendes mejor las cosas con palabras y fórmulas o con dibujos?",
+    "aniversarios": {
+      "nacimiento": "1776-04-01",
+      "muerte": "1831-06-27",
+      "fuente": "https://www.encyclopedia.com/people/science-and-technology/mathematics-biographies/sophie-germain"
+    },
+    "dias": [
+      "dia-matematicas",
+      "dia-mujeres-matematicas",
+      "dia-mujer-ciencia"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "biruni-testimonio-de-oidas",
+    "estado": "pendiente",
+    "autor": "Al-Biruni",
+    "fechas": "973–1048",
+    "fallecimiento": 1048,
+    "disciplina": "Astronomía, matemáticas e historia",
+    "obra": "Libro sobre la India",
+    "anio_obra": "c. 1030",
+    "localizacion": "prefacio; trad. inglesa de Edward C. Sachau, Alberuni's India, vol. I",
+    "idioma": "en",
+    "texto_original": "No one will deny that in questions of historic authenticity hearsay does not equal eye-witness",
+    "texto_tarjeta": "Nadie negará que, en cuestiones de autenticidad histórica, lo que se sabe de oídas no equivale a lo que se ha visto con los propios ojos.",
+    "tipo_texto": "traduccion",
+    "nota_traduccion": "Traducción al español a partir de la versión inglesa de Edward C. Sachau (1845–1930); el original está en árabe.",
+    "traductor_fallecimiento": 1930,
+    "contexto": "A continuación matiza la idea: quien ve solo conoce su momento, mientras que los relatos ajenos alcanzan también el pasado, aunque con sus propios inconvenientes.",
+    "bio": "Sabio nacido en 973 en Corasmia, en el actual Uzbekistán. Se calcula que escribió unas 146 obras de astronomía, matemáticas, medicina o historia, de las que se conserva alrededor de una quinta parte. Calculó el radio de la Tierra, leyó textos en sánscrito y hacia 1030 escribió un extenso libro sobre la India.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 79672",
+    "fuente_url": "https://www.gutenberg.org/ebooks/79672",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/79672/pg79672-images.html",
+      "https://www.gutenberg.org/files/79672/79672-h/79672-h.htm"
+    ],
+    "etiquetas": [
+      "#pensamientocrítico",
+      "#historia",
+      "#historiadelaciencia"
+    ],
+    "pregunta": "¿Cómo distingues un testimonio fiable de un rumor?",
+    "lectura": "Alberuni's India, la traducción inglesa de Edward C. Sachau de su libro sobre la India",
+    "hashtag_autor": "#AlBiruni",
+    "verificacion": null
+  },
+  {
+    "id": "bose-conocimiento-sin-fronteras",
+    "estado": "pendiente",
+    "autor": "Jagadish Chandra Bose",
+    "fechas": "1858–1937",
+    "fallecimiento": 1937,
+    "disciplina": "Física y fisiología vegetal",
+    "obra": "Discurso en la Universidad Hindú de Benarés",
+    "anio_obra": "",
+    "localizacion": "en Sir Jagadis Chunder Bose: His Life and Speeches",
+    "idioma": "en",
+    "texto_original": "Knowledge is never the exclusive possession of any particular race, nor does it recognise geographical limitations.",
+    "texto_tarjeta": "El conocimiento nunca es posesión exclusiva de una raza determinada, ni reconoce límites geográficos.",
+    "tipo_texto": "traduccion",
+    "contexto": "Lo dijo cuando se colocó la primera piedra de la Universidad Hindú de Benarés. Defendía que la nueva universidad debía aportar al saber de todo el mundo.",
+    "bio": "Físico y fisiólogo vegetal nacido en Mymensingh, en el actual Bangladés. Entre 1894 y 1900 produjo ondas de radio de solo unos milímetros. Después estudió las plantas con instrumentos de su invención que ampliaban sus movimientos. En 1917 fundó en Calcuta el instituto de investigación que lleva su nombre.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 22085",
+    "fuente_url": "https://www.gutenberg.org/ebooks/22085",
+    "urls_verificacion": [
+      "https://gutenberg.org/cache/epub/22085/pg22085-images.html",
+      "https://www.gutenberg.org/files/22085/22085.txt"
+    ],
+    "etiquetas": [
+      "#historiadelaciencia",
+      "#física",
+      "#India"
+    ],
+    "pregunta": "¿Qué idea nacida en otra cultura ha cambiado tu forma de ver algo?",
+    "lectura": "Sir Jagadis Chunder Bose: His Life and Speeches, la recopilación que incluye este discurso",
+    "aniversarios": {
+      "nacimiento": "1858-11-30",
+      "muerte": "1937-11-23",
+      "fuente": "https://ethw.org/Jagadish_Chandra_Bose"
+    },
+    "dias": [
+      "dia-ciencia-paz",
+      "dia-diversidad-cultural"
+    ],
+    "verificacion": null
   }
 ]
