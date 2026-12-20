@@ -1,0 +1,5 @@
+Foto: Georges Chevalier · CC BY-SA 4.0 · Wikimedia Commons · modificada
+encuadre: 0.2
+origen: https://commons.wikimedia.org/wiki/File:1920_Jagadish_Chandra_Bose.jpg
+licencia_url: https://creativecommons.org/licenses/by-sa/4.0
+categoria: sa

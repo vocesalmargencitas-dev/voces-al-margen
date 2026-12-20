@@ -1265,7 +1265,7 @@
   },
   {
     "id": "hill-personas-y-casas",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Octavia Hill",
     "fechas": "1838–1912",
     "fallecimiento": 1912,
@@ -1303,11 +1303,17 @@
       "hasta": "2026-12-31",
       "hashtag": "#PalabraDelAño"
     },
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-20T20:05:08+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/59674/pg59674.txt",
+      "contexto": "the people remained untouched all would soon return to its former condition [you cannot deal with the people and their houses separately the principle on which the whole work rests is that the inhabitants and their surroundings must be improved together] it has never yet failed to succeed finally i would call upon"
+    },
+    "en_cola_desde": "2026-12-20T20:05:08+00:00"
   },
   {
     "id": "otto-pensar-en-si-mismos",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Louise Otto-Peters",
     "fechas": "1819–1895",
     "fallecimiento": 1895,
@@ -1341,11 +1347,17 @@
     "dias": [
       "8m"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-20T20:05:09+00:00",
+      "url": "https://germanhistorydocs.org/de/vom-vormaerz-bis-zur-preussischen-vorherrschaft-1815-1866/frauenaktivismus-in-der-revolution-louise-ottos-programm-in-der-ersten-ausgabe-der-frauen-zeitung-1849",
+      "contexto": "jg 1849 großenhain sachsen nr 1 sonnabend den 21 april 1849 programm [die geschichte aller zeiten und die heutige ganz besonders lehrt daß diejenigen auch vergessen werden welche an sich selbst zu denken vergaßen] das schrieb ich im mai des jahres 1848 hinaus in die welt"
+    },
+    "en_cola_desde": "2026-12-20T20:05:09+00:00"
   },
   {
     "id": "joshee-medicas-india",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Anandibai Joshee",
     "fechas": "1865–1887",
     "fallecimiento": 1887,
@@ -1380,11 +1392,17 @@
       "dia-mujer-ciencia",
       "dia-salud"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-20T20:05:16+00:00",
+      "url": "https://archive.org/stream/lifeofdranandaba00dall/lifeofdranandaba00dall_djvu.txt",
+      "contexto": "supplying our need but the appearance is delusive in my humble opinion [there is a growing need for hindu lady doctors in india and i volunteer to qualify myself for one] 2 are there no means to study in india 1 no i"
+    },
+    "en_cola_desde": "2026-12-20T20:05:16+00:00"
   },
   {
     "id": "harrison-vejez-butaca",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Jane Ellen Harrison",
     "fechas": "1850–1928",
     "fallecimiento": 1928,
@@ -1418,11 +1436,17 @@
     "dias": [
       "dia-personas-mayores"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-20T20:05:16+00:00",
+      "url": "https://gutenberg.org/cache/epub/75986/pg75986-images.html",
+      "contexto": "life will become if not extinct at least much modified and curtailed [old age believe me is a good and pleasant thing it is true you are gently shouldered off the stage but then you are given such a comfortable front stall as spectator] and if you have really played your part you are more than"
+    },
+    "en_cola_desde": "2026-12-20T20:05:16+00:00"
   },
   {
     "id": "montagu-inoculacion-viruela",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Mary Wortley Montagu",
     "fechas": "1689–1762",
     "fallecimiento": 1762,
@@ -1452,11 +1476,17 @@
     "dias": [
       "dia-salud"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-20T20:05:17+00:00",
+      "url": "https://sourcebooks.web.fordham.edu/mod/montagu-smallpox.asp",
+      "contexto": "to tell you a thing that will make you wish yourself here [the small pox so fatal and so general amongst us is here entirely harmless by the invention of engrafting which is the term they give it] there is a set of old women who make it their business"
+    },
+    "en_cola_desde": "2026-12-20T20:05:17+00:00"
   },
   {
     "id": "fleming-sueldo-de-mujer",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Williamina Fleming",
     "fechas": "1857–1911",
     "fallecimiento": 1911,
@@ -1489,11 +1519,17 @@
     "dias": [
       "dia-mujer-ciencia"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-20T20:05:18+00:00",
+      "url": "https://mathshistory.st-andrews.ac.uk/Extras/Fleming_papers/",
+      "contexto": "12 i had some conversation with the director regarding women s salaries [he seems to think that no work is too much or too hard for me no matter what the responsibility or how long the hours but let me raise the question of salary and i am immediately told that i receive an excellent salary as women s salaries stand] if he would only take some step to find out how much"
+    },
+    "en_cola_desde": "2026-12-20T20:05:18+00:00"
   },
   {
     "id": "zitkalasa-jardines-naturales",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Zitkala-Ša",
     "fechas": "1876–1938",
     "fallecimiento": 1938,
@@ -1527,11 +1563,17 @@
     "dias": [
       "dia-tierra"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-20T20:05:19+00:00",
+      "url": "https://digital.library.upenn.edu/women/zitkala-sa/stories/spirit.html",
+      "contexto": "god s creatures though small indeed their own conceptions of infinite love [a wee child toddling in a wonder world i prefer to their dogma my excursions into the natural gardens where the voice of the great spirit is heard in the twittering of birds the rippling of mighty waters and the sweet breathing of flowers] here in a fleeting quiet i am awakened by the fluttering robe"
+    },
+    "en_cola_desde": "2026-12-20T20:05:19+00:00"
   },
   {
     "id": "joyes-almas-iguales",
-    "estado": "pendiente",
+    "estado": "rechazada",
     "autor": "Inés Joyes y Blake",
     "fechas": "1731–1808",
     "fallecimiento": 1808,
@@ -1564,11 +1606,17 @@
     "dias": [
       "8m"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": false,
+      "fecha": "2026-12-20T20:05:19+00:00",
+      "errores": [
+        "https://morethanmuses.byu.edu/text/una-apologia-de-las-mujeres/: el texto no aparece palabra por palabra"
+      ]
+    }
   },
   {
     "id": "germain-algebra-geometria",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Sophie Germain",
     "fechas": "1776–1831",
     "fallecimiento": 1831,
@@ -1604,11 +1652,17 @@
       "dia-mujeres-matematicas",
       "dia-mujer-ciencia"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-20T20:05:20+00:00",
+      "url": "https://fr.wikisource.org/wiki/%C5%92uvres_philosophiques_de_Sophie_Germain/Pens%C3%A9es_diverses",
+      "contexto": "les combinaisons de certaines lignes droites renfermées et bornées par cette courbe [l algèbre n est qu une géométrie écrite la géométrie n est qu une algèbre figurée] ce qui existe est l ouvrage de la nature de la nature"
+    },
+    "en_cola_desde": "2026-12-20T20:05:20+00:00"
   },
   {
     "id": "biruni-testimonio-de-oidas",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Al-Biruni",
     "fechas": "973–1048",
     "fallecimiento": 1048,
@@ -1638,11 +1692,17 @@
     "pregunta": "¿Cómo distingues un testimonio fiable de un rumor?",
     "lectura": "Alberuni's India, la traducción inglesa de Edward C. Sachau de su libro sobre la India",
     "hashtag_autor": "#AlBiruni",
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-20T20:05:20+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/79672/pg79672-images.html",
+      "contexto": "eye witness 2 the different kinds of reporters 3 praise of truthfulness [no one will deny that in questions of historic authenticity hearsay does not equal eye witness] for in the latter the eye of the observer apprehends the substance"
+    },
+    "en_cola_desde": "2026-12-20T20:05:20+00:00"
   },
   {
     "id": "bose-conocimiento-sin-fronteras",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Jagadish Chandra Bose",
     "fechas": "1858–1937",
     "fallecimiento": 1937,
@@ -1678,6 +1738,12 @@
       "dia-ciencia-paz",
       "dia-diversidad-cultural"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-20T20:05:21+00:00",
+      "url": "https://gutenberg.org/cache/epub/22085/pg22085-images.html",
+      "contexto": "self expression and for winning for india a place she has lost [knowledge is never the exclusive possession of any particular race nor does it recognise geographical limitations] the whole world is interdependent and a constant stream of thought has"
+    },
+    "en_cola_desde": "2026-12-20T20:05:21+00:00"
   }
 ]

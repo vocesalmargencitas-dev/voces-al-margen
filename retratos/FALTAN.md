@@ -13,3 +13,7 @@ Sube a esta carpeta la foto y un .txt con el crédito (autoría de la foto, lice
 - **Frances Ellen Watkins Harper** (1825–1911) → `frances-ellen-watkins-harper.jpg` y `frances-ellen-watkins-harper.txt`
 - **Sol Plaatje** (1876–1932) → `sol-plaatje.jpg` y `sol-plaatje.txt`
 - **María de Zayas** (1590–c. 1650) → `maria-de-zayas.jpg` y `maria-de-zayas.txt`
+- **Octavia Hill** (1838–1912) → `octavia-hill.jpg` y `octavia-hill.txt`
+- **Anandibai Joshee** (1865–1887) → `anandibai-joshee.jpg` y `anandibai-joshee.txt`
+- **Sophie Germain** (1776–1831) → `sophie-germain.jpg` y `sophie-germain.txt`
+- **Al-Biruni** (973–1048) → `al-biruni.jpg` y `al-biruni.txt`
