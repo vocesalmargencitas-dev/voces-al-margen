@@ -45,6 +45,7 @@ El objetivo es que más personas descubran a autoras y autores, sus ideas y sus 
 Campos de la cita que sirven para esto (`scripts/validar.py` los comprueba):
 
 - `pregunta` (**obligatoria**): una pregunta abierta para invitar a comentar, entre ¿ y ?, de 15 a 160 caracteres. Debe poder responderla cualquiera desde su experiencia o su opinión, sin sesgo ni respuesta correcta implícita, y sin poner palabras en boca de la autora o el autor.
+- `gancho` (**muy recomendado**): la línea que va encima de la cita en la portada y que abre el pie de foto y el Reel. Sitúa la frase para quien no conoce a la persona: cuándo, quién (por oficio, sin nombre) o qué pregunta responde. De 15 a 72 caracteres, sin punto final. Solo con datos que ya estén en `contexto`, `bio` o `localizacion`. Nada de «no creerás», «lo que nadie te contó» ni superlativos. Ejemplos: «Harvard, 1900. Una astrónoma pregunta por su sueldo», «1898. ¿Existe una «mente femenina»?». Si falta, se usa la portada antigua y la cita no tiene Reel.
 - `etiquetas`: **hasta 3** hashtags concretos del tema (Instagram admite 5 por publicación; los otros dos son #VocesAlMargen y el nombre de la persona). Mejor temas específicos y con comunidad (#mujeresenlaciencia, #historiadelaciencia, #filosofía) que genéricos (#frases, #motivación).
 - `aniversarios` (recomendado): fechas exactas de nacimiento y muerte (`AAAA-MM-DD`, calendario gregoriano) **comprobadas** en una fuente fiable (MacTutor, Britannica, Real Academia de la Historia, una universidad…), con su URL en `fuente`. Si no se conoce la fecha exacta, no se pone. La cuenta publica la cita cerca de su aniversario cuando es redondo o cae en día de publicación.
 - `dias`: días internacionales de `data/efemerides.json` con los que la cita tiene una relación clara (por ejemplo, `dia-mujer-ciencia` para una científica, `dia-libro` para una cita sobre la lectura). No se fuerza: mejor ninguno que uno traído por los pelos.
@@ -99,6 +100,7 @@ Las rechazadas no se borran. Si el problema es la URL, se puede corregir la URL,
   "idioma": "es",
   "texto_original": "Texto exacto copiado de la fuente",
   "texto_tarjeta": "Texto exacto copiado de la fuente.",
+  "gancho": "1892. Quién habla o qué pregunta responde",
   "tipo_texto": "original",
   "contexto": "",
   "bio": "Dos o tres frases con datos comprobados.",

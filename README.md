@@ -90,6 +90,10 @@ Cada publicación es un **carrusel de tres imágenes** (o dos, si la cita está 
 
 El pie de foto empieza por la cita, explica por qué se publica ese día (si hay una efeméride o un tema de actualidad), añade el contexto, **una pregunta para conversar**, quién fue, qué leer, una invitación sobria a guardar o compartir, las fuentes y **5 hashtags** (el máximo que admite Instagram desde diciembre de 2025): #VocesAlMargen, el nombre de la persona, el del día o el tema si lo hay, y los del tema de la cita.
 
+Si la cita tiene `gancho`, la portada lo muestra encima de la frase, y el carrusel termina con una imagen con la pregunta.
+
+**Reels:** los martes y viernes, `.github/workflows/reels.yml` convierte en Reel una cita que ya se publicó como carrusel (`scripts/reel.py` y `scripts/publicar_reel.py`). No gasta citas de la cola. La música la compone el propio programa. Para pausarlos: Actions → Publicar Reel → «…» → *Disable workflow*.
+
 Si Instagram rechazara el carrusel, se publica solo la tarjeta de la cita, para no perder el día. Para volver a imagen única, pon `"carrusel": false` en `config.json`.
 
 ### Qué se publica cada día

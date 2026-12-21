@@ -211,6 +211,44 @@ def recortar(img, ancho, alto, foco):
     return img.crop((x, y, x + ancho, y + alto))
 
 
+def cara_en(ruta):
+    """(centro_y, alto) de la cara más grande, como fracción del alto de la foto; None si no se detecta."""
+    try:
+        import cv2
+        import numpy as np
+        img = ImageOps.exif_transpose(Image.open(ruta)).convert("L")
+        img.thumbnail((700, 700))
+        gris = cv2.equalizeHist(np.array(img))
+        carpeta, minimo = cv2.data.haarcascades, max(40, min(img.size) // 9)
+        for nombre in ("haarcascade_frontalface_alt2.xml", "haarcascade_frontalface_default.xml",
+                       "haarcascade_profileface.xml"):
+            clasificador = cv2.CascadeClassifier(carpeta + nombre)
+            for vista in (gris, gris[:, ::-1].copy()):
+                caras = clasificador.detectMultiScale(vista, 1.08, 5, minSize=(minimo, minimo))
+                caras = [c for c in caras if (c[1] + c[3] / 2) / img.height < 0.7]
+                if caras:
+                    _, y, _, h = max(caras, key=lambda c: c[2])
+                    return (y + h / 2) / img.height, h / img.height
+    except Exception as e:  # sin OpenCV o con una foto rara, se usa el encuadre del .txt
+        print(f"Aviso: no se pudo buscar la cara en {ruta} ({e.__class__.__name__}).")
+    return None
+
+
+def recortar_con_cara(r, ancho, alto, visible, arriba=0):
+    """Recorta la foto a ancho×alto dejando la cara centrada en la franja que no tapa el texto
+    (de «arriba» a «visible», en píxeles). Si no se detecta la cara, usa el encuadre del .txt."""
+    img = ImageOps.exif_transpose(Image.open(r["ruta"])).convert("RGB")
+    escala = max(ancho / img.width, alto / img.height)
+    sobra = round(img.height * escala) - alto
+    foco, cara = r["foco"] * 0.35, cara_en(r["ruta"])
+    if cara and sobra > 0:
+        centro, alto_cara = cara[0] * img.height * escala, cara[1] * img.height * escala
+        destino = min(arriba + (visible - arriba) * 0.52, visible - alto_cara * 0.62)
+        destino = max(destino, arriba + alto_cara * 0.45)  # si la cara no cabe entera, que se vean los ojos
+        foco = max(0.0, min(1.0, (centro - destino) / sobra))
+    return recortar(img, ancho, alto, foco)
+
+
 def en_gris(img, contraste=1.12):
     return ImageEnhance.Contrast(ImageOps.grayscale(img)).enhance(contraste).convert("RGB")
 
@@ -418,13 +456,83 @@ MAQUETAS_CON_FOTO = {"noche": noche_con_foto, "noche_marco": noche_marco_con_fot
                      "tinta": tinta_con_foto}
 
 
+# ------------------------------------------- portada con gancho (campo «gancho»)
+
+ALTO_FOTO_GANCHO = 960  # la foto ocupa la parte de arriba y se funde con el fondo
+
+
+def portada_gancho(cita, p, config, r):
+    """Portada pensada para quien no conoce la cuenta: la cara despejada arriba, una línea que sitúa la cita
+    (campo «gancho») y la cita lo más grande posible. Sin datos secundarios: van en las otras imágenes."""
+    img = Image.new("RGB", (ANCHO, ALTO), p["fondo"])
+    util = ANCHO - 2 * MARGEN
+    f_gancho, l_gancho, tam_g = ajustar(cita["gancho"], "FiraSans-SemiBold.ttf", util, 120, 44, 34, 1.22, 2)
+    largo = len(cita["texto_tarjeta"])
+    alto_cita = 330 if largo < 100 else 400 if largo < 190 else 490
+    f_cita, l_cita, tam_c = ajustar(cita["texto_tarjeta"], "CrimsonText-SemiBold.ttf", util, alto_cita, 78, 40, 1.16, 10)
+    paso_g, paso_c = round(tam_g * 1.22), round(tam_c * 1.16)
+
+    lineas_credito = len(partir(r["credito"], fuente("FiraSans-Regular.ttf", 15), util)[:2]) if r else 1
+    y_autor = ALTO - 118 - 20 * (lineas_credito - 1)
+    y_cita = y_autor - 92 - len(l_cita) * paso_c
+    y_gancho = y_cita - 26 - len(l_gancho) * paso_g
+    if r:
+        alto_foto = max(620, min(ALTO_FOTO_GANCHO, y_gancho + 170))
+        foto = ImageEnhance.Brightness(recortar_con_cara(r, ANCHO, alto_foto, y_gancho - 40, 60)).enhance(1.04)
+        foto = foto.convert("RGBA")
+        corte = max(0.3, (y_gancho - 150) / alto_foto)
+        solido = min(0.98, max(corte + 0.1, (y_gancho + 10) / alto_foto))
+        foto.alpha_composite(degradado(ANCHO, alto_foto, rgb(p["fondo"]), [(0, 0.0), (corte, 0.0), (solido, 0.86), (1, 1)]))
+        foto.alpha_composite(degradado(ANCHO, alto_foto, rgb(p["fondo"]), [(0, 0.88), (0.09, 0.62), (0.2, 0.0), (1, 0.0)]))
+        img.paste(foto.convert("RGB"), (0, 0))
+    d = ImageDraw.Draw(img)
+    con_espaciado(d, (MARGEN, 58), config["nombre_cuenta"].upper(), fuente("FiraSans-Medium.ttf", 24), p["acento"], 4)
+    for i, linea in enumerate(l_gancho):
+        d.text((MARGEN, y_gancho + i * paso_g), linea, font=f_gancho, fill=p["acento"])
+    for i, linea in enumerate(l_cita):
+        d.text((MARGEN, y_cita + i * paso_c), linea, font=f_cita, fill=p["texto"])
+    f_nombre, l_nombre, _ = ajustar(cita["autor"], "CrimsonText-SemiBold.ttf", util - 230, 60, 46, 32, 1.1, 1)
+    d.text((MARGEN, y_autor), l_nombre[0], font=f_nombre, fill=p["texto"], anchor="ls")
+    d.text((MARGEN, y_autor + 38), cita["fechas"], font=fuente("FiraSans-Regular.ttf", 26), fill=p["suave"], anchor="ls")
+    d.text((ANCHO - MARGEN, y_autor + 38), "Desliza →", font=fuente("FiraSans-SemiBold.ttf", 30), fill=p["acento"],
+           anchor="rs")
+    if r:
+        credito_abajo(d, r["credito"], p)
+    return img
+
+
+def diapositiva_pregunta(cita, estilo, config):
+    """Última imagen: la pregunta para conversar y qué encontrará quien siga la cuenta."""
+    img, d, p = _lienzo(estilo)
+    y_sup = _cabecera_seccion(d, config, p, "Y tú") + 40
+    y_inf = ALTO - 330
+
+    def componer(img, d, y):
+        y = _parrafo(d, cita["pregunta"], "CrimsonText-SemiBold.ttf", p["texto"], y, 620, 84, 48, 1.16, 8) + 34
+        d.text((MARGEN, y), "Cuéntalo en los comentarios", font=fuente("FiraSans-SemiBold.ttf", 34), fill=p["acento"])
+        return y + 40
+
+    _centrar(componer, y_sup, y_inf, img)
+    d.line([(MARGEN, ALTO - 262), (ANCHO - MARGEN, ALTO - 262)], fill=p["linea"], width=2)
+    d.text((MARGEN, ALTO - 186), config.get("usuario_instagram", ""), font=fuente("CrimsonText-SemiBold.ttf", 46),
+           fill=p["texto"], anchor="ls")
+    d.text((MARGEN, ALTO - 138), config.get("promesa", ""), font=fuente("FiraSans-Regular.ttf", 28), fill=p["suave"],
+           anchor="ls")
+    return img
+
+
+# ------------------------------------------------------------ generación
+
 def generar(cita, estilo, salida, config=None):
     config = config or cargar_config()
     p = PALETAS[estilo]
     r = retrato_de(cita)
     estilo = estilo_nitido(r, estilo, config) or estilo
     p = PALETAS[estilo]
-    img = MAQUETAS_CON_FOTO[estilo](cita, p, config, r) if r else solo_texto(cita, p, config)
+    if cita.get("gancho"):
+        img = portada_gancho(cita, p, config, r)
+    else:
+        img = MAQUETAS_CON_FOTO[estilo](cita, p, config, r) if r else solo_texto(cita, p, config)
     salida = Path(salida)
     salida.parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(salida, "JPEG", quality=92, optimize=True)
@@ -577,6 +685,8 @@ def generar_carrusel(cita, estilo, carpeta, config=None):
         diapositivas = [diapositiva_quien(cita, estilo, config, ultima=not con_origen)]
         if con_origen:
             diapositivas.append(diapositiva_origen(cita, estilo, config))
+        if cita.get("pregunta"):
+            diapositivas.append(diapositiva_pregunta(cita, estilo, config))
         for n, img in enumerate(diapositivas, start=2):
             ruta = carpeta / f"{cita['id']}-{n}.jpg"
             img.save(ruta, "JPEG", quality=92, optimize=True)

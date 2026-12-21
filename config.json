@@ -26,5 +26,6 @@
   "retrato_lado_minimo": 600,
   "retrato_ampliacion_maxima": 1.6,
   "permitir_retratos_nc": false,
-  "tipo_acceso": "unificado"
+  "tipo_acceso": "unificado",
+  "promesa": "Una voz distinta cada lunes, jueves y sábado"
 }
