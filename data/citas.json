@@ -870,7 +870,7 @@
   },
   {
     "id": "rizal-esclavos-tiranos",
-    "estado": "verificada",
+    "estado": "publicada",
     "autor": "José Rizal",
     "fechas": "1861–1896",
     "fallecimiento": 1896,
@@ -908,11 +908,22 @@
     },
     "verificacion": {
       "ok": true,
-      "fecha": "2026-12-16T19:53:59+00:00",
+      "fecha": "2026-12-21T18:06:08+00:00",
       "url": "https://www.gutenberg.org/cache/epub/30903/pg30903-images.html",
       "contexto": "españa y sin españa serían siempre los mismos y acaso acaso peores [a qué la independencia si los esclavos de hoy serán los tiranos de mañana y lo serán sin duda porque ama la tiranía quien se somete á ella] señor simoun mientras nuestro pueblo no esté prepardo mientras vaya á la"
     },
-    "en_cola_desde": "2026-12-16T19:53:59+00:00"
+    "en_cola_desde": "2026-12-16T19:53:59+00:00",
+    "publicada_en": "2026-12-21T18:06:40+00:00",
+    "instagram_id": "18094918712522410",
+    "instagram": "https://www.instagram.com/p/DhOFTraGifr/",
+    "estilo": "noche",
+    "retrato": "Foto: autoría desconocida · Dominio público · Wikimedia Commons · modificada",
+    "imagenes": 3,
+    "publicada_por": {
+      "tipo": "actualidad",
+      "texto": "El 30 de diciembre se cumplen 130 años de la muerte de José Rizal.",
+      "tema": "130 años de la muerte de José Rizal"
+    }
   },
   {
     "id": "herschel-primer-salario",

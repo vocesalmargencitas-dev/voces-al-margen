@@ -2,6 +2,14 @@
 
 Cada cita se ha comprobado palabra por palabra en una edición digital del texto original antes de publicarse. Las traducciones al español son de la cuenta.
 
+## José Rizal (1861–1896)
+«¿A qué la independencia si los esclavos de hoy serán los tiranos de mañana? ¡Y lo serán sin duda porque ama la tiranía quien se somete á ella!»
+
+- Obra: El filibusterismo (1891), capítulo final
+- Texto original en español
+- Fuente: [Project Gutenberg, eBook n.º 30903](https://www.gutenberg.org/ebooks/30903)
+- Publicada: 2026-12-21 · [ver en Instagram](https://www.instagram.com/p/DhOFTraGifr/)
+
 ## Harriet Taylor Mill (1807–1858)
 «Negamos el derecho de una parte de la especie a decidir por otra parte, o de un individuo por otro individuo, cuál es y cuál no es su «esfera propia». La esfera propia de todos los seres humanos es la más amplia y elevada que sean capaces de alcanzar.»
 
