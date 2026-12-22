@@ -73,6 +73,9 @@ def errores_de_alcance(cita):
     pregunta = cita.get("pregunta", "")
     if not (pregunta.startswith("¿") and pregunta.rstrip().endswith("?") and 15 <= len(pregunta) <= 160):
         e.append("pregunta: una sola pregunta abierta, entre ¿ y ?, de 15 a 160 caracteres")
+    gancho = cita.get("gancho")
+    if gancho is not None and not (isinstance(gancho, str) and 15 <= len(gancho) <= 72):
+        e.append("gancho: una línea que sitúe la cita, de 15 a 72 caracteres")
     if len(cita["etiquetas"]) > 3:
         e.append("etiquetas: como máximo 3 (Instagram admite 5 hashtags y dos son la marca y la autoría)")
     aniv = cita.get("aniversarios")

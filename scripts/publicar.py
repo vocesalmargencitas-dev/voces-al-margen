@@ -30,8 +30,8 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import (RAIZ, actualidad_vigente, ahora_iso, cargar_citas, cargar_config, efemeride_para_publicar,  # noqa: E402
-                   efemeride_proxima, guardar_citas, hoy_local, linea_obra, pie_de_foto, texto_alternativo,
-                   texto_alternativo_origen, texto_alternativo_quien, verificar_cita)
+                   efemeride_proxima, guardar_citas, hoy_local, linea_obra, pie_de_foto, textos_alternativos,
+                   verificar_cita)
 from tarjeta import escribir_faltan, generar_carrusel, retrato_de  # noqa: E402
 
 RUTA_TOKEN = RAIZ / "data" / "token.enc"
@@ -323,8 +323,7 @@ def main():
     credito = retrato["credito"] if retrato else ""
     contexto = contexto_del_dia(elegida, hoy, config)
     pie = pie_de_foto(elegida, config, credito, contexto)
-    alts = [texto_alternativo(elegida, bool(retrato)), texto_alternativo_quien(elegida, bool(retrato)),
-            texto_alternativo_origen(elegida)][:len(imagenes)]
+    alts = textos_alternativos(elegida, bool(retrato))[:len(imagenes)]
     print(f"Cita elegida: {elegida['id']} (estilo {estilo}, {'con' if retrato else 'sin'} retrato, "
           f"{len(imagenes)} {'imágenes' if len(imagenes) > 1 else 'imagen'}"
           f"{', ' + contexto['tipo'] if contexto else ''})\n\n{pie}\n")

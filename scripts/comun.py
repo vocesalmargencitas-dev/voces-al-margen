@@ -313,40 +313,52 @@ def linea_lectura(cita):
             f"en {cita['fuente_nombre']}; enlace abajo.")
 
 
-def pie_de_foto(cita, config, credito_retrato="", contexto=None):
-    """Texto de la publicación. «contexto» es una efeméride o la actualidad que justifica publicarla hoy."""
-    bloques = [
-        ("cita", [f"«{cita['texto_tarjeta']}»", "", f"— {cita['autor']} ({cita['fechas']}), {linea_obra(cita)}."]),
-    ]
+def pie_de_foto(cita, config, credito_retrato="", contexto=None, reel=False):
+    """Texto de la publicación. «contexto» es una efeméride o la actualidad que justifica publicarla hoy.
+
+    Instagram solo enseña la primera línea antes de «más», y esa línea también cuenta para la búsqueda: por eso
+    empieza situando la cita (campo «gancho») y nombrando a la persona. El texto en su lengua original va en las
+    imágenes; aquí solo se añade en los Reels, que no las tienen."""
+    gancho = cita.get("gancho")
+    bloques = []
+    if gancho:
+        cierre = "" if gancho[-1] in ".?!»" else "."
+        bloques.append(("gancho", [f"{gancho}{cierre} {cita['autor']} ({cita['fechas']})."]))
+        bloques.append(("cita", [f"«{cita['texto_tarjeta']}»"]))
+    else:
+        bloques.append(("cita", [f"«{cita['texto_tarjeta']}»", "",
+                                 f"— {cita['autor']} ({cita['fechas']}), {linea_obra(cita)}."]))
     if contexto and contexto.get("texto"):
         bloques.append(("hoy", [contexto["texto"]]))
     if cita.get("contexto"):
         bloques.append(("contexto", [cita["contexto"]]))
     if cita.get("pregunta"):
-        bloques.append(("pregunta", [cita["pregunta"]]))
+        bloques.append(("pregunta", [f"💬 {cita['pregunta']}"]))
     bloques.append(("bio", [f"Quién fue: {cita['bio']}"]))
-    bloques.append(("lectura", [linea_lectura(cita)]))
-    if cita.get("tipo_texto") == "traduccion":
-        bloques.append(("original", [f"Texto original ({idioma_de(cita)}): «{cita['texto_original']}»",
-                                     nota_traduccion(cita, config) or None]))
+    if reel and cita.get("tipo_texto") == "traduccion":
+        bloques.append(("original", [f"Texto original ({idioma_de(cita)}): «{cita['texto_original']}»"]))
     bloques.append(("llamada", [llamada_de(cita)]))
-    if credito_retrato:
-        lineas = [credito_retrato]
-        if re.search(r"\bBY[\s-]*SA\b", credito_retrato, re.I):
-            lineas.append("Esta publicación se comparte con licencia CC BY-SA 4.0, como exige la licencia de la foto.")
-        bloques.append(("credito", lineas))
-    fuente = f"Fuente: {cita['obra']}"
+    fuente = f"Fuente: {linea_obra(cita)}"
     if cita.get("localizacion"):
         fuente += f", {cita['localizacion']}"
-    bloques.append(("fuente", [fuente + ".",
-                               f"Texto verificado palabra por palabra en: {cita['fuente_nombre']} — {cita['fuente_url']}"]))
+    lineas = [fuente.rstrip(".") + ".",
+              f"Cita comprobada palabra por palabra. Texto completo gratis en {cita['fuente_nombre']}: {cita['fuente_url']}"]
+    if cita.get("lectura"):
+        lineas.append(f"Para seguir leyendo: {cita['lectura']}.")
+    if cita.get("tipo_texto") == "traduccion":
+        lineas.append(nota_traduccion(cita, config))
+    if credito_retrato:
+        lineas.append(credito_retrato + ".")
+        if re.search(r"\bBY[\s-]*SA\b", credito_retrato, re.I):
+            lineas.append("Esta publicación se comparte con licencia CC BY-SA 4.0, como exige la licencia de la foto.")
+    bloques.append(("fuente", lineas))
     bloques.append(("hashtags", [" ".join(hashtags_para(cita, config, contexto))]))
 
     def unir(bs):
         return "\n\n".join("\n".join(l for l in lineas if l is not None) for _, lineas in bs)
 
     texto = unir(bloques)
-    for prescindible in ("llamada", "original", "contexto", "lectura"):  # si no cabe en 2.200 caracteres
+    for prescindible in ("original", "llamada", "contexto"):  # si no cabe en 2.200 caracteres
         if len(texto) <= 2200:
             break
         bloques = [b for b in bloques if b[0] != prescindible]
@@ -374,3 +386,17 @@ def texto_alternativo_origen(cita):
         partes.append(f"Texto original en {idioma_de(cita)}: «{cita['texto_original']}»")
     partes.append(f"Verificado palabra por palabra en {cita['fuente_nombre']}.")
     return " ".join(partes)[:1000]
+
+
+def texto_alternativo_pregunta(cita):
+    return f"Pregunta para conversar: {cita['pregunta']}"
+
+
+def textos_alternativos(cita, con_retrato=False):
+    """Un texto alternativo por imagen, en el mismo orden que genera tarjeta.generar_carrusel."""
+    alts = [texto_alternativo(cita, con_retrato), texto_alternativo_quien(cita, con_retrato)]
+    if hay_diapositiva_origen(cita):
+        alts.append(texto_alternativo_origen(cita))
+    if cita.get("pregunta"):
+        alts.append(texto_alternativo_pregunta(cita))
+    return alts

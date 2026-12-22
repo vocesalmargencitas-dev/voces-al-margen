@@ -1,0 +1,48 @@
+name: Publicar Reel
+
+on:
+  schedule:
+    # Martes y viernes a las 17:41 UTC (18:41 en la España peninsular en invierno)
+    - cron: "41 17 * * 2,5"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "prueba = genera el vídeo sin publicar; publicar = publica ya"
+        type: choice
+        default: prueba
+        options: [prueba, publicar]
+      cita:
+        description: "Opcional: id de una cita ya publicada (vacío = la más antigua sin Reel)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voces-al-margen
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Comprobar ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Identidad de git
+        run: |
+          git config user.name "voces-al-margen-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Generar y publicar el Reel
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          MODO: ${{ github.event.inputs.modo || 'publicar' }}
+          CITA: ${{ github.event.inputs.cita || '' }}
+        run: python scripts/publicar_reel.py
