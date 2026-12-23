@@ -2154,7 +2154,7 @@
   },
   {
     "id": "firmin-iguales-en-cualidades",
-    "estado": "rechazada",
+    "estado": "pendiente",
     "autor": "Anténor Firmin",
     "fechas": "1850–1911",
     "fallecimiento": 1911,
@@ -2169,9 +2169,12 @@
     "tipo_texto": "traduccion",
     "contexto": "En el prefacio de este libro, escrito para refutar la doctrina de la desigualdad de las razas, en especial la de Gobineau, expresa su deseo de que Haití, su país, muestre al mundo la igualdad de todos los seres humanos.",
     "bio": "Pensador y político haitiano nacido en Cap-Haïtien en una familia modesta. En 1884 ingresó en la Sociedad de Antropología de París y al año siguiente publicó este libro. En 1889 fue nombrado ministro de Finanzas y de Relaciones Exteriores de Haití. Murió en el exilio, en la isla de Saint Thomas.",
-    "fuente_nombre": "Les Classiques des sciences sociales, Universidad de Quebec en Chicoutimi",
-    "fuente_url": "https://classiques.uqac.ca/classiques/firmin_antenor/de_egalite_races_humaines/de_egalite_races_humaines_preface.html",
+    "fuente_nombre": "Wikisource en francés",
+    "fuente_url": "https://fr.wikisource.org/wiki/Livre:Firmin_-_De_l%E2%80%99%C3%A9galit%C3%A9_des_races_humaines.djvu",
     "urls_verificacion": [
+      "https://archive.org/stream/Antnor1885Bnf30437548r/Antnor1885Bnf30437548r_djvu.txt",
+      "https://archive.org/download/Antnor1885Bnf30437548r/Antnor1885Bnf30437548r_djvu.txt",
+      "https://fr.wikisource.org/wiki/De_l%E2%80%99%C3%A9galit%C3%A9_des_races_humaines/Pr%C3%A9face",
       "https://classiques.uqac.ca/classiques/firmin_antenor/de_egalite_races_humaines/de_egalite_races_humaines_preface.html"
     ],
     "etiquetas": [
@@ -2185,13 +2188,7 @@
       "muerte": "1911-09-19",
       "fuente": "https://memoire-esclavage.org/biographies/antenor-firmin"
     },
-    "verificacion": {
-      "ok": false,
-      "fecha": "2026-12-23T20:27:58+00:00",
-      "errores": [
-        "https://classiques.uqac.ca/classiques/firmin_antenor/de_egalite_races_humaines/de_egalite_races_humaines_preface.html: no se pudo descargar (ConnectTimeout: HTTPSConnectionPool(host='classiques.uqac.ca', port=443): Max retries exceeded with url: /classiques/firmin_antenor/de_egalite_races_humaines/d"
-      ]
-    }
+    "verificacion": null
   },
   {
     "id": "okakura-grandeza-cosas-pequenas",
