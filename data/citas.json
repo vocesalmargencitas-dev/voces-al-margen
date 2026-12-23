@@ -1799,5 +1799,384 @@
       "contexto": "self expression and for winning for india a place she has lost [knowledge is never the exclusive possession of any particular race nor does it recognise geographical limitations] the whole world is interdependent and a constant stream of thought has"
     },
     "en_cola_desde": "2026-12-20T20:05:21+00:00"
+  },
+  {
+    "id": "murray-razon-y-conocimiento",
+    "estado": "pendiente",
+    "autor": "Judith Sargent Murray",
+    "fechas": "1751–1820",
+    "fallecimiento": 1820,
+    "disciplina": "Ensayo y pensamiento ilustrado",
+    "obra": "On the Equality of the Sexes",
+    "anio_obra": "1790",
+    "localizacion": "The Massachusetts Magazine, marzo de 1790, p. 133 (firmado «Constantia»)",
+    "idioma": "en",
+    "texto_original": "Are we deficient in reason? we can only reason from what we know, and if an opportunity of acquiring knowledge hath been denied us, the inferiority of our sex cannot fairly be deduced from thence.",
+    "texto_tarjeta": "¿Nos falta razón? Solo podemos razonar a partir de lo que sabemos, y si se nos ha negado la oportunidad de adquirir conocimientos, no puede deducirse de ello con justicia la inferioridad de nuestro sexo.",
+    "gancho": "Massachusetts, 1790. ¿Les falta razón a las mujeres?",
+    "tipo_texto": "traduccion",
+    "contexto": "Compara las facultades de mujeres y hombres —imaginación, razón, memoria y juicio— y sostiene que cualquier aparente desventaja en el razonamiento se debe a que a las mujeres se les ha negado la educación, no a su sexo.",
+    "bio": "Escritora y ensayista estadounidense nacida en Gloucester (Massachusetts). Publicó con seudónimos como «Constantia» y en 1798 reunió sus ensayos y dos obras de teatro en «The Gleaner». Fue una de las fundadoras de la primera iglesia universalista de Estados Unidos.",
+    "fuente_nombre": "A Celebration of Women Writers, Universidad de Pensilvania",
+    "fuente_url": "https://digital.library.upenn.edu/women/murray/equality/equality.html",
+    "urls_verificacion": [
+      "https://digital.library.upenn.edu/women/murray/equality/equality.html",
+      "https://wwo.wwp.northeastern.edu/WWO/xq/view/murray.equality.xml"
+    ],
+    "etiquetas": [
+      "#Ilustración",
+      "#educación",
+      "#historiadelasmujeres"
+    ],
+    "pregunta": "¿Qué capacidad tuya crees que habría pasado desapercibida si no hubieras tenido la oportunidad de aprender?",
+    "dias": [
+      "dia-educacion"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "makin-ganado-racionales",
+    "estado": "pendiente",
+    "autor": "Bathsua Makin",
+    "fechas": "c. 1600–después de 1675",
+    "fallecimiento": 1675,
+    "disciplina": "Educación",
+    "obra": "An Essay to Revive the Antient Education of Gentlewomen",
+    "anio_obra": "1673",
+    "localizacion": "Londres, 1673, p. 23, apartado «Care ought to be taken by us to Educate Women in Learning»; publicado sin firma",
+    "idioma": "en",
+    "texto_original": "Had God intended Women onely as a finer sort of Cattle, he would not have made them reasonable.",
+    "texto_tarjeta": "Si Dios hubiera querido que las mujeres fueran solo una clase más fina de ganado, no las habría hecho racionales.",
+    "gancho": "Londres, 1673. ¿Por qué educar a las mujeres?",
+    "tipo_texto": "traduccion",
+    "contexto": "El ensayo atribuye la falta de instrucción de las mujeres a una costumbre heredada de pueblos que las trataban como siervas, y defiende que se las eduque en el saber.",
+    "bio": "Educadora inglesa nacida en Stepney, junto a Londres. En la década de 1640 fue tutora de la princesa Isabel, hija de Carlos I, y en su tiempo se la tenía por una de las mujeres más instruidas de Inglaterra. El ensayo se publicó sin firma y con la voz de un narrador masculino; se le atribuye porque termina anunciando la escuela para jóvenes que ella dirigía en Tottenham.",
+    "fuente_nombre": "A Celebration of Women Writers, Universidad de Pensilvania",
+    "fuente_url": "https://digital.library.upenn.edu/women/makin/education/education.html",
+    "urls_verificacion": [
+      "https://digital.library.upenn.edu/women/makin/education/education.html",
+      "https://wwo.wwp.northeastern.edu/WWO/xq/view/makin.essays.xml"
+    ],
+    "etiquetas": [
+      "#educación",
+      "#sigloXVII",
+      "#historiadelasmujeres"
+    ],
+    "pregunta": "¿Qué cosas recuerdas que se enseñaran de forma distinta a chicos y a chicas cuando eras pequeña o pequeño?",
+    "dias": [
+      "dia-educacion"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "avellaneda-sab-esclavos",
+    "estado": "pendiente",
+    "autor": "Gertrudis Gómez de Avellaneda",
+    "fechas": "1814–1873",
+    "fallecimiento": 1873,
+    "disciplina": "Literatura",
+    "obra": "Sab",
+    "anio_obra": "1841",
+    "localizacion": "Conclusión, carta de despedida de Sab",
+    "idioma": "es",
+    "texto_original": "¡Oh!, ¡las mujeres! ¡Pobres y ciegas víctimas! Como los esclavos ellas arrastran pacientemente su cadena y bajan la cabeza bajo el yugo de las leyes humanas. Sin otra guía que su corazón ignorante y crédulo eligen un dueño para toda la vida.",
+    "texto_tarjeta": "¡Oh!, ¡las mujeres! ¡Pobres y ciegas víctimas! Como los esclavos ellas arrastran pacientemente su cadena y bajan la cabeza bajo el yugo de las leyes humanas. Sin otra guía que su corazón ignorante y crédulo eligen un dueño para toda la vida.",
+    "gancho": "1841. Un esclavo compara su suerte con la de las mujeres",
+    "tipo_texto": "original",
+    "contexto": "Lo escribe Sab, un esclavo, en la carta de despedida que cierra la novela, al pensar en el matrimonio desdichado de Carlota: a su juicio, las mujeres atadas por las leyes del matrimonio están peor que los esclavos, que al menos pueden comprar su libertad.",
+    "bio": "Escritora nacida en Puerto Príncipe, hoy Camagüey (Cuba). En 1836 su familia se instaló en España. «Sab», publicada en Madrid en 1841, tiene como protagonista a un esclavo. En 1853 la Real Academia Española rechazó su ingreso.",
+    "fuente_nombre": "Biblioteca Virtual Miguel de Cervantes",
+    "fuente_url": "https://www.lluisvives.com/portales/biblioteca_joan_lluis_vives/obra/sab--0/",
+    "urls_verificacion": [
+      "https://www.lluisvives.com/obra-visor/sab--0/html/ff1fa97c-82b1-11df-acc7-002185ce6064_4.html",
+      "https://www.gutenberg.org/cache/epub/75126/pg75126-images.html",
+      "https://www.gutenberg.org/cache/epub/75126/pg75126.txt"
+    ],
+    "etiquetas": [
+      "#literaturalatinoamericana",
+      "#abolicionismo",
+      "#Cuba"
+    ],
+    "pregunta": "¿Qué ley o costumbre de otra época te cuesta más entender hoy?",
+    "aniversarios": {
+      "nacimiento": "1814-03-23",
+      "muerte": "1873-02-01",
+      "fuente": "https://www.cervantesvirtual.com/portales/gertrudis_gomez_de_avellaneda/biografia/"
+    },
+    "dias": [
+      "8m"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "hostos-educar-ser-humano",
+    "estado": "pendiente",
+    "autor": "Eugenio María de Hostos",
+    "fechas": "1839–1903",
+    "fallecimiento": 1903,
+    "disciplina": "Pedagogía y sociología",
+    "obra": "La educación científica de la mujer",
+    "anio_obra": "1873",
+    "localizacion": "discurso en la Academia de Bellas Letras de Santiago de Chile; publicado en Sud-América, junio de 1873",
+    "idioma": "es",
+    "texto_original": "Se debe educar a la mujer para que sea ser humano, para que cultive y desarrolle sus facultades para que practique su razón, para que viva su conciencia, no para que funcione en la vida social con las funciones privativas de mujer.",
+    "texto_tarjeta": "Se debe educar a la mujer para que sea ser humano, para que cultive y desarrolle sus facultades para que practique su razón, para que viva su conciencia, no para que funcione en la vida social con las funciones privativas de mujer.",
+    "gancho": "Santiago de Chile, 1873. ¿Para qué educar a las mujeres?",
+    "tipo_texto": "original",
+    "contexto": "En un discurso pronunciado en Santiago de Chile, responde al temor de que la ciencia hiciera a las mujeres menos femeninas: hay que educarlas primero como seres humanos, con razón y conciencia propias.",
+    "bio": "Pensador y educador puertorriqueño. En Chile, en 1873, defendió que las mujeres recibieran educación científica. En Santo Domingo abrió, con la poeta dominicana Salomé Ureña, una escuela normal para mujeres, y trabajó sin descanso por la independencia de Cuba y de Puerto Rico.",
+    "fuente_nombre": "Proyecto Ensayo Hispánico (ensayistas.org)",
+    "fuente_url": "https://ensayistas.org/antologia/XIXA/hostos/hostos3.htm",
+    "urls_verificacion": [
+      "https://ensayistas.org/antologia/XIXA/hostos/hostos3.htm",
+      "https://www.ensayistas.org/antologia/XIXA/hostos/hostos3.htm"
+    ],
+    "etiquetas": [
+      "#educación",
+      "#PuertoRico",
+      "#pedagogía"
+    ],
+    "pregunta": "¿Para qué crees que debería servir, ante todo, la educación?",
+    "aniversarios": {
+      "nacimiento": "1839-01-11",
+      "muerte": "1903-08-11",
+      "fuente": "https://www.hostos.cuny.edu/Hostos/media/Office-of-the-President/Communications-from-the-President/We-Celebrate-Today-the-Life-of-Eugenio-Maria-de-Hostos.pdf"
+    },
+    "dias": [
+      "dia-educacion"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "blackwell-no-esperar",
+    "estado": "pendiente",
+    "autor": "Antoinette Brown Blackwell",
+    "fechas": "1825–1921",
+    "fallecimiento": 1921,
+    "disciplina": "Filosofía natural y teología",
+    "obra": "The Sexes Throughout Nature",
+    "anio_obra": "1875",
+    "localizacion": "cap. «Sex and Evolution», p. 22 (Nueva York, G. P. Putnam's Sons)",
+    "idioma": "en",
+    "texto_original": "Only a woman can approach the subject from a feminine standpoint; and there are none but beginners among us in this class of investigations. However great the disadvantages under which we are placed, these will never be lessened by waiting.",
+    "texto_tarjeta": "Solo una mujer puede abordar el tema desde un punto de vista femenino, y entre nosotras no hay más que principiantes en esta clase de investigaciones. Por grandes que sean las desventajas en que nos encontramos, nunca disminuirán por esperar.",
+    "gancho": "1875. Una pastora estadounidense discute con Darwin y Spencer",
+    "tipo_texto": "traduccion",
+    "contexto": "Acaba de sostener que, si su hipótesis es cierta, Spencer y Darwin se equivocan al concluir que la evolución ha hecho al hombre superior a la mujer, y defiende el derecho de una mujer a discutir con los grandes maestros de la ciencia.",
+    "bio": "Pastora y pensadora estadounidense. Se graduó en el Oberlin College en 1847 y terminó allí estudios de teología en 1850, aunque no recibió el título. En 1853 fue ordenada pastora. En 1869 envió a Darwin su libro «Studies in General Science» y él le contestó «Dear Sir», creyendo que lo había escrito un hombre.",
+    "fuente_nombre": "Biblioteca Nacional de Medicina de EE. UU. (NLM Digital Collections)",
+    "fuente_url": "https://collections.nlm.nih.gov/ocr/nlm:nlmuid-60441200R-bk",
+    "urls_verificacion": [
+      "https://collections.nlm.nih.gov/ocr/nlm:nlmuid-60441200R-bk",
+      "https://archive.org/stream/cu31924031174372/cu31924031174372_djvu.txt"
+    ],
+    "etiquetas": [
+      "#mujeresenlaciencia",
+      "#evolución",
+      "#historiadelaciencia"
+    ],
+    "pregunta": "¿Sobre qué tema crees que falta la mirada de quienes lo viven en primera persona?",
+    "aniversarios": {
+      "nacimiento": "1825-05-20",
+      "muerte": "1921-11-05",
+      "fuente": "https://www2.oberlin.edu/external/EOG/OYTT-images/NettyBlackwell.html"
+    },
+    "dias": [
+      "dia-mujer-ciencia"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "gage-cultivo-intelectual",
+    "estado": "pendiente",
+    "autor": "Matilda Joslyn Gage",
+    "fechas": "1826–1898",
+    "fallecimiento": 1898,
+    "disciplina": "Pensamiento social e historia",
+    "obra": "Woman, Church and State",
+    "anio_obra": "1893",
+    "localizacion": "cap. IX, p. 234",
+    "idioma": "en",
+    "texto_original": "Self-reliance, self-respect, self-confidence, are acquired through that cultivation of the intellectual faculties which has been denied to woman.",
+    "texto_tarjeta": "La confianza en las propias fuerzas, el respeto por uno mismo y la seguridad en sí mismo se adquieren mediante ese cultivo de las facultades intelectuales que se le ha negado a la mujer.",
+    "gancho": "1893. La sufragista que dio nombre al «efecto Matilda»",
+    "tipo_texto": "traduccion",
+    "contexto": "Lo escribe en un libro en el que culpa en parte a la enseñanza de las iglesias de su tiempo de que se negara la educación a las mujeres.",
+    "bio": "Sufragista y escritora estadounidense. Presidió la Asociación Nacional por el Sufragio de la Mujer en 1875-1876 y preparó con Elizabeth Cady Stanton y Susan B. Anthony los primeros volúmenes de «History of Woman Suffrage». En 1993, la historiadora Margaret W. Rossiter llamó «efecto Matilda», en su honor, a la tendencia a borrar a las científicas de la historia.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 45580",
+    "fuente_url": "https://www.gutenberg.org/ebooks/45580",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/files/45580/45580-h/45580-h.htm",
+      "https://www.gutenberg.org/cache/epub/45580/pg45580.txt"
+    ],
+    "etiquetas": [
+      "#efectoMatilda",
+      "#sufragismo",
+      "#educación"
+    ],
+    "pregunta": "¿Qué aprendizaje te ha dado más confianza en ti?",
+    "aniversarios": {
+      "nacimiento": "1826-03-24",
+      "muerte": "1898-03-18",
+      "fuente": "https://www.womenshistory.org/education-resources/biographies/matilda-joslyn-gage"
+    },
+    "dias": [
+      "8m"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "kartini-ser-libre",
+    "estado": "pendiente",
+    "autor": "Kartini",
+    "fechas": "1879–1904",
+    "fallecimiento": 1904,
+    "disciplina": "Literatura epistolar y educación",
+    "obra": "Door duisternis tot licht",
+    "anio_obra": "1911",
+    "localizacion": "carta a Stella Zeehandelaar, Japara, 25 de mayo de 1899; ed. de J. H. Abendanon (3.ª ed., La Haya, 1912)",
+    "idioma": "nl",
+    "texto_original": "Neen, geen feesten, geen pretjes naloopen heb ik ooit begeerd, is ooit de bedoeling geweest van mijn verlangen naar vrijheid. Vrij verlangde ik te zijn, om me zelfstandig te mogen, te kunnen maken, om van niemand afhankelijk behoeven te zijn, om ... om nòòit te moèten trouwen.",
+    "texto_tarjeta": "No, nunca he deseado ir detrás de fiestas y diversiones; nunca ha sido ese el propósito de mi anhelo de libertad. Quería ser libre para que se me permitiera, para poder hacerme independiente, para no tener que depender de nadie, para… para no tener nunca que casarme.",
+    "gancho": "Java, 1899. Una joven escribe qué significa para ella ser libre",
+    "tipo_texto": "traduccion",
+    "contexto": "En su primera carta a Stella Zeehandelaar cuenta que a los doce años la sacaron de la escuela y la encerraron en casa, como mandaba la costumbre de la nobleza javanesa, y explica qué entiende por libertad.",
+    "bio": "Escritora javanesa, hija del regente de Japara, en la isla de Java. En 1903 abrió una pequeña escuela para niñas. Murió en 1904, pocos días después de dar a luz, con 25 años. Se dio a conocer tras su muerte, con la publicación de sus cartas en neerlandés, e Indonesia la honra oficialmente como heroína nacional.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 35220",
+    "fuente_url": "https://www.gutenberg.org/ebooks/35220",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/35220/pg35220-images.html",
+      "https://www.gutenberg.org/cache/epub/35220/pg35220.txt",
+      "https://dev4.gutenberg.org/ebooks/35220.txt.utf-8"
+    ],
+    "etiquetas": [
+      "#Indonesia",
+      "#libertad",
+      "#historiadelasmujeres"
+    ],
+    "pregunta": "¿Qué significa para ti ser libre?",
+    "aniversarios": {
+      "nacimiento": "1879-04-21",
+      "muerte": "1904-09-17",
+      "fuente": "https://dbnl.org/tekst/bork001schr01_01/bork001schr01_01_0568.php"
+    },
+    "dias": [
+      "8m"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "dohm-derechos-sin-sexo",
+    "estado": "pendiente",
+    "autor": "Hedwig Dohm",
+    "fechas": "1831–1919",
+    "fallecimiento": 1919,
+    "disciplina": "Ensayo y pensamiento social",
+    "obra": "Der Frauen Natur und Recht",
+    "anio_obra": "1876",
+    "localizacion": "final del tratado «Das Stimmrecht der Frauen» (Berlín, Wedekind & Schwieger)",
+    "idioma": "de",
+    "texto_original": "So sind auch die Frauen frei, weil in einem Staate freier Menschen es keine Unfreien geben kann. Die Menschenrechte haben kein Geschlecht.",
+    "texto_tarjeta": "Así también las mujeres son libres, porque en un Estado de personas libres no puede haber nadie sin libertad. Los derechos humanos no tienen sexo.",
+    "gancho": "Berlín, 1876. Una escritora reclama el voto para las mujeres",
+    "tipo_texto": "traduccion",
+    "contexto": "Cierra su tratado sobre el voto de las mujeres recordando la sentencia inglesa que declaró libre a un esclavo llevado a Inglaterra, porque allí nadie podía ser esclavo, y aplica el mismo razonamiento a las mujeres.",
+    "bio": "Escritora y ensayista nacida en Berlín. Se formó por su cuenta y en 1853 se casó con Ernst Dohm, periodista de la revista satírica Kladderadatsch. Fue una de las primeras mujeres en Alemania que reclamaron el derecho al voto de las mujeres sin restricciones.",
+    "fuente_nombre": "Projekt Gutenberg-DE",
+    "fuente_url": "https://projekt-gutenberg.org/authors/hedwig-dohm/books/hedwig-dohm-der-frauen-natur-und-recht",
+    "urls_verificacion": [
+      "https://projekt-gutenberg.org/authors/hedwig-dohm/books/hedwig-dohm-der-frauen-natur-und-recht/chapter/3",
+      "https://www.projekt-gutenberg.org/dohm/naturech/naturech.html"
+    ],
+    "etiquetas": [
+      "#derechoshumanos",
+      "#sufragismo",
+      "#feminismo"
+    ],
+    "pregunta": "¿Qué derecho que hoy damos por supuesto crees que costó más conseguir?",
+    "aniversarios": {
+      "nacimiento": "1831-09-20",
+      "fuente": "https://www.deutsche-biographie.de/sfz52834.html"
+    },
+    "dias": [
+      "8m",
+      "dia-derechos-humanos"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "firmin-iguales-en-cualidades",
+    "estado": "pendiente",
+    "autor": "Anténor Firmin",
+    "fechas": "1850–1911",
+    "fallecimiento": 1911,
+    "disciplina": "Antropología",
+    "obra": "De l'égalité des races humaines",
+    "anio_obra": "1885",
+    "localizacion": "Prefacio, p. XVI (París, Cotillon)",
+    "idioma": "fr",
+    "texto_original": "Combien ne serais-je pas heureux de voir mon pays […] comprendre enfin qu'il a une œuvre toute spéciale et délicate à accomplir, celle de montrer à la terre entière que tous les hommes, noirs ou blancs, sont égaux en qualités comme ils sont égaux en droit !",
+    "texto_tarjeta": "¡Qué feliz sería de ver a mi país […] comprender por fin que tiene una obra muy especial y delicada que cumplir: la de mostrar a la tierra entera que todos los hombres, negros o blancos, son iguales en cualidades como son iguales en derecho!",
+    "gancho": "1885. Un haitiano responde a las teorías de la desigualdad racial",
+    "tipo_texto": "traduccion",
+    "contexto": "En el prefacio de este libro, escrito para refutar la doctrina de la desigualdad de las razas, en especial la de Gobineau, expresa su deseo de que Haití, su país, muestre al mundo la igualdad de todos los seres humanos.",
+    "bio": "Pensador y político haitiano nacido en Cap-Haïtien en una familia modesta. En 1884 ingresó en la Sociedad de Antropología de París y al año siguiente publicó este libro. En 1889 fue nombrado ministro de Finanzas y de Relaciones Exteriores de Haití. Murió en el exilio, en la isla de Saint Thomas.",
+    "fuente_nombre": "Les Classiques des sciences sociales, Universidad de Quebec en Chicoutimi",
+    "fuente_url": "https://classiques.uqac.ca/classiques/firmin_antenor/de_egalite_races_humaines/de_egalite_races_humaines_preface.html",
+    "urls_verificacion": [
+      "https://classiques.uqac.ca/classiques/firmin_antenor/de_egalite_races_humaines/de_egalite_races_humaines_preface.html"
+    ],
+    "etiquetas": [
+      "#antropología",
+      "#Haití",
+      "#antirracismo"
+    ],
+    "pregunta": "¿Qué libro o qué persona te hizo cambiar una idea que dabas por cierta?",
+    "aniversarios": {
+      "nacimiento": "1850-10-18",
+      "muerte": "1911-09-19",
+      "fuente": "https://memoire-esclavage.org/biographies/antenor-firmin"
+    },
+    "verificacion": null
+  },
+  {
+    "id": "okakura-grandeza-cosas-pequenas",
+    "estado": "pendiente",
+    "autor": "Okakura Kakuzō",
+    "fechas": "1863–1913",
+    "fallecimiento": 1913,
+    "disciplina": "Historia del arte y estética",
+    "obra": "The Book of Tea",
+    "anio_obra": "1906",
+    "localizacion": "cap. I, «The Cup of Humanity»",
+    "idioma": "en",
+    "texto_original": "Those who cannot feel the littleness of great things in themselves are apt to overlook the greatness of little things in others.",
+    "texto_tarjeta": "Quienes no son capaces de sentir la pequeñez de las grandes cosas que hay en sí mismos tienden a pasar por alto la grandeza de las pequeñas cosas en los demás.",
+    "gancho": "1906. Un crítico de arte japonés explica el té a Occidente",
+    "tipo_texto": "traduccion",
+    "contexto": "En el primer capítulo reprocha al occidental medio que vea en la ceremonia del té solo una rareza más de Oriente.",
+    "bio": "Pensador y crítico de arte japonés nacido en Yokohama. Estudió en la Universidad Imperial de Tokio, dirigió desde 1890 la Escuela de Bellas Artes de Tokio y en 1898 cofundó la asociación artística Nihon Bijutsuin. Desde 1904 trabajó en el Museo de Bellas Artes de Boston, y en 1906 publicó en Nueva York, en inglés, «El libro del té».",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 769",
+    "fuente_url": "https://www.gutenberg.org/ebooks/769",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/769/pg769-images.html",
+      "https://gutenberg.org/files/769/769-h/769-h.htm",
+      "https://standardebooks.org/ebooks/okakura-kakuzo/the-book-of-tea/text/chapter-1"
+    ],
+    "etiquetas": [
+      "#Japón",
+      "#estética",
+      "#ceremoniadelté"
+    ],
+    "pregunta": "¿Qué cosa pequeña de otra cultura te pareció grande cuando la conociste mejor?",
+    "aniversarios": {
+      "nacimiento": "1863-02-14",
+      "muerte": "1913-09-02",
+      "fuente": "https://www.ndl.go.jp/portrait/e/datas/6282/index.html"
+    },
+    "dias": [
+      "dia-diversidad-cultural"
+    ],
+    "verificacion": null
   }
 ]
