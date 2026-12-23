@@ -24,3 +24,4 @@ Sube a esta carpeta la foto y un .txt con el crédito (autoría de la foto, lice
 - **Matilda Joslyn Gage** (1826–1898) → `matilda-joslyn-gage.jpg` y `matilda-joslyn-gage.txt`
 - **Kartini** (1879–1904) → `kartini.jpg` y `kartini.txt`
 - **Hedwig Dohm** (1831–1919) → `hedwig-dohm.jpg` y `hedwig-dohm.txt`
+- **Anténor Firmin** (1850–1911) → `antenor-firmin.jpg` y `antenor-firmin.txt`

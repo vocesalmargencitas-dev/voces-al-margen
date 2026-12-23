@@ -2154,7 +2154,7 @@
   },
   {
     "id": "firmin-iguales-en-cualidades",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Anténor Firmin",
     "fechas": "1850–1911",
     "fallecimiento": 1911,
@@ -2188,7 +2188,13 @@
       "muerte": "1911-09-19",
       "fuente": "https://memoire-esclavage.org/biographies/antenor-firmin"
     },
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-23T20:43:30+00:00",
+      "url": "https://archive.org/stream/Antnor1885Bnf30437548r/Antnor1885Bnf30437548r_djvu.txt",
+      "contexto": "race de l injuste imputation qui pèse sur elle depuis si longtemps [combien ne serais je pas heureux de voir mon pays] que j aime et vénère infiniment à cause même de ses malheurs"
+    },
+    "en_cola_desde": "2026-12-23T20:43:30+00:00"
   },
   {
     "id": "okakura-grandeza-cosas-pequenas",
