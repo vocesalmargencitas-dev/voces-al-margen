@@ -1,9 +1,18 @@
 # Informe de verificación
 
-Última ejecución: 2026-12-22T10:22:20+00:00
+Última ejecución: 2026-12-23T20:27:58+00:00
 
-En cola: pendiente: 0, verificada: 32, rechazada: 2, publicada: 6
+En cola: pendiente: 0, verificada: 41, rechazada: 3, publicada: 6
 
 | id | resultado | contexto encontrado en la fuente / motivo |
 |---|---|---|
-| — | — | No había citas que verificar |
+| murray-razon-y-conocimiento | verificada | very departments leave the intelligent principle vacant and at liberty for speculation [are we deficient in reason we can only reason from what we know and if an opportunity of acquiring knowledge hath been denied us the inferiority of our sex cannot fairly be deduced from thence] memory i believe will be allowed us in common since everyone s |
+| makin-ganado-racionales | verificada | against adam by seducing our women who then easily seduce their husbands [had god intended women onely as a finer sort of cattle he would not have made them reasonable] bruits a few degrees higher than drils or monkies which the indians |
+| avellaneda-sab-esclavos | verificada | atrás ese monstruo de voz sepulcral y cabeza de hierro lo irremediable [oh las mujeres pobres y ciegas víctimas como los esclavos ellas arrastran pacientemente su cadena y bajan la cabeza bajo el yugo de las leyes humanas sin otra guía que su corazón ignorante y crédulo eligen un dueño para toda la vida] el esclavo al menos puede cambiar de amo puede esperar que juntando |
+| hostos-educar-ser-humano | verificada | la educación científica de la mujer la igualdad moral del ser humano [se debe educar a la mujer para que sea ser humano para que cultive y desarrolle sus facultades para que practique su razón para que viva su conciencia no para que funcione en la vida social con las funciones privativas de mujer] cuanto más ser humano se conozca y se sienta más mujer querrá |
+| blackwell-no-esperar | verificada | masters of science and of scientific inference but there is no alternative [only a woman can approach the subject from a feminine standpoint and there are none but beginners among us in this class of investigations however great the disadvantages under which we are placed these will never be lessened by waiting] and are there any who will read this paper and yet feel |
+| gage-cultivo-intelectual | verificada | one s own powers proceeds from a debasement of the moral sentiments [self reliance self respect self confidence are acquired through that cultivation of the intellectual faculties which has been denied to woman] rev dr charles little of the syracuse university says in the report |
+| kartini-ser-libre | verificada | ben ik niet nog in lange niet verder immer verder wil ik [neen geen feesten geen pretjes naloopen heb ik ooit begeerd is ooit de bedoeling geweest van mijn verlangen naar vrijheid vrij verlangde ik te zijn om me zelfstandig te mogen te kunnen maken om van niemand afhankelijk behoeven te zijn om om nòòit te moèten trouwen] maar trouwen moeten we moèt moèt niet trouwen is de grootste zonde |
+| dohm-derechos-sin-sexo | verificada | dem einfachen grunde weil in england kein mensch ein sklave sein könne [so sind auch die frauen frei weil in einem staate freier menschen es keine unfreien geben kann die menschenrechte haben kein geschlecht] h d hedwig dohm der frauen natur und recht hedwig dohm kapitel |
+| firmin-iguales-en-cualidades | rechazada | https://classiques.uqac.ca/classiques/firmin_antenor/de_egalite_races_humaines/de_egalite_races_humaines_preface.html: no se pudo descargar (ConnectTimeout: HTTPSConnectionPool(host='classiques.uqac.ca', port=443): Max retries exceeded with url: /classiques/firmin_antenor/de_egalite_races_humaines/d |
+| okakura-grandeza-cosas-pequenas | verificada | confucius the piquancy of laotse and the ethereal aroma of sakyamuni himself [those who cannot feel the littleness of great things in themselves are apt to overlook the greatness of little things in others] the average westerner in his sleek complacency will see in the tea |

@@ -17,3 +17,10 @@ Sube a esta carpeta la foto y un .txt con el crédito (autoría de la foto, lice
 - **Anandibai Joshee** (1865–1887) → `anandibai-joshee.jpg` y `anandibai-joshee.txt`
 - **Sophie Germain** (1776–1831) → `sophie-germain.jpg` y `sophie-germain.txt`
 - **Al-Biruni** (973–1048) → `al-biruni.jpg` y `al-biruni.txt`
+- **Bathsua Makin** (c. 1600–después de 1675) → `bathsua-makin.jpg` y `bathsua-makin.txt`
+- **Gertrudis Gómez de Avellaneda** (1814–1873) → `gertrudis-gomez-de-avellaneda.jpg` y `gertrudis-gomez-de-avellaneda.txt`
+- **Eugenio María de Hostos** (1839–1903) → `eugenio-maria-de-hostos.jpg` y `eugenio-maria-de-hostos.txt`
+- **Antoinette Brown Blackwell** (1825–1921) → `antoinette-brown-blackwell.jpg` y `antoinette-brown-blackwell.txt`
+- **Matilda Joslyn Gage** (1826–1898) → `matilda-joslyn-gage.jpg` y `matilda-joslyn-gage.txt`
+- **Kartini** (1879–1904) → `kartini.jpg` y `kartini.txt`
+- **Hedwig Dohm** (1831–1919) → `hedwig-dohm.jpg` y `hedwig-dohm.txt`

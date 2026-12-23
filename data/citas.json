@@ -1802,7 +1802,7 @@
   },
   {
     "id": "murray-razon-y-conocimiento",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Judith Sargent Murray",
     "fechas": "1751–1820",
     "fallecimiento": 1820,
@@ -1832,11 +1832,17 @@
     "dias": [
       "dia-educacion"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-23T20:27:01+00:00",
+      "url": "https://digital.library.upenn.edu/women/murray/equality/equality.html",
+      "contexto": "very departments leave the intelligent principle vacant and at liberty for speculation [are we deficient in reason we can only reason from what we know and if an opportunity of acquiring knowledge hath been denied us the inferiority of our sex cannot fairly be deduced from thence] memory i believe will be allowed us in common since everyone s"
+    },
+    "en_cola_desde": "2026-12-23T20:27:01+00:00"
   },
   {
     "id": "makin-ganado-racionales",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Bathsua Makin",
     "fechas": "c. 1600–después de 1675",
     "fallecimiento": 1675,
@@ -1866,11 +1872,17 @@
     "dias": [
       "dia-educacion"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-23T20:27:01+00:00",
+      "url": "https://digital.library.upenn.edu/women/makin/education/education.html",
+      "contexto": "against adam by seducing our women who then easily seduce their husbands [had god intended women onely as a finer sort of cattle he would not have made them reasonable] bruits a few degrees higher than drils or monkies which the indians"
+    },
+    "en_cola_desde": "2026-12-23T20:27:01+00:00"
   },
   {
     "id": "avellaneda-sab-esclavos",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Gertrudis Gómez de Avellaneda",
     "fechas": "1814–1873",
     "fallecimiento": 1873,
@@ -1906,11 +1918,17 @@
     "dias": [
       "8m"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-23T20:27:02+00:00",
+      "url": "https://www.lluisvives.com/obra-visor/sab--0/html/ff1fa97c-82b1-11df-acc7-002185ce6064_4.html",
+      "contexto": "atrás ese monstruo de voz sepulcral y cabeza de hierro lo irremediable [oh las mujeres pobres y ciegas víctimas como los esclavos ellas arrastran pacientemente su cadena y bajan la cabeza bajo el yugo de las leyes humanas sin otra guía que su corazón ignorante y crédulo eligen un dueño para toda la vida] el esclavo al menos puede cambiar de amo puede esperar que juntando"
+    },
+    "en_cola_desde": "2026-12-23T20:27:02+00:00"
   },
   {
     "id": "hostos-educar-ser-humano",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Eugenio María de Hostos",
     "fechas": "1839–1903",
     "fallecimiento": 1903,
@@ -1945,11 +1963,17 @@
     "dias": [
       "dia-educacion"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-23T20:27:03+00:00",
+      "url": "https://ensayistas.org/antologia/XIXA/hostos/hostos3.htm",
+      "contexto": "la educación científica de la mujer la igualdad moral del ser humano [se debe educar a la mujer para que sea ser humano para que cultive y desarrolle sus facultades para que practique su razón para que viva su conciencia no para que funcione en la vida social con las funciones privativas de mujer] cuanto más ser humano se conozca y se sienta más mujer querrá"
+    },
+    "en_cola_desde": "2026-12-23T20:27:03+00:00"
   },
   {
     "id": "blackwell-no-esperar",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Antoinette Brown Blackwell",
     "fechas": "1825–1921",
     "fallecimiento": 1921,
@@ -1984,11 +2008,17 @@
     "dias": [
       "dia-mujer-ciencia"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-23T20:27:10+00:00",
+      "url": "https://archive.org/stream/cu31924031174372/cu31924031174372_djvu.txt",
+      "contexto": "masters of science and of scientific inference but there is no alternative [only a woman can approach the subject from a feminine standpoint and there are none but beginners among us in this class of investigations however great the disadvantages under which we are placed these will never be lessened by waiting] and are there any who will read this paper and yet feel"
+    },
+    "en_cola_desde": "2026-12-23T20:27:10+00:00"
   },
   {
     "id": "gage-cultivo-intelectual",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Matilda Joslyn Gage",
     "fechas": "1826–1898",
     "fallecimiento": 1898,
@@ -2023,11 +2053,17 @@
     "dias": [
       "8m"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-23T20:27:10+00:00",
+      "url": "https://www.gutenberg.org/files/45580/45580-h/45580-h.htm",
+      "contexto": "one s own powers proceeds from a debasement of the moral sentiments [self reliance self respect self confidence are acquired through that cultivation of the intellectual faculties which has been denied to woman] rev dr charles little of the syracuse university says in the report"
+    },
+    "en_cola_desde": "2026-12-23T20:27:10+00:00"
   },
   {
     "id": "kartini-ser-libre",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Kartini",
     "fechas": "1879–1904",
     "fallecimiento": 1904,
@@ -2063,11 +2099,17 @@
     "dias": [
       "8m"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-23T20:27:10+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/35220/pg35220-images.html",
+      "contexto": "ben ik niet nog in lange niet verder immer verder wil ik [neen geen feesten geen pretjes naloopen heb ik ooit begeerd is ooit de bedoeling geweest van mijn verlangen naar vrijheid vrij verlangde ik te zijn om me zelfstandig te mogen te kunnen maken om van niemand afhankelijk behoeven te zijn om om nòòit te moèten trouwen] maar trouwen moeten we moèt moèt niet trouwen is de grootste zonde"
+    },
+    "en_cola_desde": "2026-12-23T20:27:10+00:00"
   },
   {
     "id": "dohm-derechos-sin-sexo",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Hedwig Dohm",
     "fechas": "1831–1919",
     "fallecimiento": 1919,
@@ -2102,11 +2144,17 @@
       "8m",
       "dia-derechos-humanos"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-23T20:27:13+00:00",
+      "url": "https://projekt-gutenberg.org/authors/hedwig-dohm/books/hedwig-dohm-der-frauen-natur-und-recht/chapter/3",
+      "contexto": "dem einfachen grunde weil in england kein mensch ein sklave sein könne [so sind auch die frauen frei weil in einem staate freier menschen es keine unfreien geben kann die menschenrechte haben kein geschlecht] h d hedwig dohm der frauen natur und recht hedwig dohm kapitel"
+    },
+    "en_cola_desde": "2026-12-23T20:27:13+00:00"
   },
   {
     "id": "firmin-iguales-en-cualidades",
-    "estado": "pendiente",
+    "estado": "rechazada",
     "autor": "Anténor Firmin",
     "fechas": "1850–1911",
     "fallecimiento": 1911,
@@ -2137,11 +2185,17 @@
       "muerte": "1911-09-19",
       "fuente": "https://memoire-esclavage.org/biographies/antenor-firmin"
     },
-    "verificacion": null
+    "verificacion": {
+      "ok": false,
+      "fecha": "2026-12-23T20:27:58+00:00",
+      "errores": [
+        "https://classiques.uqac.ca/classiques/firmin_antenor/de_egalite_races_humaines/de_egalite_races_humaines_preface.html: no se pudo descargar (ConnectTimeout: HTTPSConnectionPool(host='classiques.uqac.ca', port=443): Max retries exceeded with url: /classiques/firmin_antenor/de_egalite_races_humaines/d"
+      ]
+    }
   },
   {
     "id": "okakura-grandeza-cosas-pequenas",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Okakura Kakuzō",
     "fechas": "1863–1913",
     "fallecimiento": 1913,
@@ -2177,6 +2231,12 @@
     "dias": [
       "dia-diversidad-cultural"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-23T20:27:58+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/769/pg769-images.html",
+      "contexto": "confucius the piquancy of laotse and the ethereal aroma of sakyamuni himself [those who cannot feel the littleness of great things in themselves are apt to overlook the greatness of little things in others] the average westerner in his sleek complacency will see in the tea"
+    },
+    "en_cola_desde": "2026-12-23T20:27:58+00:00"
   }
 ]
