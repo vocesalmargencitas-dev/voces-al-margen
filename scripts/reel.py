@@ -192,6 +192,37 @@ def fotograma(q, t, dur_cita, total):
     return img.convert("RGB")
 
 
+# La cuadrícula del perfil recorta la portada a 3:4 por el centro: solo se ve de y=240 a y=1680.
+CORTE_CUADRICULA, BAJADA = 240, 200
+
+
+def portada_reel(cita, config):
+    """Portada propia para el perfil: retrato, marca y gancho quedan dentro de lo que enseña la cuadrícula."""
+    p = PALETAS["noche"]
+    fondo, util = rgb(p["fondo"]), ANCHO - IZQ - 90
+    f, lineas, tam = ajustar(cita["gancho"], "FiraSans-SemiBold.ttf", util, 440, 92, 64, 1.14, 5)
+    paso = round(tam * 1.14)
+    y_texto = 1510 - len(lineas) * paso
+    r = retrato_de(cita)
+    foto = recortar_con_cara(r, ANCHO, ALTO_FOTO, y_texto - 40 - BAJADA, CORTE_CUADRICULA - BAJADA + 60)
+    capa_foto = ImageEnhance.Brightness(foto).enhance(1.04).convert("RGBA")
+    b = min(0.97, (y_texto - BAJADA) / ALTO_FOTO)
+    capa_foto.alpha_composite(degradado(ANCHO, ALTO_FOTO, fondo, [(0, 1.0), (0.07, 0.62), (0.17, 0.0), (1, 0.0)]))
+    capa_foto.alpha_composite(degradado(ANCHO, ALTO_FOTO, fondo, [(0, 0.0), (b - 0.2, 0.0), (b, 0.85), (1, 1)]))
+    img = Image.new("RGB", (ANCHO, ALTO), fondo)
+    img.paste(capa_foto.convert("RGB"), (0, BAJADA))
+    d = ImageDraw.Draw(img)
+    con_espaciado(d, (IZQ, CORTE_CUADRICULA + 56), config["nombre_cuenta"].upper(), fuente("FiraSans-Medium.ttf", 28),
+                  p["acento"], 5)
+    for i, linea in enumerate(lineas):
+        d.text((IZQ, y_texto + i * paso), linea, font=f, fill=p["texto"])
+    d.rectangle([IZQ, 1536, IZQ + 90, 1542], fill=p["acento"])
+    fc = fuente("FiraSans-Regular.ttf", 20)
+    for i, linea in enumerate(partir(r["credito"], fc, util)[:2]):
+        d.text((IZQ, 1730 + 26 * i), linea, font=fc, fill=p["suave"], anchor="ls")
+    return img
+
+
 def generar_reel(cita, carpeta, config=None):
     """Devuelve (vídeo, portada, segundos)."""
     config = config or cargar_config()
@@ -201,7 +232,7 @@ def generar_reel(cita, carpeta, config=None):
     dur_cita = 0.25 + sum(n for _, n in q["cita"]) / LETRAS_POR_SEGUNDO + 1.9
     total = T_GANCHO + dur_cita + T_PREGUNTA
     video, portada = carpeta / f"{cita['id']}-reel.mp4", carpeta / f"{cita['id']}-reel.jpg"
-    fotograma(q, 0, dur_cita, total).save(portada, "JPEG", quality=90)
+    portada_reel(cita, config).save(portada, "JPEG", quality=90)
     semilla = int(hashlib.sha1(cita["id"].encode()).hexdigest(), 16) % 1000
     with tempfile.TemporaryDirectory() as tmp:
         wav = Path(tmp) / "musica.wav"
