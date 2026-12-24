@@ -2,6 +2,14 @@
 
 Cada cita se ha comprobado palabra por palabra en una edición digital del texto original antes de publicarse. Las traducciones al español son de la cuenta.
 
+## Charlotte Perkins Gilman (1860–1935)
+«No existe una mente femenina. El cerebro no es un órgano sexual. Sería como hablar de un hígado femenino.»
+
+- Obra: Women and Economics (1898), cap. VIII
+- Texto original: «There is no female mind. The brain is not an organ of sex. As well speak of a female liver.»
+- Fuente: [Project Gutenberg, eBook n.º 57913](https://www.gutenberg.org/ebooks/57913)
+- Publicada: 2026-12-24 · [ver en Instagram](https://www.instagram.com/p/DhVz_TKlfoY/)
+
 ## José Rizal (1861–1896)
 «¿A qué la independencia si los esclavos de hoy serán los tiranos de mañana? ¡Y lo serán sin duda porque ama la tiranía quien se somete á ella!»
 

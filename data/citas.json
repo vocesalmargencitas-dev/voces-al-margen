@@ -96,7 +96,7 @@
   },
   {
     "id": "gilman-mente-femenina",
-    "estado": "verificada",
+    "estado": "publicada",
     "autor": "Charlotte Perkins Gilman",
     "fechas": "1860–1935",
     "fallecimiento": 1935,
@@ -129,11 +129,17 @@
     },
     "verificacion": {
       "ok": true,
-      "fecha": "2026-12-13T22:47:14+00:00",
+      "fecha": "2026-12-24T18:08:33+00:00",
       "url": "https://www.gutenberg.org/cache/epub/57913/pg57913.txt",
       "contexto": "clamorous contempt long poured upon what was scornfully called the female mind [there is no female mind the brain is not an organ of sex as well speak of a female liver] woman s progress in the arts and sciences the trades and professions"
     },
-    "en_cola_desde": "2026-12-13T22:47:14+00:00"
+    "en_cola_desde": "2026-12-13T22:47:14+00:00",
+    "publicada_en": "2026-12-24T18:09:11+00:00",
+    "instagram_id": "17953860147367878",
+    "instagram": "https://www.instagram.com/p/DhVz_TKlfoY/",
+    "estilo": "noche",
+    "retrato": "Foto: Charles Fletcher Lummis / Adam Cuerden · Dominio público · Wikimedia Commons · modificada",
+    "imagenes": 4
   },
   {
     "id": "fleming-sueldo-de-mujer",
