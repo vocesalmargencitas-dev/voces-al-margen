@@ -25,3 +25,6 @@ Sube a esta carpeta la foto y un .txt con el crédito (autoría de la foto, lice
 - **Kartini** (1879–1904) → `kartini.jpg` y `kartini.txt`
 - **Hedwig Dohm** (1831–1919) → `hedwig-dohm.jpg` y `hedwig-dohm.txt`
 - **Anténor Firmin** (1850–1911) → `antenor-firmin.jpg` y `antenor-firmin.txt`
+- **Maria W. Stewart** (1803–1879) → `maria-w-stewart.jpg` y `maria-w-stewart.txt`
+- **Mary Astell** (1666–1731) → `mary-astell.jpg` y `mary-astell.txt`
+- **José Enrique Rodó** (1871–1917) → `jose-enrique-rodo.jpg` y `jose-enrique-rodo.txt`

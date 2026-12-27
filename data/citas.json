@@ -2262,7 +2262,7 @@
   },
   {
     "id": "foote-atmosfera-gas",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Eunice Newton Foote",
     "fechas": "1819–1888",
     "fallecimiento": 1888,
@@ -2297,11 +2297,17 @@
       "dia-mujer-ciencia",
       "dia-medio-ambiente"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-27T20:17:15+00:00",
+      "url": "https://archive.org/stream/mobot31753002152491/mobot31753002152491_djvu.txt",
+      "contexto": "and on being removed it was many times as long in cooling [an atmosphere of that gas would give to our earth a high temperature and if as some suppose at one period of its history the air had mixed with it a larger proportion than at present an increased temperature from its own action as well as from increased weight must have necessarily resulted] on comparing the sun s heat in different gases i found it"
+    },
+    "en_cola_desde": "2026-12-27T20:17:15+00:00"
   },
   {
     "id": "stewart-ollas-y-calderos",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Maria W. Stewart",
     "fechas": "1803–1879",
     "fallecimiento": 1879,
@@ -2334,11 +2340,17 @@
     "dias": [
       "8m"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-27T20:17:15+00:00",
+      "url": "https://digital.library.upenn.edu/women/stewart-maria/meditations/meditations.html",
+      "contexto": "that and practice nothing but let us practice what we do know [how long shall the fair daughters of africa be compelled to bury their minds and talents beneath a load of iron pots and kettles] until union knowledge and love begin to flow among us how long"
+    },
+    "en_cola_desde": "2026-12-27T20:17:15+00:00"
   },
   {
     "id": "royer-errores-antiguos",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Clémence Royer",
     "fechas": "1830–1902",
     "fallecimiento": 1902,
@@ -2372,11 +2384,17 @@
     "dias": [
       "dia-mujer-ciencia"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-27T20:17:17+00:00",
+      "url": "https://darwin-online.org.uk/converted/published/1862_OriginFrench_F655.html",
+      "contexto": "iv saint denis typographie de a moulin page v préface du traducteur [oui je crois à la révélation mais à une révélation permanente de l homme à lui même et par lui même] à une révélation rationnelle qui n est que la résultante des progrès"
+    },
+    "en_cola_desde": "2026-12-27T20:17:17+00:00"
   },
   {
     "id": "marcet-autora-mujer-quimica",
-    "estado": "pendiente",
+    "estado": "rechazada",
     "autor": "Jane Marcet",
     "fechas": "1769–1858",
     "fallecimiento": 1858,
@@ -2406,11 +2424,18 @@
     "dias": [
       "dia-mujer-ciencia"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": false,
+      "fecha": "2026-12-27T20:17:19+00:00",
+      "errores": [
+        "https://gutenberg.org/cache/epub/26908/pg26908-images.html: el texto no aparece palabra por palabra",
+        "https://gutenberg.org/files/26908/26908-h/26908-h.htm: el texto no aparece palabra por palabra"
+      ]
+    }
   },
   {
     "id": "ebner-saber-y-creer",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Marie von Ebner-Eschenbach",
     "fechas": "1830–1916",
     "fallecimiento": 1916,
@@ -2444,11 +2469,17 @@
     "dias": [
       "dia-educacion"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-27T20:17:20+00:00",
+      "url": "https://www.gutenberg.org/files/77889/77889-h/77889-h.htm",
+      "contexto": "würde man kann nicht allen helfen sagt der engherzige und hilft keinem [wer nichts weiß muß alles glauben] eltern verzeihen ihren kindern die fehler am schwersten die sie selbst ihnen"
+    },
+    "en_cola_desde": "2026-12-27T20:17:20+00:00"
   },
   {
     "id": "astell-nacen-libres",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Mary Astell",
     "fechas": "1666–1731",
     "fallecimiento": 1731,
@@ -2478,11 +2509,17 @@
     "dias": [
       "8m"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-27T20:17:20+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/61143/pg61143-images.html",
+      "contexto": "being thought a wife s duty to suffer every thing without complaint [if all men are born free how is it that all women are born slaves] as they must be if the being subjected to the inconstant uncertain"
+    },
+    "en_cola_desde": "2026-12-27T20:17:20+00:00"
   },
   {
     "id": "seacole-piel-mas-oscura",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Mary Seacole",
     "fechas": "1805–1881",
     "fallecimiento": 1881,
@@ -2513,11 +2550,17 @@
     "dias": [
       "dia-enfermeria"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-27T20:17:21+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/23031/pg23031-images.html",
+      "contexto": "arose in my heart for the first and last time thank heaven [was it possible that american prejudices against colour had some root here did these ladies shrink from accepting my aid because my blood flowed beneath a somewhat duskier skin than theirs] tears streamed down my foolish pg 80 cheeks as i stood in"
+    },
+    "en_cola_desde": "2026-12-27T20:17:21+00:00"
   },
   {
     "id": "rodo-libertad-interior",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "José Enrique Rodó",
     "fechas": "1871–1917",
     "fallecimiento": 1917,
@@ -2552,11 +2595,17 @@
     "dias": [
       "dia-trabajo"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-27T20:17:22+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/22899/pg22899-images.html",
+      "contexto": "de vuestro espíritu por la tiranía de un objetivo único e interesado [no entreguéis nunca a la utilidad o a la pasión sino una parte de vosotros aun dentro de la esclavitud material hay la posibilidad de salvar la libertad interior la de la razón y el sentimiento no tratéis pues de justificar por la absorción del trabajo o el combate la esclavitud de vuestro espíritu] encuentro el símbolo de lo que debe ser nuestra alma en un"
+    },
+    "en_cola_desde": "2026-12-27T20:17:22+00:00"
   },
   {
     "id": "marsh-agente-perturbador",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "George Perkins Marsh",
     "fechas": "1801–1882",
     "fallecimiento": 1882,
@@ -2592,6 +2641,12 @@
       "dia-medio-ambiente",
       "dia-tierra"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-27T20:17:22+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/37957/pg37957-images.html",
+      "contexto": "a very slow and gradual succession of changes in those conditions but [man is everywhere a disturbing agent wherever he plants his foot the harmonies of nature are turned to discords] the proportions and accommodations which insured the stability of existing arrangements are"
+    },
+    "en_cola_desde": "2026-12-27T20:17:22+00:00"
   }
 ]
