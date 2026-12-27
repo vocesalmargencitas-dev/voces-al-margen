@@ -2394,7 +2394,7 @@
   },
   {
     "id": "marcet-autora-mujer-quimica",
-    "estado": "rechazada",
+    "estado": "pendiente",
     "autor": "Jane Marcet",
     "fechas": "1769–1858",
     "fallecimiento": 1858,
@@ -2412,8 +2412,9 @@
     "fuente_nombre": "Project Gutenberg, eBook n.º 26908",
     "fuente_url": "https://www.gutenberg.org/ebooks/26908",
     "urls_verificacion": [
-      "https://gutenberg.org/cache/epub/26908/pg26908-images.html",
-      "https://gutenberg.org/files/26908/26908-h/26908-h.htm"
+      "https://www.gutenberg.org/cache/epub/26908/pg26908.txt",
+      "https://www.gutenberg.org/ebooks/26908.txt.utf-8",
+      "https://gutenberg.org/cache/epub/26908/pg26908-images.html"
     ],
     "etiquetas": [
       "#química",
@@ -2424,14 +2425,7 @@
     "dias": [
       "dia-mujer-ciencia"
     ],
-    "verificacion": {
-      "ok": false,
-      "fecha": "2026-12-27T20:17:19+00:00",
-      "errores": [
-        "https://gutenberg.org/cache/epub/26908/pg26908-images.html: el texto no aparece palabra por palabra",
-        "https://gutenberg.org/files/26908/26908-h/26908-h.htm: el texto no aparece palabra por palabra"
-      ]
-    }
+    "verificacion": null
   },
   {
     "id": "ebner-saber-y-creer",
