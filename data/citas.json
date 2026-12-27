@@ -1809,7 +1809,14 @@
       "url": "https://gutenberg.org/cache/epub/22085/pg22085-images.html",
       "contexto": "self expression and for winning for india a place she has lost [knowledge is never the exclusive possession of any particular race nor does it recognise geographical limitations] the whole world is interdependent and a constant stream of thought has"
     },
-    "en_cola_desde": "2026-12-20T20:05:21+00:00"
+    "en_cola_desde": "2026-12-20T20:05:21+00:00",
+    "actualidad": {
+      "tema": "Día del Dominio Público (1 de enero)",
+      "nota": "Cada 1 de enero, una nueva tanda de obras pasa al dominio público: desde ese día se pueden leer, compartir y reutilizar libremente.",
+      "fuente": "https://publicdomainreview.org/features/entering-the-public-domain/2027/",
+      "hasta": "2027-01-08",
+      "hashtag": "#DominioPúblico"
+    }
   },
   {
     "id": "murray-razon-y-conocimiento",
@@ -2252,5 +2259,339 @@
       "contexto": "confucius the piquancy of laotse and the ethereal aroma of sakyamuni himself [those who cannot feel the littleness of great things in themselves are apt to overlook the greatness of little things in others] the average westerner in his sleek complacency will see in the tea"
     },
     "en_cola_desde": "2026-12-23T20:27:58+00:00"
+  },
+  {
+    "id": "foote-atmosfera-gas",
+    "estado": "pendiente",
+    "autor": "Eunice Newton Foote",
+    "fechas": "1819–1888",
+    "fallecimiento": 1888,
+    "disciplina": "Física y química",
+    "obra": "Circumstances affecting the Heat of the Sun's Rays",
+    "anio_obra": "1856",
+    "localizacion": "The American Journal of Science and Arts, 2.ª serie, vol. XXII, noviembre de 1856, art. XXXI",
+    "idioma": "en",
+    "texto_original": "An atmosphere of that gas would give to our earth a high temperature; and if as some suppose, at one period of its history the air had mixed with it a larger proportion than at present, an increased temperature from its own action as well as from increased weight must have necessarily resulted.",
+    "texto_tarjeta": "Una atmósfera de ese gas [el dióxido de carbono] daría a nuestra Tierra una temperatura elevada; y si, como suponen algunos, en algún periodo de su historia el aire llevó mezclada una proporción mayor que la actual, por fuerza tuvo que subir la temperatura, tanto por su propia acción como por su mayor peso.",
+    "gancho": "1856. Una científica pone al sol cilindros con distintos gases",
+    "tipo_texto": "traduccion",
+    "contexto": "Lo escribió tras exponer al sol cilindros de vidrio con distintos gases y un termómetro dentro: el que más se calentó fue el que contenía dióxido de carbono, que ella llamaba «gas ácido carbónico».",
+    "bio": "Científica e inventora estadounidense. En 1848 asistió a la primera convención por los derechos de las mujeres, en Seneca Falls, y firmó su Declaración de Sentimientos. Joseph Henry presentó este estudio suyo el 23 de agosto de 1856 en Albany, en la reunión de la Asociación Estadounidense para el Avance de la Ciencia.",
+    "fuente_nombre": "Biodiversity Heritage Library e Internet Archive",
+    "fuente_url": "https://www.biodiversitylibrary.org/part/344552",
+    "urls_verificacion": [
+      "https://archive.org/stream/mobot31753002152491/mobot31753002152491_djvu.txt",
+      "https://archive.org/download/mobot31753002152491/mobot31753002152491_djvu.txt"
+    ],
+    "etiquetas": [
+      "#cambioclimático",
+      "#mujeresenlaciencia",
+      "#historiadelaciencia"
+    ],
+    "pregunta": "¿Cuándo y dónde oíste hablar por primera vez del efecto invernadero?",
+    "aniversarios": {
+      "nacimiento": "1819-07-17",
+      "fuente": "https://www.climate.gov/news-features/features/happy-200th-birthday-eunice-foote-hidden-climate-science-pioneer"
+    },
+    "dias": [
+      "dia-mujer-ciencia",
+      "dia-medio-ambiente"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "stewart-ollas-y-calderos",
+    "estado": "pendiente",
+    "autor": "Maria W. Stewart",
+    "fechas": "1803–1879",
+    "fallecimiento": 1879,
+    "disciplina": "Ensayo y oratoria",
+    "obra": "Religion and the Pure Principles of Morality",
+    "anio_obra": "1831",
+    "localizacion": "fechado en Boston, octubre de 1831; en Meditations from the Pen of Mrs. Maria W. Stewart (Washington, 1879)",
+    "idioma": "en",
+    "texto_original": "How long shall the fair daughters of Africa be compelled to bury their minds and talents beneath a load of iron pots and kettles?",
+    "texto_tarjeta": "¿Hasta cuándo se verán obligadas las hermosas hijas de África a enterrar su inteligencia y sus talentos bajo una carga de ollas y calderos de hierro?",
+    "gancho": "Boston, 1831. Una escritora negra habla a las mujeres",
+    "tipo_texto": "traduccion",
+    "contexto": "Se dirige a las mujeres negras de Estados Unidos y les pide que no se limiten a decir lo que saben, sino que lo pongan en práctica.",
+    "bio": "Escritora y oradora estadounidense, nacida en Hartford (Connecticut). Quedó huérfana a los cinco años y sirvió en casa de un pastor. Entre 1832 y 1833 dio en Boston cuatro conferencias públicas: se la considera la primera afroamericana que habló en público sobre política, religión y raza. Al final de su vida trabajó como supervisora en el Freedmen's Hospital de Washington.",
+    "fuente_nombre": "A Celebration of Women Writers, Universidad de Pensilvania",
+    "fuente_url": "https://digital.library.upenn.edu/women/stewart-maria/meditations/meditations.html",
+    "urls_verificacion": [
+      "https://digital.library.upenn.edu/women/stewart-maria/meditations/meditations.html"
+    ],
+    "etiquetas": [
+      "#historiaafroamericana",
+      "#educación",
+      "#historiadelasmujeres"
+    ],
+    "pregunta": "¿Qué talento conoces que se haya quedado sin desarrollar por falta de tiempo u oportunidades?",
+    "aniversarios": {
+      "muerte": "1879-12-17",
+      "fuente": "https://www.nps.gov/people/maria-w-stewart.htm"
+    },
+    "dias": [
+      "8m"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "royer-errores-antiguos",
+    "estado": "pendiente",
+    "autor": "Clémence Royer",
+    "fechas": "1830–1902",
+    "fallecimiento": 1902,
+    "disciplina": "Filosofía de la ciencia",
+    "obra": "Prefacio a su traducción de «El origen de las especies», de Charles Darwin",
+    "anio_obra": "1862",
+    "localizacion": "«Préface du traducteur», en De l'origine des espèces (París, Guillaumin, 1862)",
+    "idioma": "fr",
+    "texto_original": "Oui, je crois à la révélation, mais à une révélation permanente de l'homme à lui-même et par lui-même, […] à une révélation toujours partielle et relative qui s'effectue par l'acquisition de vérités nouvelles, et plus encore par l'élimination d'anciennes erreurs.",
+    "texto_tarjeta": "Sí, creo en la revelación, pero en una revelación permanente del ser humano a sí mismo y por sí mismo, […] una revelación siempre parcial y relativa, que se produce por la adquisición de verdades nuevas y, más aún, por la eliminación de errores antiguos.",
+    "gancho": "1862. La traductora francesa de Darwin abre así su prefacio",
+    "tipo_texto": "traduccion",
+    "contexto": "Son las primeras líneas del prefacio que escribió para su traducción francesa de «El origen de las especies». En lo omitido precisa que esa revelación racional es el resultado de los progresos de la ciencia y de la conciencia.",
+    "bio": "Pensadora francesa nacida en Nantes. En 1859 dio en Lausana (Suiza) un curso para mujeres sobre filosofía de la naturaleza. En 1862 publicó la traducción francesa de «El origen de las especies», de Darwin, con un prefacio y notas propios. Darwin la llamó «una de las mujeres más inteligentes y singulares de Europa».",
+    "fuente_nombre": "The Complete Work of Charles Darwin Online",
+    "fuente_url": "https://darwin-online.org.uk/converted/published/1862_OriginFrench_F655.html",
+    "urls_verificacion": [
+      "https://darwin-online.org.uk/converted/published/1862_OriginFrench_F655.html"
+    ],
+    "etiquetas": [
+      "#filosofíadelaciencia",
+      "#historiadelaciencia",
+      "#mujeresenlaciencia"
+    ],
+    "pregunta": "¿Qué idea que dabas por cierta has tenido que abandonar al aprender algo nuevo?",
+    "aniversarios": {
+      "nacimiento": "1830-04-21",
+      "muerte": "1902-02-06",
+      "fuente": "https://hls-dhs-dss.ch/fr/articles/013721"
+    },
+    "dias": [
+      "dia-mujer-ciencia"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "marcet-autora-mujer-quimica",
+    "estado": "pendiente",
+    "autor": "Jane Marcet",
+    "fechas": "1769–1858",
+    "fallecimiento": 1858,
+    "disciplina": "Química y divulgación científica",
+    "obra": "Conversations on Chemistry",
+    "anio_obra": "1806",
+    "localizacion": "Prefacio; 5.ª edición, revisada y ampliada (Londres, 1817), vol. I",
+    "idioma": "en",
+    "texto_original": "In venturing to offer to the public, and more particularly to the female sex, an Introduction to Chemistry, the author, herself a woman, conceives that some explanation may be required",
+    "texto_tarjeta": "Al aventurarse a ofrecer al público, y más en particular al sexo femenino, una introducción a la química, la autora, que también es mujer, considera que puede hacer falta alguna explicación.",
+    "gancho": "Londres, 1806. Una mujer publica un manual de química",
+    "tipo_texto": "traduccion",
+    "contexto": "Así empieza el prefacio de su libro, escrito como una serie de conversaciones entre una profesora, la señora B., y sus alumnas.",
+    "bio": "Divulgadora científica británica, nacida en Londres en una familia de banqueros suizos. Tras asistir a las conferencias de Humphry Davy escribió «Conversations on Chemistry» (1806), que tuvo dieciséis ediciones británicas. Michael Faraday lo leyó cuando era aprendiz de encuadernador y, según el Science History Institute, eso le animó a dedicarse a la ciencia.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 26908",
+    "fuente_url": "https://www.gutenberg.org/ebooks/26908",
+    "urls_verificacion": [
+      "https://gutenberg.org/cache/epub/26908/pg26908-images.html",
+      "https://gutenberg.org/files/26908/26908-h/26908-h.htm"
+    ],
+    "etiquetas": [
+      "#química",
+      "#divulgacióncientífica",
+      "#mujeresenlaciencia"
+    ],
+    "pregunta": "¿Qué libro o qué persona te despertó la curiosidad por la ciencia?",
+    "dias": [
+      "dia-mujer-ciencia"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "ebner-saber-y-creer",
+    "estado": "pendiente",
+    "autor": "Marie von Ebner-Eschenbach",
+    "fechas": "1830–1916",
+    "fallecimiento": 1916,
+    "disciplina": "Literatura y aforismos",
+    "obra": "Aphorismen (Aforismos)",
+    "anio_obra": "1893",
+    "localizacion": "segundo centenar, n.º 6, en Gesammelte Schriften, vol. I (Berlín, Paetel, 1893)",
+    "idioma": "de",
+    "texto_original": "Wer nichts weiß, muß alles glauben.",
+    "texto_tarjeta": "Quien no sabe nada tiene que creérselo todo.",
+    "gancho": "Siglo XIX. Una escritora austríaca, sobre saber y creer",
+    "tipo_texto": "traduccion",
+    "contexto": "Es uno de los quinientos aforismos que reunió en el primer volumen de sus obras completas, publicado en 1893.",
+    "bio": "Escritora austríaca nacida en Zdislavice (Moravia). Escribió teatro y, sobre todo, novelas y relatos, como «Das Gemeindekind» (1887). Empezó a escribir aforismos en 1857 y publicó una primera colección hacia 1880. En 1900 la Universidad de Viena la nombró doctora honoris causa.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 77889",
+    "fuente_url": "https://www.gutenberg.org/ebooks/77889",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/files/77889/77889-h/77889-h.htm"
+    ],
+    "etiquetas": [
+      "#aforismos",
+      "#pensamientocrítico",
+      "#educación"
+    ],
+    "pregunta": "¿Qué haces cuando te encuentras con algo que no sabes si creer?",
+    "aniversarios": {
+      "nacimiento": "1830-09-13",
+      "muerte": "1916-03-12",
+      "fuente": "https://www.deutsche-biographie.de/sfz12364.html"
+    },
+    "dias": [
+      "dia-educacion"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "astell-nacen-libres",
+    "estado": "pendiente",
+    "autor": "Mary Astell",
+    "fechas": "1666–1731",
+    "fallecimiento": 1731,
+    "disciplina": "Filosofía",
+    "obra": "Some Reflections upon Marriage",
+    "anio_obra": "1700",
+    "localizacion": "apéndice (el prefacio de la edición anterior), 4.ª edición, Londres, 1730",
+    "idioma": "en",
+    "texto_original": "If all Men are born Free, how is it that all Women are born Slaves?",
+    "texto_tarjeta": "Si todos los hombres nacen libres, ¿cómo es que todas las mujeres nacen esclavas?",
+    "gancho": "Inglaterra, siglo XVIII. Una filósofa pregunta por la libertad",
+    "tipo_texto": "traduccion",
+    "contexto": "Lo plantea en un texto añadido a ediciones posteriores del libro, justo después de preguntar por qué, si el poder absoluto no es necesario en un Estado, habría de serlo en una familia.",
+    "bio": "Filósofa y escritora inglesa nacida en Newcastle. En «A Serious Proposal to the Ladies» (1694 y 1697) propuso un método para que las mujeres cultivaran su entendimiento. Discutió las ideas de John Locke y sostuvo que todo el mundo es capaz de pensar con rigor.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 61143",
+    "fuente_url": "https://www.gutenberg.org/ebooks/61143",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/61143/pg61143-images.html",
+      "https://www.gutenberg.org/files/61143/61143-h/61143-h.htm"
+    ],
+    "etiquetas": [
+      "#filosofía",
+      "#historiadelasmujeres",
+      "#igualdad"
+    ],
+    "pregunta": "¿Qué libertad que hoy damos por sentada crees que costó más conseguir?",
+    "dias": [
+      "8m"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "seacole-piel-mas-oscura",
+    "estado": "pendiente",
+    "autor": "Mary Seacole",
+    "fechas": "1805–1881",
+    "fallecimiento": 1881,
+    "disciplina": "Enfermería y medicina tradicional",
+    "obra": "Wonderful Adventures of Mrs. Seacole in Many Lands",
+    "anio_obra": "1857",
+    "localizacion": "cap. VIII (Londres, James Blackwood, 1857)",
+    "idioma": "en",
+    "texto_original": "Was it possible that American prejudices against colour had some root here? Did these ladies shrink from accepting my aid because my blood flowed beneath a somewhat duskier skin than theirs?",
+    "texto_tarjeta": "¿Era posible que los prejuicios norteamericanos contra el color de la piel tuvieran alguna raíz aquí? ¿Rehuían estas señoras aceptar mi ayuda porque mi sangre corría bajo una piel algo más oscura que la suya?",
+    "gancho": "Londres, hacia 1854. Una enfermera jamaicana es rechazada",
+    "tipo_texto": "traduccion",
+    "contexto": "Lo cuenta al recordar que, hacia 1854, se ofreció en Londres como enfermera para la guerra de Crimea y fue rechazada.",
+    "bio": "Sanadora y enfermera jamaicana, hija de un militar escocés y de una mujer criolla, de quien aprendió la medicina tradicional con hierbas. En 1851 atendió a enfermos de cólera en Cruces (Nueva Granada, hoy Panamá). En 1855 viajó por su cuenta a Crimea y abrió cerca de Balaclava el British Hotel, almacén, cantina y lugar de descanso donde también vendía medicinas.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 23031",
+    "fuente_url": "https://www.gutenberg.org/ebooks/23031",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/23031/pg23031-images.html",
+      "https://www.gutenberg.org/files/23031/23031-h/23031-h.htm",
+      "https://digital.library.upenn.edu/women/seacole/adventures/adventures.html"
+    ],
+    "etiquetas": [
+      "#enfermería",
+      "#historiadelamedicina",
+      "#Jamaica"
+    ],
+    "pregunta": "¿Qué prejuicios crees que siguen cerrando puertas a personas capaces?",
+    "dias": [
+      "dia-enfermeria"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "rodo-libertad-interior",
+    "estado": "pendiente",
+    "autor": "José Enrique Rodó",
+    "fechas": "1871–1917",
+    "fallecimiento": 1917,
+    "disciplina": "Ensayo",
+    "obra": "Ariel",
+    "anio_obra": "1900",
+    "localizacion": "ed. de Valencia, Editorial Cervantes, 1920",
+    "idioma": "es",
+    "texto_original": "No entreguéis nunca a la utilidad o a la pasión, sino una parte de vosotros. Aun dentro de la esclavitud material, hay la posibilidad de salvar la libertad interior: la de la razón y el sentimiento. No tratéis, pues, de justificar, por la absorción del trabajo o el combate, la esclavitud de vuestro espíritu.",
+    "texto_tarjeta": "No entreguéis nunca a la utilidad o a la pasión, sino una parte de vosotros. Aun dentro de la esclavitud material, hay la posibilidad de salvar la libertad interior: la de la razón y el sentimiento. No tratéis, pues, de justificar, por la absorción del trabajo o el combate, la esclavitud de vuestro espíritu.",
+    "gancho": "Montevideo, 1900. Un maestro se despide de sus alumnos",
+    "tipo_texto": "original",
+    "contexto": "Lo dice Próspero, el viejo maestro que en este ensayo se despide de sus alumnos con un discurso sobre los ideales de la juventud.",
+    "bio": "Escritor y ensayista uruguayo, nacido en Montevideo. Fue catedrático de Literatura, director de la Biblioteca Nacional y diputado. «Ariel», que publicó en 1900 en una edición de 700 ejemplares pagada por él mismo, influyó en toda Hispanoamérica. Murió en Palermo (Italia).",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 22899",
+    "fuente_url": "https://www.gutenberg.org/ebooks/22899",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/22899/pg22899-images.html",
+      "https://gutenberg.org/files/22899/22899-h/22899-h.htm"
+    ],
+    "etiquetas": [
+      "#ensayo",
+      "#literaturalatinoamericana",
+      "#trabajo"
+    ],
+    "pregunta": "¿Qué parte de tu tiempo reservas para lo que no tiene ninguna utilidad?",
+    "aniversarios": {
+      "nacimiento": "1871-07-15",
+      "muerte": "1917-05-01",
+      "fuente": "https://www.gub.uy/ministerio-educacion-cultura/academia-letras/jose-enrique-rodo"
+    },
+    "dias": [
+      "dia-trabajo"
+    ],
+    "verificacion": null
+  },
+  {
+    "id": "marsh-agente-perturbador",
+    "estado": "pendiente",
+    "autor": "George Perkins Marsh",
+    "fechas": "1801–1882",
+    "fallecimiento": 1882,
+    "disciplina": "Geografía y conservación de la naturaleza",
+    "obra": "Man and Nature",
+    "anio_obra": "1864",
+    "localizacion": "cap. I, «Introductory» (Nueva York, Scribner, 1867)",
+    "idioma": "en",
+    "texto_original": "Man is everywhere a disturbing agent. Wherever he plants his foot, the harmonies of nature are turned to discords.",
+    "texto_tarjeta": "El hombre es en todas partes un agente perturbador. Allí donde pone el pie, las armonías de la naturaleza se convierten en discordancias.",
+    "gancho": "1864. Un diplomático estudia cómo transformamos la Tierra",
+    "tipo_texto": "traduccion",
+    "contexto": "Pertenece al capítulo introductorio de un libro sobre cómo la acción humana modifica la geografía física, en el que compara la tala de bosques en Vermont y en Europa.",
+    "bio": "Abogado y diplomático estadounidense nacido en Woodstock (Vermont). Fue congresista y representó a su país en el Imperio otomano y, desde 1861 hasta su muerte, en Italia. El Servicio de Parques Nacionales de Estados Unidos considera «Man and Nature» la inspiración del movimiento conservacionista moderno.",
+    "fuente_nombre": "Project Gutenberg, eBook n.º 37957",
+    "fuente_url": "https://www.gutenberg.org/ebooks/37957",
+    "urls_verificacion": [
+      "https://www.gutenberg.org/cache/epub/37957/pg37957-images.html",
+      "https://www.gutenberg.org/files/37957/37957-h/37957-h.htm"
+    ],
+    "etiquetas": [
+      "#medioambiente",
+      "#ecología",
+      "#naturaleza"
+    ],
+    "pregunta": "¿Qué cambio en el paisaje de tu entorno has visto con tus propios ojos?",
+    "aniversarios": {
+      "nacimiento": "1801-03-15",
+      "muerte": "1882-07-23",
+      "fuente": "https://www.nps.gov/people/george-perkins-marsh.htm"
+    },
+    "dias": [
+      "dia-medio-ambiente",
+      "dia-tierra"
+    ],
+    "verificacion": null
   }
 ]
