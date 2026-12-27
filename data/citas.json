@@ -2394,7 +2394,7 @@
   },
   {
     "id": "marcet-autora-mujer-quimica",
-    "estado": "pendiente",
+    "estado": "verificada",
     "autor": "Jane Marcet",
     "fechas": "1769–1858",
     "fallecimiento": 1858,
@@ -2425,7 +2425,13 @@
     "dias": [
       "dia-mujer-ciencia"
     ],
-    "verificacion": null
+    "verificacion": {
+      "ok": true,
+      "fecha": "2026-12-27T20:37:33+00:00",
+      "url": "https://www.gutenberg.org/cache/epub/26908/pg26908.txt",
+      "contexto": "principles the work has undergone no material alteration london july 1817 preface [in venturing to offer to the public and more particularly to the female sex an introduction to chemistry the author herself a woman conceives that some explanation may be required] and she feels it the more necessary to apologise for the present"
+    },
+    "en_cola_desde": "2026-12-27T20:37:33+00:00"
   },
   {
     "id": "ebner-saber-y-creer",
