@@ -2,6 +2,14 @@
 
 Cada cita se ha comprobado palabra por palabra en una edición digital del texto original antes de publicarse. Las traducciones al español son de la cuenta.
 
+## Jagadish Chandra Bose (1858–1937)
+«El conocimiento nunca es posesión exclusiva de una raza determinada, ni reconoce límites geográficos.»
+
+- Obra: Discurso en la Universidad Hindú de Benarés, en Sir Jagadis Chunder Bose: His Life and Speeches
+- Texto original: «Knowledge is never the exclusive possession of any particular race, nor does it recognise geographical limitations.»
+- Fuente: [Project Gutenberg, eBook n.º 22085](https://www.gutenberg.org/ebooks/22085)
+- Publicada: 2026-12-28 · [ver en Instagram](https://www.instagram.com/p/DhgIYa0Gg6U/)
+
 ## Charlotte Perkins Gilman (1860–1935)
 «No existe una mente femenina. El cerebro no es un órgano sexual. Sería como hablar de un hígado femenino.»
 

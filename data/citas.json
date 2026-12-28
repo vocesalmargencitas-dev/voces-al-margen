@@ -1766,7 +1766,7 @@
   },
   {
     "id": "bose-conocimiento-sin-fronteras",
-    "estado": "verificada",
+    "estado": "publicada",
     "autor": "Jagadish Chandra Bose",
     "fechas": "1858–1937",
     "fallecimiento": 1937,
@@ -1805,7 +1805,7 @@
     ],
     "verificacion": {
       "ok": true,
-      "fecha": "2026-12-20T20:05:21+00:00",
+      "fecha": "2026-12-28T18:19:00+00:00",
       "url": "https://gutenberg.org/cache/epub/22085/pg22085-images.html",
       "contexto": "self expression and for winning for india a place she has lost [knowledge is never the exclusive possession of any particular race nor does it recognise geographical limitations] the whole world is interdependent and a constant stream of thought has"
     },
@@ -1816,6 +1816,17 @@
       "fuente": "https://publicdomainreview.org/features/entering-the-public-domain/2027/",
       "hasta": "2027-01-08",
       "hashtag": "#DominioPúblico"
+    },
+    "publicada_en": "2026-12-28T18:19:51+00:00",
+    "instagram_id": "18070411640518634",
+    "instagram": "https://www.instagram.com/p/DhgIYa0Gg6U/",
+    "estilo": "noche",
+    "retrato": "Foto: Georges Chevalier · CC BY-SA 4.0 · Wikimedia Commons · modificada",
+    "imagenes": 4,
+    "publicada_por": {
+      "tipo": "actualidad",
+      "texto": "Cada 1 de enero, una nueva tanda de obras pasa al dominio público: desde ese día se pueden leer, compartir y reutilizar libremente.",
+      "tema": "Día del Dominio Público (1 de enero)"
     }
   },
   {
