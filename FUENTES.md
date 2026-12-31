@@ -2,6 +2,14 @@
 
 Cada cita se ha comprobado palabra por palabra en una edición digital del texto original antes de publicarse. Las traducciones al español son de la cuenta.
 
+## Williamina Fleming (1857–1911)
+«Parece creer que ningún trabajo es demasiado ni demasiado duro para mí, sea cual sea la responsabilidad y por largas que sean las horas. Pero en cuanto planteo la cuestión del sueldo, me dicen de inmediato que recibo un sueldo excelente para lo que son los sueldos de las mujeres.»
+
+- Obra: Diario (1900), anotación del 12 de marzo de 1900
+- Texto original: «He seems to think that no work is too much or too hard for me, no matter what the responsibility or how long the hours. But let me raise the question of salary and I am immediately told that I receive an excellent salary as women's salaries stand.»
+- Fuente: [MacTutor, Universidad de St Andrews](https://mathshistory.st-andrews.ac.uk/Extras/Fleming_papers/)
+- Publicada: 2026-12-31 · [ver en Instagram](https://www.instagram.com/p/Dhn2JRDHj2B/)
+
 ## Jagadish Chandra Bose (1858–1937)
 «El conocimiento nunca es posesión exclusiva de una raza determinada, ni reconoce límites geográficos.»
 

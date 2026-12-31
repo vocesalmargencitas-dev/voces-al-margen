@@ -143,7 +143,7 @@
   },
   {
     "id": "fleming-sueldo-de-mujer",
-    "estado": "verificada",
+    "estado": "publicada",
     "autor": "Williamina Fleming",
     "fechas": "1857–1911",
     "fallecimiento": 1911,
@@ -179,11 +179,17 @@
     ],
     "verificacion": {
       "ok": true,
-      "fecha": "2026-12-20T20:05:18+00:00",
+      "fecha": "2026-12-31T18:13:50+00:00",
       "url": "https://mathshistory.st-andrews.ac.uk/Extras/Fleming_papers/",
       "contexto": "12 i had some conversation with the director regarding women s salaries [he seems to think that no work is too much or too hard for me no matter what the responsibility or how long the hours but let me raise the question of salary and i am immediately told that i receive an excellent salary as women s salaries stand] if he would only take some step to find out how much"
     },
-    "en_cola_desde": "2026-12-20T20:05:18+00:00"
+    "en_cola_desde": "2026-12-20T20:05:18+00:00",
+    "publicada_en": "2026-12-31T18:14:20+00:00",
+    "instagram_id": "18141489103709491",
+    "instagram": "https://www.instagram.com/p/Dhn2JRDHj2B/",
+    "estilo": "noche",
+    "retrato": "Foto: autoría desconocida · Dominio público · Wikimedia Commons · modificada",
+    "imagenes": 4
   },
   {
     "id": "matto-tontos-miedo",
