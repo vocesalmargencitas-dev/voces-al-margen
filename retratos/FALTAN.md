@@ -28,3 +28,7 @@ Sube a esta carpeta la foto y un .txt con el crédito (autoría de la foto, lice
 - **Maria W. Stewart** (1803–1879) → `maria-w-stewart.jpg` y `maria-w-stewart.txt`
 - **Mary Astell** (1666–1731) → `mary-astell.jpg` y `mary-astell.txt`
 - **José Enrique Rodó** (1871–1917) → `jose-enrique-rodo.jpg` y `jose-enrique-rodo.txt`
+- **Amelia B. Edwards** (1831–1892) → `amelia-b-edwards.jpg` y `amelia-b-edwards.txt`
+- **Mary Parker Follett** (1868–1933) → `mary-parker-follett.jpg` y `mary-parker-follett.txt`
+- **Susan Fenimore Cooper** (1813–1894) → `susan-fenimore-cooper.jpg` y `susan-fenimore-cooper.txt`
+- **Elizabeth Blackwell** (1821–1910) → `elizabeth-blackwell.jpg` y `elizabeth-blackwell.txt`
